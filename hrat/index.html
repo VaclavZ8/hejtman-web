@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hraj Hejtmana · Denní výzva</title>
+<meta name="description" content="Vědomostní hra ze středověkého Českého království. Zahraj si dnešní denní výzvu a porovnej se s přáteli.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://hejtman.eu/">
+<link rel="icon" href="/assets/erb.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2A2118">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Hejtman">
+<meta property="og:title" content="Zvládneš dnešní denní výzvu líp?">
+<meta property="og:description" content="Hejtman, vědomostní hra ze středověkých Čech. Osm otázek denně, pro všechny stejné.">
+<meta property="og:url" content="https://hejtman.eu/hrat/">
+<meta property="og:image" content="https://hejtman.eu/assets/img/og.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+/*
+ * Odkaz ze sdíleného výsledku denní výzvy (hejtman.eu/hrat).
+ * Telefon pošle do jeho obchodu, počítač na webovou hru.
+ * Dokud něco z toho není hotové, vede na úvodní stránku.
+ *
+ * Zapnutí: storesLive = true, až je hra veřejně v App Storu i Google Play.
+ *          webGameUrl = adresa webové hry (Vercel), až má být pro počítače.
+ */
+(function () {
+  var CONFIG = {
+    storesLive: false,
+    appStoreUrl: "https://apps.apple.com/app/id6791612459",
+    googlePlayUrl: "https://play.google.com/store/apps/details?id=cz.hejtman.app",
+    webGameUrl: ""
+  };
+
+  var ua = navigator.userAgent || "";
+  // iPadOS se hlásí jako Mac; pozná se podle dotykové obrazovky.
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+
+  var target = "/";
+  if (ios) target = CONFIG.storesLive ? CONFIG.appStoreUrl : "/";
+  else if (android) target = CONFIG.storesLive ? CONFIG.googlePlayUrl : "/";
+  else if (CONFIG.webGameUrl) target = CONFIG.webGameUrl;
+
+  location.replace(target);
+})();
+</script>
+</head>
+<body>
+<header class="hero">
+  <img class="erb" src="/assets/erb.svg" alt="" width="112" height="165">
+  <h1>Hejtman</h1>
+  <p class="tag">Věděním dobývej panství</p>
+  <p class="lead">Přesměrováváme… Pokud se nic nestane, pokračuj <a href="/">na úvodní stránku</a>.</p>
+</header>
+</body>
+</html>
