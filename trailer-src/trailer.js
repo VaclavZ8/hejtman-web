@@ -101,9 +101,9 @@ const CAM = [
   [3.0, [-3.5, 9.5, 9.5], [0, 0, 0.4], 38],
   [4.2, [-6.5, 6.8, 6.4], [-4.8, 0, -0.3], 36],
   [7.6, [-5.2, 5.2, 5.2], [-4.6, 0, -1.4], 34],
-  [8.8, [1.5, 12.8, 10.2], [0, 0, 0.5], 44],
+  [8.8, [3.6, 12.8, 10.6], [1.6, 0, 0.5], 45],
   [11.0, [4.5, 8.2, 6.2], [2.2, 0, 0], 38],
-  [13.2, [-0.5, 12.2, 10.0], [0, 0, 0.5], 44],
+  [13.2, [2.0, 12.2, 10.4], [1.4, 0, 0.5], 45],
   [14.6, [1.2, 4.4, 8.6], [2.6, 0.2, 2.1], 34],
   [17.0, [5.6, 3.5, 6.3], [3.2, 0.5, 2.7], 32],
   [18.9, [2.0, 3.1, 6.7], [3.2, 0.4, 2.7], 32],
@@ -357,9 +357,13 @@ export function createTrailer(host, opts = {}) {
     sparkList.push({ t0: CROWN.t + 0.2 + P() * 2.1, pos: [cp.x, cp.y - 0.2, cp.z], vel: [Math.cos(a) * s, 1.4 + P() * 2.4, Math.sin(a) * s],
       col: [gold, pale, new Color(HOUSE.red.light)][(P() * 3) | 0], size: 0.09 + P() * 0.09, life: 1.4 + P() * 0.8 });
   }
+  const moteList = [], M = rng(23);
+  for (let i = 0; i < 120; i++) moteList.push({ t0: -5 + M() * 29, pos: [(M() - 0.5) * 20, 0.6 + M() * 3, (M() - 0.5) * 11], vel: [0.05 + M() * 0.1, 0.08 + M() * 0.12, (M() - 0.5) * 0.1],
+    col: new Color(M() > 0.4 ? 0xffe2a0 : 0xbfe0c8), size: 0.05 + M() * 0.07, life: 4 + M() * 3 });
+  const motes = particleSystem(moteList, { additive: true, g: 0, alpha: 0.55 });
   const sparks = particleSystem(sparkList, { additive: true, g: 5.5, alpha: 1 });
   const dust = particleSystem(dustList, { additive: false, g: -0.4, alpha: 0.26 });
-  scene.add(dust, sparks);
+  scene.add(motes, dust, sparks);
 
   /* útoky: kometa, prstence, záblesk */
   const glowMats = {};
@@ -399,20 +403,42 @@ export function createTrailer(host, opts = {}) {
 
   /* ---------- překryvy ---------- */
   const el = (cls, html = "", parent = host) => { const d = document.createElement("div"); d.className = cls; if (html) d.innerHTML = html; parent.append(d); return d; };
+  const hex = (h) => "#" + HOUSE[h].hex.toString(16).padStart(6, "0");
+  const shield = (color, cls = "") => `<svg class="tr-sh ${cls}" viewBox="0 0 24 28"><path d="M12 1.5 22 5v9c0 6-5 10.5-10 13C7 24.5 2 20 2 14V5z" fill="${color}" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/></svg>`;
+  const letterShield = (l) => `<svg class="tr-ls" viewBox="0 0 24 28"><path d="M12 1.5 22 5v9c0 6-5 10.5-10 13C7 24.5 2 20 2 14V5z" fill="#fffaf0" stroke="#b59a63" stroke-width="1.5"/><text x="12" y="18" text-anchor="middle">${l}</text></svg>`;
+  const mapSvg = (() => {
+    let d = "";
+    for (const [id, r] of Object.entries(REGIONS)) {
+      const p = r.shapes.map((rings) => rings.map((f) => { let o = "M" + f[0] + " " + f[1]; for (let i = 2; i < f.length; i += 2) o += "L" + f[i] + " " + f[i + 1]; return o + "Z"; }).join("")).join("");
+      d += `<path data-r="${id}" d="${p}" fill-rule="evenodd"/>`;
+    }
+    return `<svg class="tr-map" viewBox="40 20 920 530">${d}<g class="tr-pinsvg"><circle class="tr-ping" r="40"/><path d="M0 0c-14-22-24-32-24-48a24 24 0 0 1 48 0c0 16-10 26-24 48z" transform="translate(0 0)"/><circle cy="-48" r="9"/></g></svg>`;
+  })();
   const ui = {
     vignette: el("tr-vignette"),
     cap: el("tr-cap", `<strong></strong><span></span>`),
-    hud: el("tr-hud", Object.entries(HOUSE).map(([k, h]) => `<div class="tr-house" data-h="${k}"><i style="background:#${h.hex.toString(16).padStart(6, "0")}"></i><b>${h.name}</b><em>0</em></div>`).join("")),
-    card: el("tr-card", `<p class="tr-q">Ve kterém roce byla založena Univerzita Karlova?</p>
-      <ol class="tr-opts"><li><b>A</b>1212</li><li><b>B</b>1348</li><li><b>C</b>1409</li><li><b>D</b>1526</li></ol><div class="tr-timer"><i></i></div>`),
-    chip: el("tr-chip", `<small></small><p></p><span></span>`),
+    hud: el("tr-hud", Object.entries(HOUSE).map(([k, h]) => `<div class="tr-house" data-h="${k}"><i style="background:${hex(k)}"></i><b>${h.name}</b><em>0</em></div>`).join("")),
+    phone: el("tr-phone", `<div class="tr-bezel"><div class="tr-screen">
+      <div class="tr-status"><span>9:41</span><i class="tr-island"></i><span class="tr-bat"></span></div>
+      <div class="tr-body">
+        <p class="tr-kolo"></p><p class="tr-title"></p><p class="tr-vs"></p><p class="tr-sub"></p>
+        <div class="tr-t"><i></i></div>
+        <div class="tr-qcard"><small><u></u>Vyhodnocení</small><p></p></div>
+        <div class="tr-mapq"><small><u></u>Mapová otázka</small><p></p>${mapSvg}</div>
+        <ol class="tr-ans">${[0, 1, 2, 3].map((i) => `<li>${letterShield("ABCD"[i])}<span></span><b class="tr-chk"></b><em class="tr-x"></em><span class="tr-seals"><i></i><i></i></span></li>`).join("")}</ol>
+        <div class="tr-confirm">Potvrdit špendlík</div><div class="tr-fb"><small></small><strong></strong><hr><small>Zápis do kroniky</small><p></p></div>
+      </div></div></div>`),
     def: el("tr-def", `<small>Obrana hradu</small><div><i></i><i></i><i></i></div>`),
     pts: el("tr-pts"),
+    end: opts.endCard ? el("tr-end", `<img src="/assets/img/ikona.webp" alt="" width="120" height="120"><strong>Hejtman</strong><span>Věděním dobuď zemi</span><em>App Store · Google Play</em>`) : null,
     fade: el("tr-fade")
   };
+  const q$ = (sel) => ui.phone.querySelector(sel);
   const capMain = ui.cap.querySelector("strong"), capSub = ui.cap.querySelector("span");
-  const answers = [...ui.card.querySelectorAll(".tr-opts li")], timer = ui.card.querySelector(".tr-timer i");
-  const chipSmall = ui.chip.querySelector("small"), chipQ = ui.chip.querySelector("p"), chipA = ui.chip.querySelector("span");
+  const dom = { kolo: q$(".tr-kolo"), title: q$(".tr-title"), vs: q$(".tr-vs"), sub: q$(".tr-sub"), timer: q$(".tr-t i"), qcard: q$(".tr-qcard"), qtext: q$(".tr-qcard p"),
+    mapq: q$(".tr-mapq"), mapqText: q$(".tr-mapq p"), ans: [...ui.phone.querySelectorAll(".tr-ans li")], fb: q$(".tr-fb"), confirm: q$(".tr-confirm"), fbHead: q$(".tr-fb small"), fbMain: q$(".tr-fb strong"), fbFact: q$(".tr-fb p"),
+    pin: q$(".tr-pinsvg"), ping: q$(".tr-ping"), screen: q$(".tr-screen") };
+  const mapPaths = Object.fromEntries([...ui.phone.querySelectorAll(".tr-map path[data-r]")].map((p) => [p.dataset.r, p]));
   const defTowers = [...ui.def.querySelectorAll("i")];
   const hudRows = Object.fromEntries([...ui.hud.querySelectorAll(".tr-house")].map((e) => [e.dataset.h, e.querySelector("em")]));
 
@@ -421,47 +447,81 @@ export function createTrailer(host, opts = {}) {
     [3.8, 8.4, "Odpověz správně, získej území", "Každá otázka je tah"],
     [8.7, 14.2, "Tři rody, jedna koruna", "Soupeři nespí"],
     [14.5, 19.7, "Tři útoky a hrad padne", "Dlouhá hra o hrady"],
-    [20.4, 23.4, "Věděním dobuď zemi", "Hejtman"]
+    [20.4, opts.endCard ? 22.6 : 23.4, "Věděním dobuď zemi", "Hejtman"]
   ];
-  const CHIPS = [
-    [8.6, "blue", "Hlavní město Rakouska?", "Vídeň"], [9.5, "red", "Nejvyšší hora Česka?", "Sněžka"],
-    [10.4, "green", "Ukaž na mapě: Chrudimsko", "Přesně"], [11.3, "red", "Řeka protékající Prahou?", "Vltava"],
-    [12.2, "red", "Rok bitvy na Bílé hoře?", "1620"], [13.1, "green", "Kdo založil Karlův most?", "Karel IV."]
+  // Otázky jako ve hře: hlavička, otázka, čtyři odpovědi, vyhodnocení a zápis do kroniky.
+  const HN = { red: "Tvůj rod", blue: "Rod Opat", green: "Rod Maršálek" };
+  const QS = [
+    { t0: 4.1, rev: 6.2, pick: 1, ok: 1, o: "red", foe: "green", kolo: "KOLO 1/10 · Dějiny", title: "Boj o Žatecko", sub: "Výsledek tvého útoku",
+      q: "Ve kterém roce byla založena Univerzita Karlova?", a: ["1212", "1348", "1409", "1526"], fact: "Univerzitu Karlovu založil Karel IV. roku 1348." },
+    { t0: 8.6, rev: 9.1, pick: 1, ok: 1, o: "blue", kolo: "KOLO 2/10 · Zeměpis", title: "Boj o Bechyňsko", sub: "Útok rodu Opat",
+      q: "Hlavní město Rakouska?", a: ["Salzburg", "Vídeň", "Linec", "Štýrský Hradec"], fact: "Vídeň leží na Dunaji." },
+    { t0: 9.5, rev: 10.0, pick: 0, ok: 0, o: "red", kolo: "KOLO 3/10 · Příroda", title: "Boj o Chebsko", sub: "Výsledek tvého útoku",
+      q: "Nejvyšší hora České republiky?", a: ["Sněžka", "Lysá hora", "Praděd", "Radhošť"], fact: "Sněžka měří 1 603 metrů." },
+    { t0: 10.4, rev: 11.0, o: "green", map: "chrudimsko", kolo: "KOLO 4/10 · Mapa", title: "Boj o Chrudimsko", sub: "Útok rodu Maršálek", q: "Kde leží Chrudimsko?", fact: "Špendlík padl přesně do cíle." },
+    { t0: 11.3, rev: 11.8, pick: 1, ok: 1, o: "red", kolo: "KOLO 5/10 · Zeměpis", title: "Boj o Kouřimsko", sub: "Výsledek tvého útoku",
+      q: "Která řeka protéká Prahou?", a: ["Labe", "Vltava", "Odra", "Morava"], fact: "Vltava je nejdelší řeka v Česku." },
+    { t0: 12.2, rev: 12.7, pick: 1, ok: 1, o: "red", kolo: "KOLO 6/10 · Dějiny", title: "Boj o Jihlavsko", sub: "Výsledek tvého útoku",
+      q: "V jakém roce byla bitva na Bílé hoře?", a: ["1526", "1620", "1648", "1415"], fact: "Bitva se odehrála 8. listopadu 1620." },
+    { t0: 13.1, rev: 13.6, pick: 0, ok: 0, o: "green", kolo: "KOLO 7/10 · Dějiny", title: "Boj o Olomoucko", sub: "Útok rodu Maršálek",
+      q: "Kdo dal založit Karlův most?", a: ["Karel IV.", "Václav IV.", "Jan Lucemburský", "Přemysl Otakar II."], fact: "Základní kámen byl položen roku 1357." }
   ];
+  let curQ = -1;
   const win = (t, a, b, f = 0.3) => smooth((t - a) / f) * (1 - smooth((t - (b - f)) / f));
   const setText = (node, s) => { if (node.textContent !== s) node.textContent = s; };
   const setCls = (node, cls, on) => node.classList.toggle(cls, on);
+  const pinPos = REGIONS[PIN.region].pole;
 
   function overlays(t, counts) {
     // titulky
-    let c = CAPS.find((x) => t >= x[0] && t < x[1]);
-    if (c) { setText(capMain, c[2]); setText(capSub, c[3]); ui.cap.style.opacity = win(t, c[0], c[1], 0.35); ui.cap.style.transform = `translateY(${(1 - win(t, c[0], c[1], 0.35)) * 10}px)`; }
+    const c = CAPS.find((x) => t >= x[0] && t < x[1]);
+    if (c) { const w = win(t, c[0], c[1], 0.35); setText(capMain, c[2]); setText(capSub, c[3]); ui.cap.style.opacity = w; ui.cap.style.transform = `translateY(${(1 - w) * 10}px)`; }
     else ui.cap.style.opacity = 0;
-    // body
     for (const k in hudRows) setText(hudRows[k], String(counts[k]));
-    ui.hud.style.opacity = smooth((t - 2.6) / 0.5) * (1 - smooth((t - 23.3) / 0.4));
-    // otázka
-    const co = win(t, 4.1, 7.5, 0.35);
-    ui.card.style.opacity = co; ui.card.style.transform = `translateX(${(1 - co) * 24}px)`;
-    timer.style.width = `${100 - 46 * clamp((t - 4.5) / 1.7)}%`;
-    const picked = t > 6.2, right = t > 6.45;
-    answers.forEach((o, i) => { setCls(o, "pick", picked && i === 1 && !right); setCls(o, "ok", right && i === 1); setCls(o, "dim", right && i !== 1); });
-    // rychlé otázky
-    const ch = CHIPS.find((x) => t >= x[0] && t < x[0] + 0.95);
-    if (ch) {
-      const u = (t - ch[0]) / 0.95, o = smooth(u / 0.18) * (1 - smooth((u - 0.8) / 0.2));
-      setText(chipSmall, HOUSE[ch[1]].name); setText(chipQ, ch[2]); setText(chipA, ch[3]);
-      ui.chip.dataset.h = ch[1]; setCls(ui.chip, "ans", u > 0.45);
-      ui.chip.style.opacity = o; ui.chip.style.transform = `translateX(${(1 - o) * 22}px)`;
-    } else ui.chip.style.opacity = 0;
+    ui.hud.style.opacity = smooth((t - 2.6) / 0.5) * (1 - smooth((t - (opts.endCard ? 22.5 : 23.3)) / 0.4));
+    // telefon s otázkou jako ve hře
+    const pw = win(t, 3.8, 14.3, 0.5), pin = easeOutBack((t - 3.8) / 0.7), out = smooth((t - 13.9) / 0.4);
+    ui.phone.style.opacity = clamp(pw * 1.4);
+    const bob = Math.sin(t * 1.6) * 0.8;
+    ui.phone.style.transform = `translate3d(${(1 - Math.min(pin, 1)) * 60 + out * 40}%, ${bob}%, 0) rotateY(${-14 + Math.sin(t * 0.9) * 2.5}deg) rotateX(${3 + Math.cos(t * 1.1)}deg)`;
+    if (pw > 0.001) {
+      let qi = 0; QS.forEach((q, i) => { if (t >= q.t0) qi = i; });
+      const q = QS[qi];
+      if (qi !== curQ) {
+        curQ = qi;
+        setText(dom.kolo, q.kolo); setText(dom.title, q.title); setText(dom.sub, q.sub);
+        dom.vs.innerHTML = q.foe ? `${shield(hex(q.o))}<svg class="tr-sw" viewBox="0 0 24 24"><path d="M5 19 19 5m-3 0h3v3M5 5l14 14" stroke="#58645C" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>${shield(hex(q.foe))}<span>Rod Dubských</span>` : `${shield(hex(q.o))}<span>${HN[q.o]}</span>`;
+        const text = q.q;
+        dom.qtext.innerHTML = `<b>${text[0]}</b>${text.slice(1)}`;
+        dom.mapqText.innerHTML = `<b>${text[0]}</b>${text.slice(1)}`;
+        setCls(dom.qcard, "off", !!q.map); setCls(dom.mapq, "on", !!q.map); setCls(ui.phone.querySelector(".tr-ans"), "off", !!q.map);
+        if (!q.map) dom.ans.forEach((li, i) => setText(li.querySelector("span"), q.a[i]));
+        for (const id in mapPaths) setCls(mapPaths[id], "hit", false);
+      }
+      const rev = t >= q.rev, aim = !rev && t >= q.rev - 0.25;
+      dom.timer.style.width = `${100 - 55 * clamp((t - q.t0) / (q.rev - q.t0 + 0.2))}%`;
+      dom.ans.forEach((li, i) => { setCls(li, "pick", !q.map && aim && i === q.pick); setCls(li, "ok", !q.map && rev && i === q.ok); setCls(li, "dim", !q.map && rev && i !== q.ok); });
+      setCls(dom.fb, "on", rev);
+      setCls(dom.confirm, "on", !!q.map && !rev && t >= q.t0 + 0.7);
+      setText(dom.fbHead, q.o === "red" ? "Tvoje odpověď" : "Odpověď soupeře"); setText(dom.fbMain, q.map ? "Přesně" : "Správně"); setText(dom.fbFact, q.fact);
+      if (q.map) {
+        setCls(mapPaths[q.map], "hit", rev);
+        const k = clamp((t - (q.t0 + 0.25)) / 0.5), drop = (1 - k * k) * 190;
+        dom.pin.setAttribute("transform", `translate(${pinPos[0]} ${pinPos[1] - drop})`);
+        dom.pin.style.opacity = k > 0 ? 1 : 0;
+        const pg = clamp((t - (q.t0 + 0.75)) / 0.6); dom.ping.setAttribute("r", String(30 + pg * 150)); dom.ping.style.opacity = pg > 0 && pg < 1 ? 1 - pg : 0;
+      }
+    }
     // obrana hradu
-    const dv = win(t, 14.6, 19.4, 0.3); ui.def.style.opacity = dv;
+    ui.def.style.opacity = win(t, 14.6, 19.4, 0.3);
     defTowers.forEach((d, i) => setCls(d, "down", t > blue.hits[i] + 0.02));
     // body za odpověď
     const pl = attacks.find((a) => a.label && t >= a.impact && t < a.impact + 1.2);
     if (pl) { const u = (t - pl.impact) / 1.2; setText(ui.pts, pl.label); ui.pts.style.opacity = 1 - smooth((u - 0.5) / 0.5); ui.pts.style.transform = `translateY(${-u * 36}px)`; } else ui.pts.style.opacity = 0;
+    // závěrečná karta (jen v záznamu pro sítě)
+    if (ui.end) { const e = smooth((t - 22.75) / 0.45); ui.end.style.opacity = e; ui.end.style.transform = `scale(${0.94 + 0.06 * e})`; }
     // prolnutí
-    ui.fade.style.opacity = Math.max(1 - smooth(t / 0.45), smooth((t - (DURATION - 0.5)) / 0.45));
+    ui.fade.style.opacity = Math.max(1 - smooth(t / 0.45), opts.endCard ? 0 : smooth((t - (DURATION - 0.5)) / 0.45));
   }
 
   /* ---------- snímek ---------- */
@@ -586,7 +646,7 @@ export function createTrailer(host, opts = {}) {
     camera.updateProjectionMatrix();
     // částice
     const scale = renderer.domElement.height / (2 * Math.tan((camera.fov * Math.PI) / 360));
-    for (const sys of [sparks, dust]) { sys.material.uniforms.uTime.value = t; sys.material.uniforms.uScale.value = scale; }
+    for (const sys of [sparks, dust, motes]) { sys.material.uniforms.uTime.value = t; sys.material.uniforms.uScale.value = scale; }
     overlays(t, counts);
     renderer.render(scene, camera);
     lastT = t;
