@@ -58,6 +58,12 @@
 
 <main class="land">
 
+  <section class="trailer-sec" aria-label="Ukázka ze hry">
+    <div class="trailer" id="trailer" role="img" aria-label="Animace ze hry: tři rody si rozdělují kraje Koruny české, otázky z aplikace rozhodují o dobytí území, rod stoupá ve hodnostech a vítěz získá korunu.">
+      <button class="tr-toggle" id="trailer-toggle" type="button" aria-label="Zastavit animaci" hidden></button>
+    </div>
+  </section>
+
   <section class="land-sec" id="jak-se-hraje" aria-labelledby="h-jak">
     <div class="sec-head">
       <p class="kicker">Jak se hraje</p>
@@ -110,5 +116,35 @@
   <p class="ident">Provozovatel: DyZi s.r.o., IČO 21365792 · <a href="/podpora/">Údaje o provozovateli a kontakt</a></p>
 </footer>
 </div>
+
+<script type="module">
+  // Animace ze hry (three.js) se stáhne až ve chvíli, kdy je vidět.
+  const host = document.getElementById("trailer");
+  const toggle = document.getElementById("trailer-toggle");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let player = null, visible = false, wanted = !still, failed = false;
+  const sync = () => {
+    if (!player) return;
+    if (wanted && visible && !document.hidden) player.play(); else player.pause();
+    toggle.setAttribute("aria-label", wanted ? "Zastavit animaci" : "Spustit animaci");
+    toggle.dataset.state = wanted ? "playing" : "paused";
+  };
+  async function start() {
+    try {
+      const { createTrailer } = await import("/assets/js/trailer.js");
+      player = createTrailer(host, { startAt: 0 });
+      if (!wanted) player.render(22.6);
+      host.classList.add("tr-live");
+      toggle.hidden = false;
+      sync();
+    } catch (e) { failed = true; host.classList.add("tr-failed"); }
+  }
+  new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+    if (visible && !player && !failed) start(); else sync();
+  }, { rootMargin: "200px" }).observe(host);
+  document.addEventListener("visibilitychange", sync);
+  toggle.addEventListener("click", () => { wanted = !wanted; sync(); });
+</script>
 </body>
 </html>
