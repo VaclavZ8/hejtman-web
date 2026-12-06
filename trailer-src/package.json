@@ -1,0 +1,10 @@
+{
+  "name": "hejtman-trailer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild trailer.js --bundle --minify --format=esm --target=es2020 --outfile=../assets/js/trailer.js"
+  },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
