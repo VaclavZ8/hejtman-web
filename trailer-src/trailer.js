@@ -58,42 +58,40 @@ const attacks = [
   { from: "zatecko", to: "kourimsko", o: "red", launch: 11.85 },
   { from: "kourimsko", to: "jihlavsko", o: "red", launch: 12.75 },
   { from: "chrudimsko", to: "olomoucko", o: "green", launch: 13.65 },
-  // dobývání hradu v Brněnsku: tři útoky, tři věže
-  { from: "jihlavsko", to: "brnensko", o: "red", launch: 15.35, hit: 0 },
-  { from: "jihlavsko", to: "brnensko", o: "red", launch: 16.65, hit: 1 },
-  { from: "jihlavsko", to: "brnensko", o: "red", launch: 17.95, hit: 2 },
+  // série vítězství rodu Ty: hodnost roste
+  { from: "jihlavsko", to: "brnensko", o: "red", launch: 15.0 },
+  { from: "brnensko", to: "hradistsko", o: "red", launch: 15.85 },
+  { from: "kourimsko", to: "prazsko", o: "red", launch: 16.7 },
+  { from: "kourimsko", to: "boleslavsko", o: "red", launch: 17.55 },
   // vítězství
-  { from: "kourimsko", to: "prazsko", o: "red", launch: 20.6 },
-  { from: "kourimsko", to: "boleslavsko", o: "red", launch: 20.9 },
-  { from: "brnensko", to: "hradistsko", o: "red", launch: 21.2 }
+  { from: "hradistsko", to: "opavsko", o: "red", launch: 20.55 },
+  { from: "brnensko", to: "olomoucko", o: "red", launch: 20.85 },
+  { from: "kourimsko", to: "chrudimsko", o: "red", launch: 21.15 }
 ];
 for (const a of attacks) a.impact = a.launch + IMPACT_DELAY;
 
 const flips = [
   { t: 2.7, r: "plzensko", o: "red" }, { t: 3.0, r: "brnensko", o: "blue" }, { t: 3.3, r: "hradecko", o: "green" }
 ];
-for (const a of attacks) {
-  // hrad padá až třetím zásahem; první dva útoky kraj nezískají
-  if (a.hit === 0 || a.hit === 1) continue;
-  flips.push({ t: a.impact, r: a.to, o: a.o });
-}
+for (const a of attacks) flips.push({ t: a.impact, r: a.to, o: a.o });
 const flipsBy = {};
 for (const f of flips) (flipsBy[f.r] ||= []).push(f);
 for (const k in flipsBy) flipsBy[k].sort((a, b) => a.t - b.t);
 
-const castles = [
-  { id: "c-red", region: "plzensko", o: "red", tIn: 2.0 },
-  { id: "c-blue", region: "brnensko", o: "blue", tIn: 2.3, hits: [15.9, 17.2, 18.5], tDead: 18.5 },
-  { id: "c-green", region: "hradecko", o: "green", tIn: 2.6 },
-  { id: "c-red2", region: "brnensko", o: "red", tIn: 19.5 }
+const banners = [
+  { id: "b-red", region: "plzensko", o: "red", tIn: 2.0 },
+  { id: "b-blue", region: "brnensko", o: "blue", tIn: 2.3 },
+  { id: "b-green", region: "hradecko", o: "green", tIn: 2.6 }
 ];
+for (const b of banners) b.tOut = (flipsBy[b.region] || []).map((f) => f.t).filter((t) => t > b.tIn + 1)[0] ?? 1e9;
+const RANKUP = { region: "kourimsko", t: 18.3 };
 const PIN = { region: "chrudimsko", t: 11.1 };
 const CROWN = { region: "kourimsko", t: 21.6 };
 
 const shakes = [];
-for (const a of attacks) shakes.push({ t: a.impact, amp: a.hit != null ? 0.25 : 0.07 });
-shakes.push({ t: 18.5, amp: 0.4 }, { t: CROWN.t, amp: 0.06 });
-for (const c of castles) shakes.push({ t: c.tIn + 0.7, amp: 0.07 });
+for (const a of attacks) shakes.push({ t: a.impact, amp: 0.07 });
+shakes.push({ t: RANKUP.t, amp: 0.3 }, { t: CROWN.t, amp: 0.06 });
+for (const b of banners) shakes.push({ t: b.tIn + 0.7, amp: 0.05 });
 
 /* kamera: [čas, pozice, cíl, zorný úhel] */
 const CAM = [
@@ -105,8 +103,8 @@ const CAM = [
   [11.0, [4.5, 8.2, 6.2], [2.2, 0, 0], 38],
   [13.2, [2.0, 12.2, 10.4], [1.4, 0, 0.5], 45],
   [14.6, [1.2, 4.4, 8.6], [2.6, 0.2, 2.1], 34],
-  [17.0, [5.6, 3.5, 6.3], [3.2, 0.5, 2.7], 32],
-  [18.9, [2.0, 3.1, 6.7], [3.2, 0.4, 2.7], 32],
+  [16.6, [2.4, 9.4, 9.6], [1.4, 0, 0.8], 40],
+  [18.6, [0.8, 8.2, 8.6], [0.8, 0.2, 0.8], 38],
   [20.2, [0, 10.0, 12.0], [0, 0.3, 0.6], 40],
   [22.3, [-5.2, 6.4, 7.6], [-1.5, 1.9, 0], 36],
   [24.0, [-11, 3.6, 9.8], [-0.8, 0.8, 0], 40]
@@ -200,29 +198,16 @@ const pyrG = new ConeGeometry(1, 1, 4); pyrG.rotateY(Math.PI / 4);
 function part(geo, mat, sx, sy, sz, x, y, z) {
   const m = new Mesh(geo, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, z); return m;
 }
-function makeCastle(hex) {
-  const stone = new MeshStandardMaterial({ color: 0xdccfae, roughness: 0.9 });
+function makeBanner(hex) {
   const dark = new MeshStandardMaterial({ color: 0x3a2c1c, roughness: 0.9 });
-  const roof = new MeshStandardMaterial({ color: hex, roughness: 0.55, emissive: new Color(hex).multiplyScalar(0.12) });
+  const wax = new MeshStandardMaterial({ color: hex, roughness: 0.5, emissive: new Color(hex).multiplyScalar(0.16) });
   const g = new Group();
-  const body = new Group(); g.add(body);
-  body.add(part(boxG, stone, 1.2, 0.26, 0.8, 0, 0.13, 0));
-  const keep = new Group(); keep.position.set(0, 0.26, -0.14); body.add(keep);
-  keep.add(part(boxG, stone, 0.54, 0.82, 0.5, 0, 0.41, 0));
-  keep.add(part(pyrG, roof, 0.46, 0.5, 0.46, 0, 1.07, 0));
-  const pole = part(cylG, dark, 0.012, 0.5, 0.012, 0, 1.58, 0); keep.add(pole);
-  const flag = new Mesh(new PlaneGeometry(0.34, 0.2), new MeshStandardMaterial({ color: hex, side: DoubleSide, roughness: 0.6, emissive: new Color(hex).multiplyScalar(0.25) }));
-  flag.position.set(0.17, 1.72, 0); keep.add(flag);
-  const towers = [];
-  [-0.5, 0, 0.5].forEach((x, i) => {
-    const t = new Group(); t.position.set(x, 0.26, 0.28); body.add(t);
-    t.add(part(cylG, stone, 0.15, 0.52, 0.15, 0, 0.26, 0));
-    t.add(part(coneG, roof, 0.2, 0.3, 0.2, 0, 0.67, 0));
-    if (i === 1) t.add(part(boxG, dark, 0.2, 0.2, 0.05, 0, 0.1, 0.14));
-    towers.push(t);
-  });
-  g.scale.setScalar(0.92);
-  return { group: g, body, keep, flag, towers };
+  g.add(part(cylG, wax, 0.34, 0.07, 0.34, 0, 0.035, 0));
+  g.add(part(cylG, dark, 0.016, 1.5, 0.016, 0, 0.76, 0));
+  g.add(part(new SphereGeometry(1, 10, 8), new MeshStandardMaterial({ color: 0xe8bd54, metalness: 0.7, roughness: 0.3 }), 0.04, 0.04, 0.04, 0, 1.53, 0));
+  const flag = new Mesh(new PlaneGeometry(0.56, 0.34, 6, 1), new MeshStandardMaterial({ color: hex, side: DoubleSide, roughness: 0.6, emissive: new Color(hex).multiplyScalar(0.28) }));
+  flag.position.set(0.28, 1.28, 0); g.add(flag);
+  return { group: g, flag };
 }
 
 /* ---------- koruna ---------- */
@@ -240,6 +225,24 @@ function makeCrown() {
   band.position.set(0, 0.06, 0); g.add(band);
   return g;
 }
+
+/* ---------- obrazovky ze hry v telefonu ---------- */
+const PHONE = [3.8, 19.2];
+// Skutečné snímky obrazovky z webové verze hry (assets/img/trailer/*.webp). tap = [x, y, čas] jako podíl obrazovky.
+const SHOTS = [
+  { img: "uvod", t0: 3.8, t1: 5.5 },
+  { img: "otazka", t0: 5.4, t1: 6.4, tap: [0.45, 0.4, 5.95] },
+  { img: "spravne", t0: 6.3, t1: 7.5 },
+  { img: "souboj", t0: 7.4, t1: 8.9 },
+  { img: "otazka2", t0: 8.8, t1: 9.7 },
+  { img: "otazka2-ok", t0: 9.6, t1: 10.3 },
+  { img: "tip", t0: 10.2, t1: 11.1 },
+  { img: "mapa", t0: 11.0, t1: 11.8 },
+  { img: "mapa-tip", t0: 11.7, t1: 12.7, tap: [0.68, 0.36, 11.7] },
+  { img: "mapa-vysledek", t0: 12.6, t1: 14.6 },
+  { img: "menu", t0: 14.5, t1: 17.5, tap: [0.5, 0.27, 16.5] },
+  { img: "vysledek", t0: 17.4, t1: 19.2 }
+];
 
 /* ---------- přehrávač ---------- */
 export function createTrailer(host, opts = {}) {
@@ -299,33 +302,13 @@ export function createTrailer(host, opts = {}) {
     regions[id] = { id, group, cap, side, delay: 0.1 + dist * 0.2, x: wx(r.pole[0]) };
   }
 
-  /* hrady */
-  const castleObjs = castles.map((c) => {
-    const k = makeCastle(HOUSE[c.o].hex);
+  /* prapory výchozích krajů */
+  const bannerObjs = banners.map((c) => {
+    const k = makeBanner(HOUSE[c.o].hex);
     k.group.position.copy(pole[c.region]);
     scene.add(k.group);
     return { ...c, ...k };
   });
-  const rubble = part(boxG, new MeshStandardMaterial({ color: 0x8b7f66, roughness: 1 }), 1.1, 0.12, 0.8, pole.brnensko.x, 0, pole.brnensko.z);
-  scene.add(rubble);
-
-  /* trosky */
-  const debris = [];
-  const stoneMatD = new MeshStandardMaterial({ color: 0xcfc2a0, roughness: 0.95 });
-  const R = rng(7);
-  const addDebris = (t0, at, n, speed, up) => {
-    for (let i = 0; i < n; i++) {
-      const a = R() * Math.PI * 2, s = speed * (0.4 + R());
-      debris.push({ t0, p: at.clone(), v: new Vector3(Math.cos(a) * s, up * (0.6 + R()), Math.sin(a) * s), r: new Vector3(R() * 9, R() * 9, R() * 9), size: 0.05 + R() * 0.08, life: 1.6 + R() * 0.6 });
-    }
-  };
-  const towerSpot = (castle, i) => new Vector3(pole[castle.region].x + (i - 1) * 0.46, H0 + 0.5, pole[castle.region].z + 0.26);
-  const blue = castles.find((c) => c.hits);
-  blue.hits.forEach((t, i) => addDebris(t, towerSpot(blue, i), 12, 1.6, 3.4));
-  addDebris(18.5, new Vector3(pole.brnensko.x, H0 + 0.7, pole.brnensko.z), 42, 2.4, 4.2);
-  const debrisMesh = new InstancedMesh(boxG, stoneMatD, debris.length);
-  debrisMesh.instanceMatrix.setUsage(DynamicDrawUsage); debrisMesh.frustumCulled = false; scene.add(debrisMesh);
-  const dummy = new Object3D();
 
   /* částice */
   const sparkList = [], dustList = [];
@@ -341,16 +324,20 @@ export function createTrailer(host, opts = {}) {
   for (const a of attacks) {
     const at = pole[a.to].clone(); at.y = H0 + 0.1;
     const hc = new Color(HOUSE[a.o].light);
-    burst(sparkList, a.impact, at, a.hit != null ? 18 : 30, 2.4, 3.4, [hc, gold, pale], 0.14, 1.1);
+    burst(sparkList, a.impact, at, 30, 2.4, 3.4, [hc, gold, pale], 0.14, 1.1);
     burst(dustList, a.impact, at, 8, 0.9, 0.7, [dustC], 0.7, 1.5);
   }
-  for (const c of castles) {
+  for (const c of banners) {
     const at = pole[c.region].clone(); at.y = H0 + 0.1;
     burst(dustList, c.tIn + 0.7, at, 14, 1.2, 0.6, [dustC], 0.9, 1.5);
   }
-  blue.hits.forEach((t, i) => { const at = towerSpot(blue, i); burst(dustList, t, at, 14, 1.3, 1.2, [dustC], 0.9, 1.8); burst(sparkList, t, at, 10, 2, 3, [gold, pale], 0.12, 1); });
-  burst(dustList, 18.5, new Vector3(pole.brnensko.x, H0 + 0.4, pole.brnensko.z), 34, 2, 1.6, [dustC], 0.95, 2.2);
-  burst(sparkList, 18.5, new Vector3(pole.brnensko.x, H0 + 0.6, pole.brnensko.z), 30, 3, 4, [gold, pale], 0.14, 1.2);
+  // nová hodnost: zlatý gejzír z kraje
+  { const at = new Vector3(pole[RANKUP.region].x, H0 + 0.2, pole[RANKUP.region].z);
+    for (let i = 0; i < 110; i++) {
+      const a = P() * Math.PI * 2, sp = 0.8 + P() * 2.6;
+      sparkList.push({ t0: RANKUP.t + P() * 0.35, pos: [at.x, at.y, at.z], vel: [Math.cos(a) * sp, 2.6 + P() * 3.4, Math.sin(a) * sp],
+        col: [gold, pale, new Color(HOUSE.red.light)][(P() * 3) | 0], size: 0.1 + P() * 0.1, life: 1.3 + P() * 0.9 });
+    } }
   const cp = new Vector3(pole.kourimsko.x, 3.0, pole.kourimsko.z);
   for (let i = 0; i < 160; i++) {
     const a = P() * Math.PI * 2, s = 0.6 + P() * 1.8;
@@ -381,9 +368,9 @@ export function createTrailer(host, opts = {}) {
     const fl = new Sprite(goldMat.clone()); fl.visible = false; fl.position.set(to.x, H0 + 0.4, to.z); scene.add(fl);
     return { a, curve, trail, ring, ring2, fl, to };
   });
-  const landRings = castles.map((c) => {
-    const r = new Mesh(new RingGeometry(0.3, 0.36, 48), new MeshBasicMaterial({ color: 0xfff0c0, transparent: true, blending: AdditiveBlending, depthWrite: false, side: DoubleSide }));
-    r.rotation.x = -Math.PI / 2; r.visible = false; r.position.set(pole[c.region].x, H0 + 0.04, pole[c.region].z); scene.add(r); return r;
+  const rankRings = [0, 0.16, 0.32].map(() => {
+    const r = new Mesh(new RingGeometry(0.3, 0.37, 64), new MeshBasicMaterial({ color: 0xffe3a0, transparent: true, blending: AdditiveBlending, depthWrite: false, side: DoubleSide }));
+    r.rotation.x = -Math.PI / 2; r.visible = false; r.position.set(pole[RANKUP.region].x, H0 + 0.05, pole[RANKUP.region].z); scene.add(r); return r;
   });
 
   /* špendlík mapové otázky */
@@ -404,73 +391,42 @@ export function createTrailer(host, opts = {}) {
   /* ---------- překryvy ---------- */
   const el = (cls, html = "", parent = host) => { const d = document.createElement("div"); d.className = cls; if (html) d.innerHTML = html; parent.append(d); return d; };
   const hex = (h) => "#" + HOUSE[h].hex.toString(16).padStart(6, "0");
-  const shield = (color, cls = "") => `<svg class="tr-sh ${cls}" viewBox="0 0 24 28"><path d="M12 1.5 22 5v9c0 6-5 10.5-10 13C7 24.5 2 20 2 14V5z" fill="${color}" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/></svg>`;
-  const letterShield = (l) => `<svg class="tr-ls" viewBox="0 0 24 28"><path d="M12 1.5 22 5v9c0 6-5 10.5-10 13C7 24.5 2 20 2 14V5z" fill="#fffaf0" stroke="#b59a63" stroke-width="1.5"/><text x="12" y="18" text-anchor="middle">${l}</text></svg>`;
-  const mapSvg = (() => {
-    let d = "";
-    for (const [id, r] of Object.entries(REGIONS)) {
-      const p = r.shapes.map((rings) => rings.map((f) => { let o = "M" + f[0] + " " + f[1]; for (let i = 2; i < f.length; i += 2) o += "L" + f[i] + " " + f[i + 1]; return o + "Z"; }).join("")).join("");
-      d += `<path data-r="${id}" d="${p}" fill-rule="evenodd"/>`;
-    }
-    return `<svg class="tr-map" viewBox="40 20 920 530">${d}<g class="tr-pinsvg"><circle class="tr-ping" r="40"/><path d="M0 0c-14-22-24-32-24-48a24 24 0 0 1 48 0c0 16-10 26-24 48z" transform="translate(0 0)"/><circle cy="-48" r="9"/></g></svg>`;
-  })();
+  const RANKS = ["Zeman", "Vladyka", "Rytíř", "Pán", "Hradní pán", "Purkrabí", "Hejtman", "Vrchní hejtman", "Zemský hejtman", "Nejvyšší purkrabí", "Zemský správce", "Královský rádce", "Ochránce Koruny", "Pán Koruny"];
+  const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV"];
+  const base = opts.assetBase ?? "/assets/img/trailer/";
+  const imgs = [...new Set(SHOTS.map((x) => x.img))];
   const ui = {
     vignette: el("tr-vignette"),
     cap: el("tr-cap", `<strong></strong><span></span>`),
     hud: el("tr-hud", Object.entries(HOUSE).map(([k, h]) => `<div class="tr-house" data-h="${k}"><i style="background:${hex(k)}"></i><b>${h.name}</b><em>0</em></div>`).join("")),
     phone: el("tr-phone", `<div class="tr-bezel"><div class="tr-screen">
       <div class="tr-status"><span>9:41</span><i class="tr-island"></i><span class="tr-bat"></span></div>
-      <div class="tr-body">
-        <p class="tr-kolo"></p><p class="tr-title"></p><p class="tr-vs"></p><p class="tr-sub"></p>
-        <div class="tr-t"><i></i></div>
-        <div class="tr-qcard"><small><u></u>Vyhodnocení</small><p></p></div>
-        <div class="tr-mapq"><small><u></u>Mapová otázka</small><p></p>${mapSvg}</div>
-        <ol class="tr-ans">${[0, 1, 2, 3].map((i) => `<li>${letterShield("ABCD"[i])}<span></span><b class="tr-chk"></b><em class="tr-x"></em><span class="tr-seals"><i></i><i></i></span></li>`).join("")}</ol>
-        <div class="tr-confirm">Potvrdit špendlík</div><div class="tr-fb"><small></small><strong></strong><hr><small>Zápis do kroniky</small><p></p></div>
-      </div></div></div>`),
-    def: el("tr-def", `<small>Obrana hradu</small><div><i></i><i></i><i></i></div>`),
+      <div class="tr-shots">${imgs.map((n) => `<img class="tr-shot" data-n="${n}" src="${base}${n}.webp" alt="" decoding="async" draggable="false">`).join("")}<i class="tr-tap"></i></div>
+      </div></div>`),
+    rank: el("tr-rank", `<small>Hodnost rodu</small><strong></strong><div class="tr-steps">${RANKS.map((_, i) => `<i><b>${ROMAN[i]}</b></i>`).join("")}</div><div class="tr-rk-foot"><span>Zeman</span><em>1 085 → 1 109</em><span>Pán Koruny</span></div>`),
     pts: el("tr-pts"),
     end: opts.endCard ? el("tr-end", `<img src="/assets/img/ikona.webp" alt="" width="120" height="120"><strong>Hejtman</strong><span>Věděním dobuď zemi</span><em>App Store · Google Play</em>`) : null,
     fade: el("tr-fade")
   };
   const q$ = (sel) => ui.phone.querySelector(sel);
   const capMain = ui.cap.querySelector("strong"), capSub = ui.cap.querySelector("span");
-  const dom = { kolo: q$(".tr-kolo"), title: q$(".tr-title"), vs: q$(".tr-vs"), sub: q$(".tr-sub"), timer: q$(".tr-t i"), qcard: q$(".tr-qcard"), qtext: q$(".tr-qcard p"),
-    mapq: q$(".tr-mapq"), mapqText: q$(".tr-mapq p"), ans: [...ui.phone.querySelectorAll(".tr-ans li")], fb: q$(".tr-fb"), confirm: q$(".tr-confirm"), fbHead: q$(".tr-fb small"), fbMain: q$(".tr-fb strong"), fbFact: q$(".tr-fb p"),
-    pin: q$(".tr-pinsvg"), ping: q$(".tr-ping"), screen: q$(".tr-screen") };
-  const mapPaths = Object.fromEntries([...ui.phone.querySelectorAll(".tr-map path[data-r]")].map((p) => [p.dataset.r, p]));
-  const defTowers = [...ui.def.querySelectorAll("i")];
+  const shotEls = Object.fromEntries([...ui.phone.querySelectorAll(".tr-shot")].map((e) => [e.dataset.n, e]));
+  const tapEl = q$(".tr-tap");
+  const rankName = ui.rank.querySelector("strong"), rankSteps = [...ui.rank.querySelectorAll(".tr-steps i")], rankPts = ui.rank.querySelector(".tr-rk-foot em");
   const hudRows = Object.fromEntries([...ui.hud.querySelectorAll(".tr-house")].map((e) => [e.dataset.h, e.querySelector("em")]));
+  const ready = Promise.all(Object.values(shotEls).map((im) => im.decode().catch(() => {})));
 
   const CAPS = [
     [0.5, 3.5, "Čtrnáct krajů čeká na pána", "Kraje Koruny české"],
     [3.8, 8.4, "Odpověz správně, získej území", "Každá otázka je tah"],
     [8.7, 14.2, "Tři rody, jedna koruna", "Soupeři nespí"],
-    [14.5, 19.7, "Tři útoky a hrad padne", "Dlouhá hra o hrady"],
+    [14.5, 19.7, "Od zemana až ke Koruně", "Vítězstvími stoupáš ve šlechtické hodnosti"],
     [20.4, opts.endCard ? 22.6 : 23.4, "Věděním dobuď zemi", "Hejtman"]
   ];
-  // Otázky jako ve hře: hlavička, otázka, čtyři odpovědi, vyhodnocení a zápis do kroniky.
-  const HN = { red: "Tvůj rod", blue: "Rod Opat", green: "Rod Maršálek" };
-  const QS = [
-    { t0: 4.1, rev: 6.2, pick: 1, ok: 1, o: "red", foe: "green", kolo: "KOLO 1/10 · Dějiny", title: "Boj o Žatecko", sub: "Výsledek tvého útoku",
-      q: "Ve kterém roce byla založena Univerzita Karlova?", a: ["1212", "1348", "1409", "1526"], fact: "Univerzitu Karlovu založil Karel IV. roku 1348." },
-    { t0: 8.6, rev: 9.1, pick: 1, ok: 1, o: "blue", kolo: "KOLO 2/10 · Zeměpis", title: "Boj o Bechyňsko", sub: "Útok rodu Opat",
-      q: "Hlavní město Rakouska?", a: ["Salzburg", "Vídeň", "Linec", "Štýrský Hradec"], fact: "Vídeň leží na Dunaji." },
-    { t0: 9.5, rev: 10.0, pick: 0, ok: 0, o: "red", kolo: "KOLO 3/10 · Příroda", title: "Boj o Chebsko", sub: "Výsledek tvého útoku",
-      q: "Nejvyšší hora České republiky?", a: ["Sněžka", "Lysá hora", "Praděd", "Radhošť"], fact: "Sněžka měří 1 603 metrů." },
-    { t0: 10.4, rev: 11.0, o: "green", map: "chrudimsko", kolo: "KOLO 4/10 · Mapa", title: "Boj o Chrudimsko", sub: "Útok rodu Maršálek", q: "Kde leží Chrudimsko?", fact: "Špendlík padl přesně do cíle." },
-    { t0: 11.3, rev: 11.8, pick: 1, ok: 1, o: "red", kolo: "KOLO 5/10 · Zeměpis", title: "Boj o Kouřimsko", sub: "Výsledek tvého útoku",
-      q: "Která řeka protéká Prahou?", a: ["Labe", "Vltava", "Odra", "Morava"], fact: "Vltava je nejdelší řeka v Česku." },
-    { t0: 12.2, rev: 12.7, pick: 1, ok: 1, o: "red", kolo: "KOLO 6/10 · Dějiny", title: "Boj o Jihlavsko", sub: "Výsledek tvého útoku",
-      q: "V jakém roce byla bitva na Bílé hoře?", a: ["1526", "1620", "1648", "1415"], fact: "Bitva se odehrála 8. listopadu 1620." },
-    { t0: 13.1, rev: 13.6, pick: 0, ok: 0, o: "green", kolo: "KOLO 7/10 · Dějiny", title: "Boj o Olomoucko", sub: "Útok rodu Maršálek",
-      q: "Kdo dal založit Karlův most?", a: ["Karel IV.", "Václav IV.", "Jan Lucemburský", "Přemysl Otakar II."], fact: "Základní kámen byl položen roku 1357." }
-  ];
-  let curQ = -1;
   const win = (t, a, b, f = 0.3) => smooth((t - a) / f) * (1 - smooth((t - (b - f)) / f));
   const setText = (node, s) => { if (node.textContent !== s) node.textContent = s; };
   const setCls = (node, cls, on) => node.classList.toggle(cls, on);
-  const pinPos = REGIONS[PIN.region].pole;
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
 
   function overlays(t, counts) {
     // titulky
@@ -479,42 +435,31 @@ export function createTrailer(host, opts = {}) {
     else ui.cap.style.opacity = 0;
     for (const k in hudRows) setText(hudRows[k], String(counts[k]));
     ui.hud.style.opacity = smooth((t - 2.6) / 0.5) * (1 - smooth((t - (opts.endCard ? 22.5 : 23.3)) / 0.4));
-    // telefon s otázkou jako ve hře
-    const pw = win(t, 3.8, 14.3, 0.5), pin = easeOutBack((t - 3.8) / 0.7), out = smooth((t - 13.9) / 0.4);
+    // telefon se skutečnými obrazovkami ze hry
+    const pw = win(t, PHONE[0], PHONE[1], 0.5), pin = easeOutBack((t - PHONE[0]) / 0.7), out = smooth((t - (PHONE[1] - 0.45)) / 0.45);
     ui.phone.style.opacity = clamp(pw * 1.4);
-    const bob = Math.sin(t * 1.6) * 0.8;
-    ui.phone.style.transform = `translate3d(${(1 - Math.min(pin, 1)) * 60 + out * 40}%, ${bob}%, 0) rotateY(${-14 + Math.sin(t * 0.9) * 2.5}deg) rotateX(${3 + Math.cos(t * 1.1)}deg)`;
+    const bob = Math.sin(t * 1.6) * 0.6;
+    ui.phone.style.transform = `translate3d(${(1 - Math.min(pin, 1)) * 60 + out * 40}%, ${bob}%, 0) rotateY(${-12 + Math.sin(t * 0.9) * 2.5}deg) rotateX(${2 + Math.cos(t * 1.1)}deg)`;
     if (pw > 0.001) {
-      let qi = 0; QS.forEach((q, i) => { if (t >= q.t0) qi = i; });
-      const q = QS[qi];
-      if (qi !== curQ) {
-        curQ = qi;
-        setText(dom.kolo, q.kolo); setText(dom.title, q.title); setText(dom.sub, q.sub);
-        dom.vs.innerHTML = q.foe ? `${shield(hex(q.o))}<svg class="tr-sw" viewBox="0 0 24 24"><path d="M5 19 19 5m-3 0h3v3M5 5l14 14" stroke="#58645C" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>${shield(hex(q.foe))}<span>Rod Dubských</span>` : `${shield(hex(q.o))}<span>${HN[q.o]}</span>`;
-        const text = q.q;
-        dom.qtext.innerHTML = `<b>${text[0]}</b>${text.slice(1)}`;
-        dom.mapqText.innerHTML = `<b>${text[0]}</b>${text.slice(1)}`;
-        setCls(dom.qcard, "off", !!q.map); setCls(dom.mapq, "on", !!q.map); setCls(ui.phone.querySelector(".tr-ans"), "off", !!q.map);
-        if (!q.map) dom.ans.forEach((li, i) => setText(li.querySelector("span"), q.a[i]));
-        for (const id in mapPaths) setCls(mapPaths[id], "hit", false);
+      const op = {}; let tap = null;
+      for (const sh of SHOTS) {
+        const o = smooth((t - sh.t0) / 0.16) * (1 - smooth((t - (sh.t1 - 0.16)) / 0.16));
+        if (o > (op[sh.img] ?? 0)) op[sh.img] = o;
+        if (sh.tap && t >= sh.tap[2] && t < sh.tap[2] + 0.5) tap = sh.tap;
       }
-      const rev = t >= q.rev, aim = !rev && t >= q.rev - 0.25;
-      dom.timer.style.width = `${100 - 55 * clamp((t - q.t0) / (q.rev - q.t0 + 0.2))}%`;
-      dom.ans.forEach((li, i) => { setCls(li, "pick", !q.map && aim && i === q.pick); setCls(li, "ok", !q.map && rev && i === q.ok); setCls(li, "dim", !q.map && rev && i !== q.ok); });
-      setCls(dom.fb, "on", rev);
-      setCls(dom.confirm, "on", !!q.map && !rev && t >= q.t0 + 0.7);
-      setText(dom.fbHead, q.o === "red" ? "Tvoje odpověď" : "Odpověď soupeře"); setText(dom.fbMain, q.map ? "Přesně" : "Správně"); setText(dom.fbFact, q.fact);
-      if (q.map) {
-        setCls(mapPaths[q.map], "hit", rev);
-        const k = clamp((t - (q.t0 + 0.25)) / 0.5), drop = (1 - k * k) * 190;
-        dom.pin.setAttribute("transform", `translate(${pinPos[0]} ${pinPos[1] - drop})`);
-        dom.pin.style.opacity = k > 0 ? 1 : 0;
-        const pg = clamp((t - (q.t0 + 0.75)) / 0.6); dom.ping.setAttribute("r", String(30 + pg * 150)); dom.ping.style.opacity = pg > 0 && pg < 1 ? 1 - pg : 0;
-      }
+      for (const n in shotEls) { const o = op[n] ?? 0; const e = shotEls[n]; e.style.opacity = o; e.style.visibility = o > 0.002 ? "visible" : "hidden"; e.style.transform = `translateY(${(1 - o) * 1.2}%)`; }
+      if (tap) { const u = (t - tap[2]) / 0.5; tapEl.style.cssText = `left:${tap[0] * 100}%;top:${tap[1] * 100}%;opacity:${(1 - u) * 0.75};transform:translate(-50%,-50%) scale(${0.3 + u * 1.5});`; }
+      else tapEl.style.opacity = 0;
     }
-    // obrana hradu
-    ui.def.style.opacity = win(t, 14.6, 19.4, 0.3);
-    defTowers.forEach((d, i) => setCls(d, "down", t > blue.hits[i] + 0.02));
+    // hodnost rodu
+    ui.rank.style.opacity = win(t, 14.6, 19.5, 0.35);
+    const up = t - RANKUP.t, reached = up >= 0;
+    setText(rankName, reached ? RANKS[4] : RANKS[3]);
+    rankSteps.forEach((e, i) => { setCls(e, "on", reached ? i <= 4 : i <= 3); });
+    rankSteps[4].style.transform = reached ? `scale(${1 + 0.5 * Math.exp(-5 * up) * Math.abs(Math.cos(up * 7))})` : "";
+    rankName.style.transform = reached ? `scale(${1 + 0.3 * Math.exp(-5 * up)})` : "";
+    setCls(rankName, "up", reached);
+    setText(rankPts, `${fmt(1085 + Math.round(24 * smooth((t - 17.0) / 1.2)))} rating`);
     // body za odpověď
     const pl = attacks.find((a) => a.label && t >= a.impact && t < a.impact + 1.2);
     if (pl) { const u = (t - pl.impact) / 1.2; setText(ui.pts, pl.label); ui.pts.style.opacity = 1 - smooth((u - 0.5) / 0.5); ui.pts.style.transform = `translateY(${-u * 36}px)`; } else ui.pts.style.opacity = 0;
@@ -554,25 +499,16 @@ export function createTrailer(host, opts = {}) {
       r.cap.color.copy(target); r.side.color.copy(SIDE(target));
       if (flashCol) { r.cap.emissive.copy(flashCol).multiplyScalar(flashK * 0.22); } else r.cap.emissive.setScalar(0);
     }
-    // hrady
-    for (const c of castleObjs) {
-      const dt = t - c.tIn;
-      const g = c.group, base = regions[c.region].h;
-      if (dt < 0 || (c.tDead && t > c.tDead + 0.75)) { g.visible = false; continue; }
+    // prapory výchozích krajů
+    for (const c of bannerObjs) {
+      const dt = t - c.tIn, g = c.group;
+      if (dt < 0 || t > c.tOut + 0.4) { g.visible = false; continue; }
       g.visible = true;
-      const k = clamp(dt / 0.7);
-      g.position.y = base + (1 - easeOutBounce(k)) * 3.2;
-      g.scale.setScalar(0.92 * mix(0.75, 1, easeOut(k)));
-      c.flag.rotation.y = Math.sin(t * 5 + c.tIn) * 0.35;
-      c.towers.forEach((tw, i) => {
-        const hit = c.hits ? c.hits[i] : 1e9, hd = t - hit;
-        if (hd > 0) { const q = smooth(hd / 0.3); tw.scale.y = mix(1, 0.12, q); tw.rotation.z = (i - 1 || 0.6) * 0.35 * q; tw.position.y = 0.26 - 0.08 * q; }
-        else { tw.scale.y = 1; tw.rotation.z = 0; tw.position.y = 0.26; }
-      });
-      if (c.tDead && t > c.tDead) { const q = clamp((t - c.tDead) / 0.6); c.keep.scale.y = mix(1, 0.08, q); c.body.scale.y = mix(1, 0.25, q); }
+      const k = clamp(dt / 0.7), out = smooth((t - c.tOut) / 0.4);
+      g.position.y = regions[c.region].h + (1 - easeOutBounce(k)) * 3.2;
+      g.scale.setScalar(mix(0.75, 1, easeOut(k)) * (1 - out));
+      c.flag.rotation.y = Math.sin(t * 5 + c.tIn) * 0.3;
     }
-    rubble.visible = t > 18.55 && t < 19.9;
-    if (rubble.visible) rubble.position.y = regions.brnensko.h + 0.06;
     // útoky
     let flashAmt = 0, flashAt = null;
     for (const o of attackObjs) {
@@ -582,7 +518,7 @@ export function createTrailer(host, opts = {}) {
         if (vis) { const u = clamp(p - i * 0.045, 0, 1); s.position.copy(o.curve.getPoint(u)); s.scale.setScalar(mix(0.85, 0.08, i / 10)); }
       });
       const di = t - a.impact;
-      const big = a.hit != null ? 1.5 : 1;
+      const big = 1;
       o.ring.visible = di > 0 && di < 0.9;
       if (o.ring.visible) { o.ring.scale.setScalar(1 + easeOut(di / 0.9) * 6 * big); o.ring.material.opacity = (1 - di / 0.9) * 0.9; }
       o.ring2.visible = di > 0.12 && di < 1.2;
@@ -591,12 +527,7 @@ export function createTrailer(host, opts = {}) {
       if (o.fl.visible) { o.fl.scale.setScalar(2.6 * big * (1 - di / 0.5) + 0.4); o.fl.material.opacity = 0.75 * (1 - di / 0.5); }
       if (di > 0 && di < 0.22) { const f = 1 - di / 0.22; if (f > flashAmt) { flashAmt = f; flashAt = o.to; } }
     }
-    for (const c of castles) {
-      const dt = t - (c.tIn + 0.7);
-      const f = 1 - dt / 0.6;
-      if (f > 0 && dt > 0 && f > flashAmt * 0.5) { /* dopad hradu jen prstencem */ }
-    }
-    landRings.forEach((r, i) => { const dt = t - (castles[i].tIn + 0.7); r.visible = dt > 0 && dt < 0.9; if (r.visible) { r.scale.setScalar(1 + easeOut(dt / 0.9) * 5); r.material.opacity = (1 - dt / 0.9) * 0.7; } });
+    rankRings.forEach((r, i) => { const dt = t - RANKUP.t - i * 0.16; r.visible = dt > 0 && dt < 1.4; if (r.visible) { r.scale.setScalar(1 + easeOut(dt / 1.4) * 22); r.material.opacity = (1 - dt / 1.4) * 0.8; } });
     // záblesk světla při dopadu
     if (flashAt) { flash.position.set(flashAt.x, 1.4, flashAt.z); flash.intensity = flashAmt * flashAmt * 5; } else flash.intensity = 0;
     // špendlík
@@ -619,20 +550,6 @@ export function createTrailer(host, opts = {}) {
       crownGlow.material.opacity = 0.85 * smooth(cdt / 0.6) * (1 - smooth((t - 23.3) / 0.6));
       crownLight.position.copy(crown.position); crownLight.intensity = 38 * smooth(cdt / 0.7) * (1 - smooth((t - 23.3) / 0.6));
     } else crownLight.intensity = 0;
-    // trosky
-    debris.forEach((d, i) => {
-      const dt = t - d.t0;
-      if (dt < 0 || dt > d.life) { dummy.scale.setScalar(0); dummy.position.set(0, -9, 0); }
-      else {
-        const y = Math.max(d.p.y + d.v.y * dt - 5 * dt * dt, H0 + 0.04), floor = y <= H0 + 0.041;
-        const mv = floor ? Math.min(dt, (d.v.y + Math.sqrt(d.v.y * d.v.y + 10 * Math.max(0, d.p.y - H0))) / 10) : dt;
-        dummy.position.set(d.p.x + d.v.x * mv, y, d.p.z + d.v.z * mv);
-        dummy.rotation.set(d.r.x * (floor ? mv : dt), d.r.y * (floor ? mv : dt), d.r.z * (floor ? mv : dt));
-        dummy.scale.setScalar(d.size * (1 - smooth((dt - (d.life - 0.5)) / 0.5)));
-      }
-      dummy.updateMatrix(); debrisMesh.setMatrixAt(i, dummy.matrix);
-    });
-    debrisMesh.instanceMatrix.needsUpdate = true;
     // kamera
     const cs = cameraAt(t);
     const aspect = camera.aspect, wide = 16 / 9;
@@ -657,6 +574,7 @@ export function createTrailer(host, opts = {}) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     host.classList.toggle("tr-narrow", w / h < 1.1);
+    host.classList.toggle("tr-tall", w / h < 0.65);
     if (lastT >= 0) render(lastT);
   }
   const ro = new ResizeObserver(resize); ro.observe(host);
@@ -666,6 +584,7 @@ export function createTrailer(host, opts = {}) {
   const loop = (now) => { if (!playing) return; render(offset + (now - t0) / 1000); raf = requestAnimationFrame(loop); };
   return {
     duration: DURATION,
+    ready,
     render,
     play() { if (playing) return; playing = true; t0 = performance.now(); raf = requestAnimationFrame(loop); },
     pause() { if (!playing) return; playing = false; offset = lastT < 0 ? 0 : lastT; cancelAnimationFrame(raf); },

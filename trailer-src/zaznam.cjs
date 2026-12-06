@@ -7,7 +7,7 @@ const p=await b.newPage({viewport:{width:W,height:H},deviceScaleFactor:1});
 await p.goto('http://localhost:8123/');
 await p.addStyleTag({content:'body>*:not(#cap){display:none!important} #cap{position:fixed;inset:0;z-index:9}#cap .trailer{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;max-width:none}'});
 await p.evaluate(async()=>{const d=document.createElement('div');d.id='cap';const h=document.createElement('div');h.className='trailer';d.append(h);document.body.append(d);
- const m=await import('/assets/js/trailer.js');window.T=m.createTrailer(h,{pixelRatio:1,preserve:true,endCard:true});});
+ const m=await import('/assets/js/trailer.js');window.T=m.createTrailer(h,{pixelRatio:1,preserve:true,endCard:true});await window.T.ready;});
 const n=FPS*DUR;
 for(let i=0;i<n;i++){
   await p.evaluate(t=>window.T.render(t),i/FPS);

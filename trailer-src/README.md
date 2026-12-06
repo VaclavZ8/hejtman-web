@@ -1,6 +1,6 @@
 # Animace ze hry (three.js)
 
-Úvodní stránka ukazuje 24 s dlouhou animaci: tři rody dobývají kraje, otázky rozhodují o útocích, věže hradu padají a vítěz získá korunu.
+Úvodní stránka ukazuje 24 s dlouhou animaci: tři rody dobývají kraje, otázky rozhodují o útocích, rod Ty stoupá ve hodnostech a vítěz získá korunu. V telefonu běží skutečné snímky obrazovky ze hry.
 Obrysy krajů jsou ze hry (`mapdata.js`, z `czRegionPaths.ts`), barvy z `src/theme/tokens.ts`.
 
 - `trailer.js` je celý scénář. Film je čistá funkce času, `render(t)` vykreslí snímek `t` (0–24 s). Stejné volání používá přehrávač i záznam.
@@ -15,7 +15,13 @@ npm install
 npm run build
 ```
 
-Časy událostí (útoky, hrady, kamera, titulky) jsou nahoře v `trailer.js`.
+Časy událostí (útoky, kamera, titulky, snímky v telefonu `SHOTS`) jsou nahoře v `trailer.js`.
+
+## Snímky obrazovky v telefonu
+
+`assets/img/trailer/*.webp` (560 px na šířku) jsou skutečné obrazovky webové verze hry z lokálního backendu a simulace soutěže
+(`/mnt/project-files/screenshoty/zdroje/`, postup v `POSTUP.md`). Při změně vzhledu hry je nasnímej znovu a nahraď stejnojmenné soubory.
+Na snímku s výsledkem je přemalovaný řádek o hradech (dlouhá hra zatím není v základu).
 
 ## Záznam do mp4 (TikTok, Reels, obchody)
 
