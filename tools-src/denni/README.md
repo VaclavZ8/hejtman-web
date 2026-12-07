@@ -23,3 +23,10 @@ Stránky `/denni-hry/`, `/denni-mapa/`, `/kde-to-je/`, `/erb-dne/`, `/ze-vzduchu
 - Letecké snímky jdou přímo z WMS ČÚZK (Ortofoto ČR, otevřená data pod CC BY 4.0, vrstva 0, EPSG:3857).
 - Výsledky, série a statistiky jsou jen v localStorage prohlížeče. Nic se neodesílá.
 - Mapové podklady jsou z Natural Earth (volné dílo). `geo.json` vyrábí `geo_prep.py` ze stažených shapefilů.
+- Ruční opravy jsou v `build.py`: `KRAJ_FIX` (místa těsně u hranice krajů, kde zjednodušená mapa určí kraj špatně),
+  `AUTHOR_FIX` a `clean_author` (úklid popisků autorů z Commons) a `IN_TOWN` (kdy poslední nápověda řekne
+  „je to přímo ve městě“ místo nejbližšího města). Po přidání míst si výpis nápověd a autorů zkontroluj.
+- U fotek vybírej článek, jehož hlavní obrázek místo opravdu ukazuje. Název souboru to většinou prozradí
+  (například „pohled z hradu“ ukazuje okolí, ne hrad).
+- Na telefonu se značky na mapě kreslí v pixelech obrazovky (`draw` v `denni.js`), výpis tipů se během hry schová
+  a slepá mapa Evropy se dá přiblížit (`klik-mapa.js`). Po úpravách vždy zkus hru i v šířce 390 px.

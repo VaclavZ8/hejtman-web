@@ -77,16 +77,15 @@
     box.appendChild(el("p", "hra-score", score + " / " + D.q.length));
     box.appendChild(el("p", "hra-rank", "Hodnost: " + r[0]));
     box.appendChild(el("p", "hra-verdict", r[1]));
+    // Sdílení: náhled textu, WhatsApp, Facebook, X, Messenger a kopírování (web.js)
+    var sh = el("div", "hra-share");
+    box.appendChild(sh);
+    window.hejtmanShareBox(sh, "Hejtman · " + D.share + "\n" + score + "/" + D.q.length + " · hodnost " + r[0] + "\nDáš víc?", D.url, (D.url.split("/").filter(Boolean).pop() || "kviz"));
     var row = el("div", "hra-row");
-    var share = el("button", "btn", "Poslat výsledek kamarádům");
-    share.type = "button";
-    share.addEventListener("click", function () {
-      window.hejtmanShare(D.share + ": " + score + "/" + D.q.length + " (" + r[0] + "). Dáš víc?", D.url, share);
-    });
     var again = el("button", "btn ghost", "Hrát znovu");
     again.type = "button";
     again.addEventListener("click", start);
-    row.appendChild(share); row.appendChild(again);
+    row.appendChild(again);
     box.appendChild(row);
     var cta = el("p", "hra-app");
     cta.innerHTML = "Ve hře <strong>Hejtman</strong> rozhodují takové otázky o dobytí krajů proti živým soupeřům.";

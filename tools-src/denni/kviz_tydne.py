@@ -13,7 +13,7 @@ TYDNY = [
         ("Kdo byl posledním Přemyslovcem na českém trůnu?", "Václav III.", "Zavražděn v Olomouci roku 1306."),
         ("Jak se jmenuje největší přírodní jezero v Česku?", "Černé jezero", "Ledovcové jezero na Šumavě, asi 18 ha."),
         ("S kolika státy sousedí Česko?", "Se čtyřmi", "Německo, Polsko, Slovensko a Rakousko."),
-    ], ("Kolik metrů měří Petřínská rozhledna?", "63,5 m", "Vyhrává tým, který je nejblíž.")),
+    ], ("Kolik schodů vede na vrchol Petřínské rozhledny?", "299", "Vyhrává tým, který je nejblíž.")),
     ("Hrady a zámky", [
         ("Který hrad dal postavit Karel IV. mimo jiné k uložení korunovačních klenotů a relikvií?", "Karlštejn", "Klenoty se tam uchovávaly v době husitských válek."),
         ("Ve kterém městě stojí po Pražském hradě druhý největší hradní a zámecký areál v Česku?", "V Českém Krumlově", "Areál je součástí památky UNESCO."),
@@ -65,7 +65,7 @@ TYDNY = [
     ("Města Česka", [
         ("Které město je druhé největší v Česku?", "Brno", "Má kolem 400 tisíc obyvatel."),
         ("Ve kterém městě se vaří Pilsner Urquell?", "V Plzni", "Od roku 1842."),
-        ("Ve kterém městě je kromě Prahy orloj na radnici?", "V Olomouci", "Dnešní podoba je z doby socialistického realismu."),
+        ("Ve kterém moravském městě je na radnici orloj s dělníky a sportovci místo světců?", "V Olomouci", "Dnešní podoba je z let 1947 až 1955, původní orloj poničila válka."),
         ("Ve kterém městě se každé léto koná mezinárodní filmový festival?", "V Karlových Varech", "Hlavní cenou je Křišťálový glóbus."),
         ("Které město je proslulé perníkem?", "Pardubice", "Pardubický perník."),
         ("Ve kterém městě sídlí automobilka Škoda Auto?", "V Mladé Boleslavi", "Firmu založili Laurin a Klement."),

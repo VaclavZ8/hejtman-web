@@ -56,8 +56,9 @@
 
   /* Sdílecí panel výsledku: náhled textu, systémové sdílení (telefon), WhatsApp, Facebook, X, Messenger a kopírování.
      Text nese odkaz přímo v sobě, aby ho aplikace neztratily. Facebook umí jen odkaz, náhled bere z og: značek stránky. */
-  window.hejtmanShareBox = function (box, text, url, campaign) {
+  window.hejtmanShareBox = function (box, text, url, campaign, what) {
     if (!box) return;
+    what = what || "výsledek"; // co se sdílí: „výsledek“ u her, „pozvánku“ u Kvízu týdne
     var tagged = url + (url.indexOf("?") < 0 ? "?" : "&") + "utm_source=sdileni&utm_medium=social&utm_campaign=" + encodeURIComponent(campaign || "web");
     var full = text + "\n" + url;
     var enc = encodeURIComponent;
@@ -86,8 +87,8 @@
         document.body.removeChild(t);
       }
     }
-    if (navigator.share) btn("Sdílet výsledek", "main", function () { navigator.share({ text: full }).catch(function () {}); });
-    else btn("Zkopírovat výsledek", "main", copy);
+    if (navigator.share) btn("Sdílet " + what, "main", function () { navigator.share({ text: full }).catch(function () {}); });
+    else btn("Zkopírovat " + what, "main", copy);
     links.forEach(function (l) {
       if (l[0] === "Messenger" && !(isIOS || isAndroid)) return; // odkaz otevírá aplikaci Messenger, na počítači ji nemáme
       var a = document.createElement("a");

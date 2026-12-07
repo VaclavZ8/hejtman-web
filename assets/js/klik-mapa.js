@@ -53,10 +53,75 @@
     n = target.closest("[data-id]");
     return n ? n.getAttribute("data-id") : null;
   }
+  var dragged = false;
   svg.addEventListener("click", function (e) {
+    if (dragged) { dragged = false; return; } // konec posouvání mapy není tip
     var id = idOf(e.target);
     if (id && names[id]) pick(id);
   });
+
+  /* Evropa: přiblížení tlačítky nebo dvěma prsty a posun tažením, aby šly trefit i malé státy na telefonu */
+  if (kind === "evropa") {
+    var b0 = svg.viewBox.baseVal, full = { w: b0.width, h: b0.height }, vb = { x: 0, y: 0, w: b0.width }, MAXZ = 5;
+    var wrap = document.createElement("div"); wrap.className = "km-wrap";
+    svg.parentNode.insertBefore(wrap, svg); wrap.appendChild(svg);
+    var zb = document.createElement("div"); zb.className = "dzoombtns";
+    zb.innerHTML = '<button type="button" data-z="in" aria-label="Přiblížit">+</button><button type="button" data-z="out" aria-label="Oddálit">−</button>';
+    wrap.appendChild(zb);
+    var tip = document.createElement("p"); tip.className = "km-tip";
+    tip.textContent = "Malé státy si přibliž tlačítkem plus nebo dvěma prsty. Přiblíženou mapu posuneš tažením.";
+    wrap.parentNode.insertBefore(tip, wrap.nextSibling);
+    var apply = function () {
+      vb.w = Math.min(full.w, Math.max(full.w / MAXZ, vb.w)); var h = vb.w * full.h / full.w;
+      vb.x = Math.min(full.w - vb.w, Math.max(0, vb.x)); vb.y = Math.min(full.h - h, Math.max(0, vb.y));
+      svg.setAttribute("viewBox", vb.x + " " + vb.y + " " + vb.w + " " + h);
+      var z = vb.w < full.w - 0.5;
+      svg.style.touchAction = z ? "none" : "pan-y";
+      svg.classList.toggle("zoomed", z);
+      zb.querySelector("[data-z=out]").disabled = !z;
+      zb.querySelector("[data-z=in]").disabled = vb.w <= full.w / MAXZ + 0.5;
+    };
+    var toSvg = function (cx, cy) {
+      var r = svg.getBoundingClientRect();
+      return [vb.x + (cx - r.left) / r.width * vb.w, vb.y + (cy - r.top) / r.height * (vb.w * full.h / full.w)];
+    };
+    var zoomAt = function (f, c) {
+      if (!c) c = [vb.x + vb.w / 2, vb.y + vb.w * full.h / full.w / 2];
+      var nw = Math.min(full.w, Math.max(full.w / MAXZ, vb.w / f)), k = nw / vb.w;
+      vb.x = c[0] - (c[0] - vb.x) * k; vb.y = c[1] - (c[1] - vb.y) * k; vb.w = nw; apply();
+    };
+    zb.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-z]"); if (b) zoomAt(b.getAttribute("data-z") === "in" ? 1.7 : 1 / 1.7);
+    });
+    var pts = {}, g = null;
+    svg.addEventListener("pointerdown", function (e) {
+      pts[e.pointerId] = [e.clientX, e.clientY]; dragged = false;
+      var ids = Object.keys(pts);
+      if (ids.length === 1) g = { t: "tap", sx: e.clientX, sy: e.clientY, vx: vb.x, vy: vb.y };
+      else if (ids.length === 2) {
+        var a = pts[ids[0]], b = pts[ids[1]];
+        g = { t: "pinch", d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, w: vb.w, c: toSvg((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) };
+        dragged = true;
+      }
+    });
+    svg.addEventListener("pointermove", function (e) {
+      if (!pts[e.pointerId] || !g) return;
+      pts[e.pointerId] = [e.clientX, e.clientY];
+      if (g.t === "pinch") {
+        var ids = Object.keys(pts); if (ids.length < 2) return;
+        var a = pts[ids[0]], b = pts[ids[1]];
+        var nw = g.w * g.d / (Math.hypot(a[0] - b[0], a[1] - b[1]) || 1), k = nw / vb.w;
+        vb.x = g.c[0] - (g.c[0] - vb.x) * k; vb.y = g.c[1] - (g.c[1] - vb.y) * k; vb.w = nw; apply();
+        return;
+      }
+      var dx = e.clientX - g.sx, dy = e.clientY - g.sy, r = svg.getBoundingClientRect();
+      if (g.t === "tap" && Math.hypot(dx, dy) > 8 && vb.w < full.w - 0.5) { g.t = "pan"; dragged = true; try { svg.setPointerCapture(e.pointerId); } catch (x) { /* nevadí */ } }
+      if (g.t === "pan") { vb.x = g.vx - dx / r.width * vb.w; vb.y = g.vy - dy / r.height * (vb.w * full.h / full.w); apply(); }
+    });
+    var up = function (e) { delete pts[e.pointerId]; if (!Object.keys(pts).length) g = null; };
+    svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+    apply();
+  }
   if (kind === "reky") {
     svg.addEventListener("mouseover", function (e) { var g = e.target.closest(".rv"); if (g) g.classList.add("hov"); });
     svg.addEventListener("mouseout", function (e) { var g = e.target.closest(".rv"); if (g) g.classList.remove("hov"); });

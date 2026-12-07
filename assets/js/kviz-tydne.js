@@ -1,9 +1,9 @@
 /* Kvíz týdne: sada podle týdne (od pondělí, český čas), promítání pro moderátora, tisk a kopírování. */
 (function () {
   "use strict";
-  function shareBox(box, text, url, c) {
-    if (window.hejtmanShareBox) window.hejtmanShareBox(box, text, url, c);
-    else document.addEventListener("DOMContentLoaded", function () { window.hejtmanShareBox(box, text, url, c); });
+  function shareBox(box, text, url, c, what) {
+    if (window.hejtmanShareBox) window.hejtmanShareBox(box, text, url, c, what);
+    else document.addEventListener("DOMContentLoaded", function () { window.hejtmanShareBox(box, text, url, c, what); });
   }
   var root = document.getElementById("kt"), el = document.getElementById("kt-data");
   if (!root || !el) return;
@@ -30,7 +30,7 @@
     for (var k = current; k >= Math.max(1, current - 7); k--) links.push('<a href="?tyden=' + k + '"' + (k === week ? ' aria-current="true"' : "") + ">" + k + "</a>");
     $("arch").innerHTML = "Předchozí týdny: " + links.join(" ");
   }
-  shareBox(root.querySelector("[data-share]"), "Kvíz týdne na Hejtmanovi: " + set.name + ", 10 otázek a rozstřel. Dáme to dneska?", D.url, "kviz-tydne");
+  shareBox(root.querySelector("[data-share]"), "Kvíz týdne na Hejtmanovi: " + set.name + ", 10 otázek a rozstřel. Dáme to dneska?", D.url, "kviz-tydne", "pozvánku");
 
   /* tisk: list pro týmy + klíč */
   $("print").innerHTML =

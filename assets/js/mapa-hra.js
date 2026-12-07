@@ -86,15 +86,12 @@
     p("hra-score", score + " / " + order.length + " za " + secs + " s");
     p("hra-rank", "Hodnost: " + r[0]);
     p("hra-verdict", r[1]);
+    var sh = document.createElement("div"); sh.className = "hra-share"; box.appendChild(sh);
+    window.hejtmanShareBox(sh, "Hejtman · Slepá mapa, " + (mode === "mesto" ? "krajská města" : "kraje ČR") + "\n" + score + "/" + order.length + " za " + secs + " s\nDáš to rychleji?", D.url, "slepa-mapa-kraje");
     var row = document.createElement("div"); row.className = "hra-row";
-    var share = document.createElement("button"); share.type = "button"; share.className = "btn"; share.textContent = "Poslat výsledek kamarádům";
-    share.addEventListener("click", function () {
-      var what = mode === "mesto" ? "krajská města" : "kraje ČR";
-      window.hejtmanShare("🗺️ Slepá mapa, " + what + ": " + score + "/" + order.length + " za " + secs + " s. Dáš to rychleji?", D.url, share);
-    });
     var again = document.createElement("button"); again.type = "button"; again.className = "btn ghost"; again.textContent = "Hrát znovu";
     again.addEventListener("click", start);
-    row.appendChild(share); row.appendChild(again); box.appendChild(row);
+    row.appendChild(again); box.appendChild(row);
     var cta = p("hra-app", "");
     cta.innerHTML = "Ve hře <strong>Hejtman</strong> kraje dobýváš správnými odpověďmi proti živým soupeřům.";
     var stores = document.querySelector(".kviz-cta .stores");

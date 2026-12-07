@@ -6,6 +6,9 @@
     if (window.hejtmanShareBox) window.hejtmanShareBox(box, text, url, c);
     else document.addEventListener("DOMContentLoaded", function () { window.hejtmanShareBox(box, text, url, c); });
   }
+  function ready(fn) {
+    if (window.hejtmanShareBox) fn(); else document.addEventListener("DOMContentLoaded", fn);
+  }
   var root = document.getElementById("denni");
   var dataEl = document.getElementById("denni-data");
   if (!root || !dataEl) return;
@@ -47,7 +50,7 @@
     var x = Math.cos(a[0] * rad) * Math.sin(b[0] * rad) - Math.sin(a[0] * rad) * Math.cos(b[0] * rad) * Math.cos((b[1] - a[1]) * rad);
     return (Math.atan2(y, x) / rad + 360) % 360;
   }
-  var ARROWS = ["⬆️", "↗️", "➡️", "↘️", "⬇️", "↙️", "⬅️", "↖️"];
+  var ARROWS = ["↑", "↗", "→", "↘", "↓", "↙", "←", "↖"];
   var DIRS = ["na sever", "na severovýchod", "na východ", "na jihovýchod", "na jih", "na jihozápad", "na západ", "na severozápad"];
   var oct = function (b) { return Math.round(b / 45) % 8; };
   function grade(km) {
@@ -81,6 +84,8 @@
     map.setAttribute("viewBox", vb.x + " " + vb.y + " " + vb.w + " " + vb.h);
     q("[data-act=out]").disabled = vb.w >= full.w - 0.5;
     q("[data-act=in]").disabled = vb.w <= full.w / 6 + 0.5;
+    // Nepřiblížená mapa nechá stránku rolovat prstem; přiblížená se prstem posouvá.
+    map.style.touchAction = vb.w >= full.w - 0.5 ? "pan-y" : "none";
     draw();
   }
   function zoomAt(f, cx, cy) {
@@ -116,7 +121,7 @@
       return;
     }
     var dx = e.clientX - gesture.sx, dy = e.clientY - gesture.sy;
-    if (gesture.type === "tap" && Math.hypot(dx, dy) > 8 && vb.w < full.w - 0.5) gesture.type = "pan";
+    if (gesture.type === "tap" && Math.hypot(dx, dy) > 8) gesture.type = vb.w < full.w - 0.5 ? "pan" : "drag";
     if (gesture.type === "pan") {
       vb.x = gesture.vx - dx / r.width * vb.w; vb.y = gesture.vy - dy / r.height * vb.h; applyVB();
     }
@@ -153,27 +158,31 @@
     draw();
   }
   function draw() {
-    var k = vb.w / 1000;
+    // u = kolik jednotek mapy je jeden pixel obrazovky; značky tak mají na telefonu i počítači stejnou velikost
+    var wpx = map.getBoundingClientRect().width || 700;
+    var u = vb.w / wpx, fs = (wpx < 520 ? 12.5 : 14) * u;
     marks.innerHTML = ""; pinG.innerHTML = "";
     guesses.forEach(function (g, i) {
       var p = proj(g[0], g[1]), gr = grade(g[2]);
-      marks.appendChild(sv("circle", { cx: p[0], cy: p[1], r: 10 * k, "class": "gm " + gr.cls }));
+      marks.appendChild(sv("circle", { cx: p[0], cy: p[1], r: 6.5 * u, "class": "gm " + gr.cls }));
       var right = p[0] > vb.x + vb.w * 0.72;
-      var t = sv("text", { x: p[0] + (right ? -14 : 14) * k, y: p[1] + 7 * k, "font-size": 22 * k, "class": "gl", "text-anchor": right ? "end" : "start" });
+      var t = sv("text", { x: p[0] + (right ? -10 : 10) * u, y: p[1] + fs * 0.35, "font-size": fs, "class": "gl", "text-anchor": right ? "end" : "start" });
       t.textContent = (i + 1) + ". " + fmtKm(g[2]) + " km"; marks.appendChild(t);
     });
     if (done) {
       var p = proj(item.la, item.lo);
       marks.appendChild(sv("circle", { cx: p[0], cy: p[1], r: (RADIUS / 111.2 * S), "class": "zone" }));
-      marks.appendChild(sv("circle", { cx: p[0], cy: p[1], r: 7 * k, "class": "tgt" }));
-      var t2 = sv("text", { x: p[0], y: p[1] - 18 * k, "font-size": 28 * k, "class": "tl" });
+      marks.appendChild(sv("circle", { cx: p[0], cy: p[1], r: 5 * u, "class": "tgt" }));
+      var low = p[1] - vb.y < 40 * u;
+      var t2 = sv("text", { x: Math.min(vb.x + vb.w - 70 * u, Math.max(vb.x + 70 * u, p[0])), y: p[1] + (low ? 26 : -14) * u, "font-size": fs * 1.15, "class": "tl" });
       t2.textContent = item.n; marks.appendChild(t2);
     } else if (pending) {
       var x = pending[0], y = pending[1];
-      pinG.appendChild(sv("circle", { cx: x, cy: y, r: 9 * k, "class": "pc" }));
-      pinG.appendChild(sv("path", { d: "M" + (x - 16 * k) + "," + y + "h" + (32 * k) + "M" + x + "," + (y - 16 * k) + "v" + (32 * k), "class": "px" }));
+      pinG.appendChild(sv("circle", { cx: x, cy: y, r: 8 * u, "class": "pc" }));
+      pinG.appendChild(sv("path", { d: "M" + (x - 14 * u) + "," + y + "h" + (28 * u) + "M" + x + "," + (y - 14 * u) + "v" + (28 * u), "class": "px" }));
     }
   }
+  window.addEventListener("resize", draw);
 
   /* ---------- obrázek (fotka, znak, letecký snímek) ---------- */
   var pic = q(".dpic"), img = pic && pic.querySelector("img"), credit = q(".dcredit");
@@ -257,11 +266,11 @@
     });
     var list = q(".dlist");
     list.innerHTML = guesses.map(function (g, i) {
-      return "<li><span>" + (i + 1) + ". tip</span><span>" + (g[2] <= RADIUS ? "Trefa!" : fmtKm(g[2]) + " km " + DIRS[oct(g[3])] + " " + ARROWS[oct(g[3])]) + "</span></li>";
+      return "<li><span>" + (i + 1) + ". tip</span><span>" + (g[2] <= RADIUS ? "Trefa!" : fmtKm(g[2]) + " km " + DIRS[oct(g[3])]) + "</span></li>";
     }).join("");
     var fb = q(".dfeed");
-    if (last && !done) fb.textContent = grade(last[2]).word + ": " + fmtKm(last[2]) + " km, hledané místo je " + DIRS[oct(last[3])] + ".";
-    else if (!last) fb.textContent = "";
+    fb.textContent = last && !done ? grade(last[2]).word + ": " + fmtKm(last[2]) + " km, hledané místo je " + DIRS[oct(last[3])] + "." : "";
+    root.classList.toggle("is-done", done);
     q(".dhint").textContent = done ? "" : hint();
     var btn = q("[data-act=guess]");
     btn.disabled = true;
@@ -269,6 +278,7 @@
     q(".dplay").hidden = done;
     draw(); updatePic();
     if (done) finish(fresh);
+    else if (fresh && window.matchMedia("(max-width:820px)").matches) q(pic ? ".dleft" : ".dpanel").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function finish(fresh) {
@@ -289,15 +299,33 @@
     var maxD = Math.max.apply(null, stats.dist.concat([1]));
     var bars = stats.dist.map(function (n, i) {
       var mine = won ? i === guesses.length - 1 : i === 6;
-      return '<li class="' + (mine ? "me" : "") + '"><span>' + (i < 6 ? i + 1 : "×") + '</span><b style="width:' + Math.max(8, n / maxD * 100) + '%">' + n + "</b></li>";
+      return '<li class="' + (mine ? (won ? "me" : "me x") : "") + '"><span>' + (i < 6 ? i + 1 : "×") + '</span><b style="width:' + Math.max(8, n / maxD * 100) + '%">' + n + "</b></li>";
     }).join("");
     end.innerHTML =
       '<p class="dend-t">' + (won ? (guesses.length === 1 ? "Napoprvé! Klobouk dolů." : "Trefa na " + guesses.length + ". pokus!") : "Tentokrát to nevyšlo.") + "</p>" +
       "<p>Hledané místo: <strong>" + esc(item.n) + "</strong> (" + esc(item.kraj) + ")." + (item.about ? " " + esc(item.about) : "") + "</p>" +
       '<div class="dshare" data-share></div>' +
+      '<p class="dnext">Další ' + esc(D.unit) + ' za <strong data-el="cd"></strong>.' + (day !== today ? ' <a href="' + location.pathname + '">Zpět na dnešní</a>' : "") + "</p>" +
+      '<div class="dmore" data-more hidden><p class="dsub">Nechce se ti čekat? Zkus další dnešní hru</p><p class="dmore-l"></p></div>' +
+      '<div class="dapp" data-app hidden><p>Nebo hraj hned dál v aplikaci <strong>Hejtman</strong>: Denní výzva s žebříčkem a souboje o kraje proti přátelům.</p></div>' +
       '<dl class="dstats"><div><dt>Odehráno</dt><dd>' + stats.played + "</dd></div><div><dt>Výhry</dt><dd>" + (stats.played ? Math.round(stats.wins / stats.played * 100) : 0) + ' %</dd></div><div><dt>Série</dt><dd>' + stats.streak + "</dd></div><div><dt>Nejdelší</dt><dd>" + stats.best + "</dd></div></dl>" +
-      '<p class="dsub">Na kolik pokusů hádáš</p><ol class="dbars">' + bars + "</ol>" +
-      '<p class="dnext">Další ' + esc(D.unit) + ' za <strong data-el="cd"></strong>.' + (day !== today ? ' <a href="' + location.pathname + '">Zpět na dnešní</a>' : "") + "</p>";
+      '<p class="dsub">Na kolik pokusů hádáš</p><ol class="dbars">' + bars + "</ol>";
+    // Odkazy na další denní hry (ze seznamu dole na stránce) a tlačítka obchodů (web.js je už označil kampaní).
+    var more = end.querySelector("[data-more]"), ml = more.querySelector(".dmore-l");
+    document.querySelectorAll("ul.more a").forEach(function (a) {
+      if (ml.children.length >= 3) return;
+      var c = a.cloneNode(true), sl = (a.getAttribute("href") || "").replace(/^\/|\/$/g, "");
+      try { // už dnes dohraná hra dostane fajfku
+        var g = JSON.parse(localStorage.getItem("hejtman:" + sl + ":den-" + today) || "[]");
+        if (g.length && (g[g.length - 1][2] <= RADIUS || g.length >= MAXT)) c.textContent += " ✓";
+      } catch (e) { /* bez uloženého stavu */ }
+      ml.appendChild(c);
+    });
+    more.hidden = !ml.children.length;
+    ready(function () {
+      var st = document.querySelector(".kviz-cta .stores"), app = end.querySelector("[data-app]");
+      if (st && app) { app.appendChild(st.cloneNode(true)); app.hidden = false; }
+    });
     end.hidden = false;
     shareBox(end.querySelector("[data-share]"), text, url, D.slug);
     tickCountdown();

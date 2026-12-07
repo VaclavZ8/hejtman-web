@@ -55,6 +55,10 @@ def inside(x, y, ring):
     return c
 
 
+# Místa těsně u hranice krajů, kde zjednodušená mapa určí kraj špatně.
+KRAJ_FIX = {"Hrad Pernštejn": "Jihomoravský kraj"}
+
+
 def kraj_of(la, lo):
     x, y = proj(la, lo)
     hits = [n for n, rs in KRAJ_RINGS if sum(inside(x, y, r) for r in rs) % 2]
@@ -77,12 +81,22 @@ TOWNS = [(re.sub(r" \(.*\)$", "", t), A[t]["lat"], A[t]["lon"]) for t in seznam[
 TOWNS.append(("Praha", 50.0755, 14.4378))
 
 
-def near(la, lo, name):
-    c = [(km((la, lo), (tl, to)), tn) for tn, tl, to in TOWNS if tn not in name]
-    c = [x for x in c if x[0] >= 6]
-    if not c:
-        return None
-    d, n = min(c)
+# Jak daleko od středu se místo ještě počítá jako „přímo ve městě“ (km).
+IN_TOWN = {"Praha": 9, "Brno": 5, "Ostrava": 5, "Plzeň": 4}
+
+
+def near(la, lo, name, hidden):
+    """Poslední nápověda. hidden = hráč název místa nevidí (fotka, letecký snímek)."""
+    c = sorted((km((la, lo), (tl, to)), tn) for tn, tl, to in TOWNS)
+    d, n = c[0]
+    if d <= IN_TOWN.get(n, 2.5):
+        if hidden or n not in name:
+            return f"je to přímo ve městě {n}"
+        c = c[1:]  # název město prozrazuje, napoví až další nejbližší
+    c = [x for x in c if x[1] not in name or hidden]
+    d, n = c[0]
+    if d < 6:
+        return f"je to hned u města {n}"
     return f"nejbližší větší město je {n} ({round(d)} km)"
 
 
@@ -97,6 +111,34 @@ def commons_page(fn):
     return "https://commons.wikimedia.org/wiki/File:" + fn.replace(" ", "_")
 
 
+AUTHOR_FIX = {
+    "Jan Tejkal [1] (upload) Steschke": "Jan Tejkal",
+    "Szczepan dyskusja Mail 11:06, 27 February 2007 (UTC)": "Szczepan",
+    "SVG made by pan BMP using work of Spedona and Zigeuner (see source)": "pan BMP, Spedona a Zigeuner",
+    "Původní dílo: Stanislav Pokorný Vektory: Bałuty1908": "Stanislav Pokorný, vektory Bałuty1908",
+    "Erb Teplic 2.png : Jankolman derivative work: Jurkij": "Jankolman, Jurkij",
+    "derivative work: Plzen_CoA.gif": "autor neznámý",
+    "file - Jarda 75, design - ?": "Jarda 75",
+}
+
+
+def clean_author(aut):
+    aut = (aut or "neuveden").strip()
+    if aut in AUTHOR_FIX:
+        return AUTHOR_FIX[aut]
+    if re.search(r"unknown|neznámý|neuveden", aut, re.I):
+        return "autor neznámý"
+    aut = re.sub(r"^Původně soubor načetl (\S+) na projektu.*$", r"\1", aut)
+    aut = re.sub(r"^Original uploader was (\S+) at .*$", r"\1", aut)
+    aut = re.sub(r"^(?:SVG|svg) (?:made )?(?:by )?", "", aut)
+    aut = re.sub(r"^\(of code\)\s*", "", aut)
+    aut = re.sub(r'^User\s*"\s*(.+?)\s*".*$', r"\1", aut)
+    aut = re.sub(r"\s*\((?:[^()]*)\)\s*$", "", aut)          # „Jméno ( přezdívka )“
+    aut = re.sub(r"^(?:[a-z]{2}:)?User:", "", aut)
+    aut = re.sub(r"\s+from\s+.*$", "", aut)                    # „Jméno from Město, Země“
+    return aut.strip() or "autor neznámý"
+
+
 def items(mode):
     out, skipped = [], []
     if mode == "erb":
@@ -107,11 +149,9 @@ def items(mode):
         a = A.get(t) or {}
         if a.get("lat") is None:
             skipped.append(f"{t}: bez souřadnic"); continue
-        it = {"n": name, "la": round(a["lat"], 5), "lo": round(a["lon"], 5), "kraj": kraj_of(a["lat"], a["lon"]), "t": t}
+        it = {"n": name, "la": round(a["lat"], 5), "lo": round(a["lon"], 5), "kraj": KRAJ_FIX.get(name) or kraj_of(a["lat"], a["lon"]), "t": t}
         if mode in ("mapa", "foto", "vzduch"):
-            nr = near(a["lat"], a["lon"], name)
-            if nr:
-                it["near"] = nr
+            it["near"] = near(a["lat"], a["lon"], name, mode != "mapa")
         if mode in ("foto", "erb"):
             fn = a.get("image") if mode == "foto" else Z.get(a.get("qid"))
             f = F.get(fn) if fn else None
@@ -121,10 +161,7 @@ def items(mode):
                 skipped.append(f"{t}: licence {f.get('license')}"); continue
             if mode == "foto" and f.get("author", "neuveden") == "neuveden":
                 skipped.append(f"{t}: neznámý autor"); continue
-            aut = f.get("author") or "neuveden"
-            if re.search(r"unknown|neznámý|neuveden", aut, re.I):
-                aut = "autor neznámý"
-            aut = re.sub(r"^Původně soubor načetl (\S+) na projektu.*$", r"\1", aut)
+            aut = clean_author(f.get("author"))
             it.update({"img": thumbs(fn, 1280 if mode == "foto" else 500), "aut": aut,
                        "lic": f["license"], "licUrl": f.get("license_url") or "", "src": commons_page(fn)})
         out.append(it)
