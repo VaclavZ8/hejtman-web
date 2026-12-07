@@ -1,0 +1,2260 @@
+{
+ "clanky": {
+  "Karlštejn (hrad)": {
+   "lat": 49.93955,
+   "lon": 14.187933,
+   "qid": "Q266698",
+   "image": "Burg Karlstein - Karlštejn - panoramio.jpg",
+   "disambiguation": false
+  },
+  "Pravčická brána": {
+   "lat": 50.8839781,
+   "lon": 14.2813803,
+   "qid": "Q368560",
+   "image": "Pravčická brána (Prebischtor) - by Pudelek.jpg",
+   "disambiguation": false
+  },
+  "Sněžka": {
+   "lat": 50.736111111111,
+   "lon": 15.740277777778,
+   "qid": "Q617511",
+   "image": "Karkonosze_35.jpg",
+   "disambiguation": false
+  },
+  "Lednice (zámek)": {
+   "lat": 48.801389,
+   "lon": 16.805556,
+   "qid": "Q370990",
+   "image": "Lednice - Schloss (a).JPG",
+   "disambiguation": false
+  },
+  "Bouzov (hrad)": {
+   "lat": 49.704444444444,
+   "lon": 16.889722222222,
+   "qid": "Q940492",
+   "image": "Bouzov_hrad_(Burg_Busau)_-_by_Pudelek_(cropped).jpg",
+   "disambiguation": false
+  },
+  "Říp": {
+   "lat": 50.38653,
+   "lon": 14.2896344,
+   "qid": "Q102079702",
+   "image": "Ctiněves,_Říp_a_obec.jpg",
+   "disambiguation": false
+  },
+  "Pernštejn": {
+   "lat": null,
+   "lon": null,
+   "qid": "Q10817216",
+   "image": null,
+   "disambiguation": true
+  },
+  "Macocha": {
+   "lat": 49.3732361,
+   "lon": 16.7298174,
+   "qid": "Q673317",
+   "image": null,
+   "disambiguation": false
+  },
+  "Hukvaldy (hrad)": {
+   "lat": 49.62108333,
+   "lon": 18.22777778,
+   "qid": "Q1012520",
+   "image": "Hukv09.JPG",
+   "disambiguation": false
+  },
+  "Kost (hrad)": {
+   "lat": 50.490277777778,
+   "lon": 15.135,
+   "qid": "Q1012726",
+   "image": "Kost-letecky-pohled.jpg",
+   "disambiguation": false
+  },
+  "Lipno (vodní nádrž)": {
+   "error": "stránka nenalezena"
+  },
+  "Praděd": {
+   "lat": 50.083194444444,
+   "lon": 17.230861111111,
+   "qid": "Q674016",
+   "image": null,
+   "disambiguation": false
+  },
+  "Lysá hora": {
+   "lat": null,
+   "lon": null,
+   "qid": "Q243202",
+   "image": null,
+   "disambiguation": true
+  },
+  "Ještěd": {
+   "lat": 50.732222222222,
+   "lon": 14.985277777778,
+   "qid": "Q148998",
+   "image": null,
+   "disambiguation": false
+  },
+  "Kokořín (hrad)": {
+   "lat": 50.44040278,
+   "lon": 14.57679167,
+   "qid": "Q1012711",
+   "image": "Kokorin_letecky_pohled.jpg",
+   "disambiguation": false
+  },
+  "Křivoklát (hrad)": {
+   "lat": 50.037777777778,
+   "lon": 13.8725,
+   "qid": "Q1012808",
+   "image": "Hrad_Křivoklát_-_záběr_od_pomníku_Karla_Egona_II._z_Fürstenberka_crop.jpg",
+   "disambiguation": false
+  },
+  "Konopiště": {
+   "lat": 49.77944444,
+   "lon": 14.65666667,
+   "qid": "Q744016",
+   "image": "Konopiste CZ 02.jpg",
+   "disambiguation": false
+  },
+  "Rabí (hrad)": {
+   "lat": 49.27877778,
+   "lon": 13.61837222,
+   "qid": "Q366087",
+   "image": "Rabi - east view 01.jpg",
+   "disambiguation": false
+  },
+  "Černé jezero (Šumava)": {
+   "error": "stránka nenalezena"
+  },
+  "Plešné jezero": {
+   "lat": 48.776388888889,
+   "lon": 13.865277777778,
+   "qid": "Q1509558",
+   "image": null,
+   "disambiguation": false
+  },
+  "Bítov (hrad)": {
+   "lat": 48.9436,
+   "lon": 15.7005,
+   "qid": "Q1011302",
+   "image": "Bitov, Burg mit Stausee.jpg",
+   "disambiguation": false
+  },
+  "Vranov nad Dyjí (zámek)": {
+   "lat": 48.8927472,
+   "lon": 15.8120269,
+   "qid": "Q1417125",
+   "image": "Vranov_nad_Dyji03(js)_crop.jpg",
+   "disambiguation": false
+  },
+  "Pálava": {
+   "lat": null,
+   "lon": null,
+   "qid": "Q12047690",
+   "image": null,
+   "disambiguation": true
+  },
+  "Buchlov": {
+   "lat": 49.1075,
+   "lon": 17.31083333,
+   "qid": "Q105310",
+   "image": "The_Buchlov_Castle.jpg",
+   "disambiguation": false
+  },
+  "Velehrad": {
+   "lat": 49.1054368463,
+   "lon": 17.394271564616,
+   "qid": "Q1004655",
+   "image": "Velehrad.JPG",
+   "disambiguation": false
+  },
+  "Zámek Litomyšl": {
+   "lat": 49.873437833333,
+   "lon": 16.312648833333,
+   "qid": "Q2164885",
+   "image": "Litomysl_zamek.jpg",
+   "disambiguation": false
+  },
+  "Kuks (hospital)": {
+   "lat": 50.397893,
+   "lon": 15.889325,
+   "qid": "Q14523831",
+   "image": "Hospital_Kuks,_letecký_pohled.jpg",
+   "disambiguation": false
+  },
+  "Adršpašsko-teplické skály": {
+   "lat": 50.611389,
+   "lon": 16.115,
+   "qid": "Q356427",
+   "image": "Starostaastarostová.JPG",
+   "disambiguation": false
+  },
+  "Prachovské skály": {
+   "lat": 50.468333333333,
+   "lon": 15.284166666667,
+   "qid": "Q452242",
+   "image": "Prachauer_felsen_03.jpg",
+   "disambiguation": false
+  },
+  "Bezděz (hrad)": {
+   "lat": 50.539044786,
+   "lon": 14.7197008213,
+   "qid": "Q1186381",
+   "image": "Bezdez.jpg",
+   "disambiguation": false
+  },
+  "Máchovo jezero": {
+   "lat": 50.583055555556,
+   "lon": 14.649722222222,
+   "qid": "Q1720734",
+   "image": null,
+   "disambiguation": false
+  },
+  "Terezín": {
+   "lat": 50.51107886619,
+   "lon": 14.150642743433,
+   "qid": "Q523489",
+   "image": null,
+   "disambiguation": false
+  },
+  "Loket (hrad)": {
+   "lat": 50.186971166667,
+   "lon": 12.754438,
+   "qid": "Q1013039",
+   "image": "Hrad Loket květen 2020.jpg",
+   "disambiguation": false
+  },
+  "Klínovec": {
+   "lat": 50.396111111111,
+   "lon": 12.967777777778,
+   "qid": "Q1569913",
+   "image": null,
+   "disambiguation": false
+  },
+  "Boží Dar": {
+   "lat": 50.409844098288,
+   "lon": 12.924545971721,
+   "qid": "Q896422",
+   "image": "Boží_Dar_radnice_12.jpg",
+   "disambiguation": false
+  },
+  "Komorní hůrka": {
+   "lat": 50.100583333333,
+   "lon": 12.336388888889,
+   "qid": "Q1780679",
+   "image": "I10_557_Kammerbühl_mit_Erkundungsstollen.jpg",
+   "disambiguation": false
+  },
+  "Orlík (zámek)": {
+   "lat": 49.513,
+   "lon": 14.170472222222,
+   "qid": "Q1013458",
+   "image": "Orlík_7.jpg",
+   "disambiguation": false
+  },
+  "Zvíkov (hrad)": {
+   "lat": 49.4388756,
+   "lon": 14.1924053,
+   "qid": "Q769690",
+   "image": "Zvíkov_4.jpg",
+   "disambiguation": false
+  },
+  "Hluboká (zámek)": {
+   "lat": 49.050833333333,
+   "lon": 14.441944444444,
+   "qid": "Q2142483",
+   "image": "Zamek_Hluboka_001_THWZ.jpg",
+   "disambiguation": false
+  },
+  "Rožmberk (hrad)": {
+   "lat": 48.6560047,
+   "lon": 14.3651133,
+   "qid": "Q775712",
+   "image": "Hrad rozmberk 2.JPG",
+   "disambiguation": false
+  },
+  "Holašovice": {
+   "lat": 48.9695,
+   "lon": 14.2727,
+   "qid": "Q826452",
+   "image": "Holasovice1.jpg",
+   "disambiguation": false
+  },
+  "Třeboň": {
+   "lat": 49.003709466138,
+   "lon": 14.770659141428,
+   "qid": "Q773312",
+   "image": "Třeboň_-_historické_jádro_obr1.jpg",
+   "disambiguation": false
+  },
+  "Telč": {
+   "lat": 49.184229941699,
+   "lon": 15.452771068011,
+   "qid": "Q373804",
+   "image": null,
+   "disambiguation": false
+  },
+  "Poutní kostel svatého Jana Nepomuckého na Zelené hoře": {
+   "error": "stránka nenalezena"
+  },
+  "Javořice": {
+   "lat": 49.221111111111,
+   "lon": 15.339444444444,
+   "qid": "Q752287",
+   "image": "Javořice_v_zimě_2010.jpg",
+   "disambiguation": false
+  },
+  "Štramberk": {
+   "lat": 49.591796793611,
+   "lon": 18.117444108979,
+   "qid": "Q392466",
+   "image": "Štramberk (CZE) - general view of the town.jpg",
+   "disambiguation": false
+  },
+  "Valašské muzeum v přírodě": {
+   "lat": 49.461388888889,
+   "lon": 18.149305555556,
+   "qid": "Q3564994",
+   "image": "VMP_reditelstvi_(6301).jpg",
+   "disambiguation": false
+  },
+  "Radhošť": {
+   "lat": 49.491838888889,
+   "lon": 18.222786111111,
+   "qid": "Q1578621",
+   "image": null,
+   "disambiguation": false
+  },
+  "Kroměříž": {
+   "lat": 49.297859972783,
+   "lon": 17.393134863736,
+   "qid": "Q158239",
+   "image": "Kroměříž_náměstí_a_radnice_celek_2.jpg",
+   "disambiguation": false
+  },
+  "Slavkov u Brna": {
+   "lat": 49.153275386094,
+   "lon": 16.876504369244,
+   "qid": "Q193724",
+   "image": "DSCN0979_(5864465448).jpg",
+   "disambiguation": false
+  },
+  "Mikulov": {
+   "lat": 48.805586996193,
+   "lon": 16.637789181722,
+   "qid": "Q682544",
+   "image": "2019-11-06_13-04-11_Pentax_JH.jpg",
+   "disambiguation": false
+  },
+  "Punkevní jeskyně": {
+   "lat": 49.3698,
+   "lon": 16.7254,
+   "qid": "Q462346",
+   "image": null,
+   "disambiguation": false
+  },
+  "Šternberk (hrad)": {
+   "lat": 49.73305556,
+   "lon": 17.30166667,
+   "qid": "Q1014755",
+   "image": "CZ_Sternberg_-_Castle_3.jpg",
+   "disambiguation": false
+  },
+  "Helfštýn": {
+   "lat": 49.518123,
+   "lon": 17.628574,
+   "qid": "Q1012308",
+   "image": "Helfštýn.jpg",
+   "disambiguation": false
+  },
+  "Rejvíz": {
+   "lat": 50.23,
+   "lon": 17.31,
+   "qid": "Q992949",
+   "image": null,
+   "disambiguation": false
+  },
+  "Dlouhé stráně (vodní elektrárna)": {
+   "error": "stránka nenalezena"
+  },
+  "Kostnice (Sedlec)": {
+   "error": "stránka nenalezena"
+  },
+  "Kašperk": {
+   "lat": 49.16611111,
+   "lon": 13.56388889,
+   "qid": "Q1012637",
+   "image": "Podzim na Kašperku.jpg",
+   "disambiguation": false
+  },
+  "Švihov (hrad)": {
+   "lat": 49.47877222,
+   "lon": 13.2849,
+   "qid": "Q366074",
+   "image": "Popelčina_cestička.jpg",
+   "disambiguation": false
+  },
+  "Jaderná elektrárna Temelín": {
+   "lat": 49.18194444,
+   "lon": 14.38138889,
+   "qid": "Q1502091",
+   "image": "Jete_side_remastered.jpg",
+   "disambiguation": false
+  },
+  "Josefov (Jaroměř)": {
+   "lat": 50.339277777778,
+   "lon": 15.930222222222,
+   "qid": "Q993952",
+   "image": "Jaroměř_Josefov_from_air_K2_-3_cropped.jpg",
+   "disambiguation": false
+  },
+  "Trosky (hrad)": {
+   "lat": 50.51625,
+   "lon": 15.230833,
+   "qid": "Q508519",
+   "image": "Hrad_Trosky,_letecký_snímek.jpg",
+   "disambiguation": false
+  },
+  "Chrám svaté Barbory (Kutná Hora)": {
+   "error": "stránka nenalezena"
+  },
+  "Český Krumlov (zámek)": {
+   "lat": 48.8125,
+   "lon": 14.315277777778,
+   "qid": "Q2164919",
+   "image": "Castello_(9572386406).jpg",
+   "disambiguation": false
+  },
+  "Střekov (hrad)": {
+   "lat": 50.63913333,
+   "lon": 14.05079167,
+   "qid": "Q1014187",
+   "image": "Hrad_Střekov,_Střekov,_okres_Ústí_nad_Labem.jpg",
+   "disambiguation": false
+  },
+  "Točník": {
+   "lat": 49.885483501475,
+   "lon": 13.882830095153,
+   "qid": "Q1972068",
+   "image": "Vesnice_Točník,_z_hradu_Točník.jpg",
+   "disambiguation": false
+  },
+  "Lomnice nad Popelkou": {
+   "lat": 50.53067653642,
+   "lon": 15.373504846757,
+   "qid": "Q1303768",
+   "image": "Rathaus_Lomnitz.jpg",
+   "disambiguation": false
+  },
+  "Ještěd (vysílač)": {
+   "lat": 50.732628,
+   "lon": 14.984592,
+   "qid": "Q1129608",
+   "image": "Jested_002.JPG",
+   "disambiguation": false
+  },
+  "Sloup Nejsvětější Trojice (Olomouc)": {
+   "lat": 49.59402,
+   "lon": 17.250492,
+   "qid": "Q742362",
+   "image": "Holy Trinity Column.jpg",
+   "disambiguation": false
+  },
+  "Špilberk": {
+   "lat": 49.194444,
+   "lon": 16.598889,
+   "qid": "Q118256",
+   "image": "Hrad_Špilberk_(Brno),_Brno_-_střed_208,_Brno.JPG",
+   "disambiguation": false
+  },
+  "Vila Tugendhat": {
+   "lat": 49.207222222222,
+   "lon": 16.615833333333,
+   "qid": "Q457453",
+   "image": "Villa_Tugendhat,_Brno.jpg",
+   "disambiguation": false
+  },
+  "Mlýnská kolonáda": {
+   "lat": 50.22527778,
+   "lon": 12.88194444,
+   "qid": "Q1054203",
+   "image": "Karlovy Vary - kolonáda detail.JPG",
+   "disambiguation": false
+  },
+  "Dolní oblast Vítkovice": {
+   "lat": 49.820334,
+   "lon": 18.279512,
+   "qid": "Q12016587",
+   "image": "Dolní oblast Vítkovic 07-08-2012.JPG",
+   "disambiguation": false
+  },
+  "Karlův most": {
+   "lat": 50.086388888889,
+   "lon": 14.411944444444,
+   "qid": "Q204871",
+   "image": "Prague_07-2016_View_from_Petrinska_Tower_img2.jpg",
+   "disambiguation": false
+  },
+  "Arcibiskupský zámek (Kroměříž)": {
+   "error": "stránka nenalezena"
+  },
+  "Benešov": {
+   "lat": 49.781695568859,
+   "lon": 14.687020558215,
+   "qid": "Q470394",
+   "image": "Benešov_náměstí3.jpg",
+   "disambiguation": false
+  },
+  "Beroun": {
+   "lat": 49.963908175611,
+   "lon": 14.072061165906,
+   "qid": "Q827041",
+   "image": "Beroun_náměstí_s_radnicí_5.jpg",
+   "disambiguation": false
+  },
+  "Blansko": {
+   "lat": 49.363160582771,
+   "lon": 16.643174766744,
+   "qid": "Q850676",
+   "image": "Blansko_(letecký_snímek).jpg",
+   "disambiguation": false
+  },
+  "Brno": {
+   "lat": 49.195277777778,
+   "lon": 16.608333333333,
+   "qid": "Q14960",
+   "image": "Brno_Montage_IV.png",
+   "disambiguation": false
+  },
+  "Bruntál": {
+   "lat": 49.988449251745,
+   "lon": 17.464759014801,
+   "qid": "Q994280",
+   "image": "BruntalNamesti.jpg",
+   "disambiguation": false
+  },
+  "Břeclav": {
+   "lat": 48.758991122507,
+   "lon": 16.882020775128,
+   "qid": "Q581478",
+   "image": "Břeclav_kostel_sv._Václava_8.jpg",
+   "disambiguation": false
+  },
+  "Česká Lípa": {
+   "lat": 50.68558429129,
+   "lon": 14.53774710235,
+   "qid": "Q740863",
+   "image": "Česká_Lípa_náměstí_2.jpg",
+   "disambiguation": false
+  },
+  "České Budějovice": {
+   "lat": 48.974722222222,
+   "lon": 14.474722222222,
+   "qid": "Q16506",
+   "image": "Ceske_Budejovice_kolaz.png",
+   "disambiguation": false
+  },
+  "Český Krumlov": {
+   "lat": 48.810990441614,
+   "lon": 14.31520771066,
+   "qid": "Q188082",
+   "image": "Český_Krumlov,_historické_jádro.jpg",
+   "disambiguation": false
+  },
+  "Děčín": {
+   "lat": 50.773611111111,
+   "lon": 14.196111111111,
+   "qid": "Q146307",
+   "image": "Decin.JPG",
+   "disambiguation": false
+  },
+  "Domažlice": {
+   "lat": 49.440605680467,
+   "lon": 12.929798039263,
+   "qid": "Q986068",
+   "image": "Taus-Markt-01.jpg",
+   "disambiguation": false
+  },
+  "Frýdek-Místek": {
+   "lat": 49.688055555556,
+   "lon": 18.353611111111,
+   "qid": "Q48194",
+   "image": "Frýdek-Místek_náměstí_Svobody_(září_2026).jpg",
+   "disambiguation": false
+  },
+  "Havlíčkův Brod": {
+   "lat": 49.607899638305,
+   "lon": 15.580727658514,
+   "qid": "Q954596",
+   "image": "Koudelova_kašna_(18._století)_02.jpg",
+   "disambiguation": false
+  },
+  "Hodonín": {
+   "lat": 48.848950584361,
+   "lon": 17.132439069118,
+   "qid": "Q321778",
+   "image": "Hodonín_-_radnice_crop.jpg",
+   "disambiguation": false
+  },
+  "Hradec Králové": {
+   "lat": 50.209166666667,
+   "lon": 15.831944444444,
+   "qid": "Q180139",
+   "image": "Katedrala_sv._Ducha_Hradec_Kralove_–_letecky_pohled.jpg",
+   "disambiguation": false
+  },
+  "Cheb": {
+   "lat": 50.079759165169,
+   "lon": 12.373995588434,
+   "qid": "Q193719",
+   "image": "Cheb_náměstí_celek_4.jpg",
+   "disambiguation": false
+  },
+  "Chomutov": {
+   "lat": 50.462777777778,
+   "lon": 13.411111111111,
+   "qid": "Q146356",
+   "image": "Komotau3.jpg",
+   "disambiguation": false
+  },
+  "Chrudim": {
+   "lat": 49.951136279202,
+   "lon": 15.795635790875,
+   "qid": "Q986070",
+   "image": "Chrudim,_Resselovo_nám.,_severní_strana_(2018-07-01;_02).jpg",
+   "disambiguation": false
+  },
+  "Jablonec nad Nisou": {
+   "lat": 50.727777777778,
+   "lon": 15.17,
+   "qid": "Q147607",
+   "image": "Jablonec_nad_Nisou_2019-07_34.jpg",
+   "disambiguation": false
+  },
+  "Jeseník": {
+   "lat": 50.22937984562,
+   "lon": 17.204714793832,
+   "qid": "Q954611",
+   "image": null,
+   "disambiguation": false
+  },
+  "Jičín": {
+   "lat": 50.4370452,
+   "lon": 15.3516528,
+   "qid": "Q656603",
+   "image": null,
+   "disambiguation": false
+  },
+  "Jihlava": {
+   "lat": 49.400277777778,
+   "lon": 15.590555555556,
+   "qid": "Q183111",
+   "image": null,
+   "disambiguation": false
+  },
+  "Jindřichův Hradec": {
+   "lat": 49.144110393651,
+   "lon": 15.003024549245,
+   "qid": "Q368929",
+   "image": "Jindrichuv_hradec_2.jpg",
+   "disambiguation": false
+  },
+  "Karlovy Vary": {
+   "lat": 50.230555555556,
+   "lon": 12.8725,
+   "qid": "Q384544",
+   "image": null,
+   "disambiguation": false
+  },
+  "Karviná": {
+   "lat": 49.854166666667,
+   "lon": 18.542777777778,
+   "qid": "Q191793",
+   "image": null,
+   "disambiguation": false
+  },
+  "Kladno": {
+   "lat": 50.143055555556,
+   "lon": 14.105277777778,
+   "qid": "Q155993",
+   "image": "Kladno_CZ_Town_Hall_01.jpg",
+   "disambiguation": false
+  },
+  "Klatovy": {
+   "lat": 49.395625338265,
+   "lon": 13.29508891337,
+   "qid": "Q602976",
+   "image": null,
+   "disambiguation": false
+  },
+  "Kolín": {
+   "lat": 50.028193990808,
+   "lon": 15.200633745928,
+   "qid": "Q470369",
+   "image": null,
+   "disambiguation": false
+  },
+  "Kutná Hora": {
+   "lat": 49.948444972662,
+   "lon": 15.268225887967,
+   "qid": "Q155975",
+   "image": "Czech_panorama_(4446984079).jpg",
+   "disambiguation": false
+  },
+  "Liberec": {
+   "lat": 50.766666666667,
+   "lon": 15.05,
+   "qid": "Q146351",
+   "image": "Liberec_náměstí_a_radnice_3.jpg",
+   "disambiguation": false
+  },
+  "Litoměřice": {
+   "lat": 50.53355947692,
+   "lon": 14.131899491403,
+   "qid": "Q384403",
+   "image": "Stará_radnice_z_náměstí.JPG",
+   "disambiguation": false
+  },
+  "Louny": {
+   "lat": 50.357078457688,
+   "lon": 13.796762432686,
+   "qid": "Q616877",
+   "image": "Dny_evropského_dědictví_2013_-_prohlídka_lounské_vodárny_10.JPG",
+   "disambiguation": false
+  },
+  "Mělník": {
+   "lat": 50.35057067972,
+   "lon": 14.474193495734,
+   "qid": "Q320939",
+   "image": "Mělník_náměstí_s_radnicí.JPG",
+   "disambiguation": false
+  },
+  "Mladá Boleslav": {
+   "lat": 50.4125,
+   "lon": 14.906388888889,
+   "qid": "Q191805",
+   "image": "Hrad03.jpg",
+   "disambiguation": false
+  },
+  "Most (město)": {
+   "lat": 50.503055555556,
+   "lon": 13.636666666667,
+   "qid": "Q146363",
+   "image": null,
+   "disambiguation": false
+  },
+  "Náchod": {
+   "lat": 50.416738226612,
+   "lon": 16.16297400854,
+   "qid": "Q591823",
+   "image": "Náchod,_výhled_ze_zámku_na_Masarykovo_náměstí.jpg",
+   "disambiguation": false
+  },
+  "Nový Jičín": {
+   "lat": 49.594368444158,
+   "lon": 18.010308756103,
+   "qid": "Q3584",
+   "image": "Hlavní_náměstí.jpg",
+   "disambiguation": false
+  },
+  "Nymburk": {
+   "lat": 50.186115487846,
+   "lon": 15.041747256066,
+   "qid": "Q430864",
+   "image": "Nymburk,_west_view.jpg",
+   "disambiguation": false
+  },
+  "Olomouc": {
+   "lat": 49.593888888889,
+   "lon": 17.250833333333,
+   "qid": "Q81137",
+   "image": "Olomouc-Horní_náměstí.JPG",
+   "disambiguation": false
+  },
+  "Opava": {
+   "lat": 49.938055555556,
+   "lon": 17.904444444444,
+   "qid": "Q156080",
+   "image": "Čelní_pohled_Hláska.jpg",
+   "disambiguation": false
+  },
+  "Ostrava": {
+   "lat": 49.835555555556,
+   "lon": 18.2925,
+   "qid": "Q8385",
+   "image": null,
+   "disambiguation": false
+  },
+  "Pardubice": {
+   "lat": 50.03861,
+   "lon": 15.77916,
+   "qid": "Q36989",
+   "image": "Pardubice,Perštýnské_náměstí.JPG",
+   "disambiguation": false
+  },
+  "Pelhřimov": {
+   "lat": 49.431396763393,
+   "lon": 15.223389364189,
+   "qid": "Q1000073",
+   "image": "Pelhřimov_(053).jpg",
+   "disambiguation": false
+  },
+  "Písek": {
+   "lat": null,
+   "lon": null,
+   "qid": "Q406112",
+   "image": null,
+   "disambiguation": true
+  },
+  "Plzeň": {
+   "lat": 49.741388888889,
+   "lon": 13.3825,
+   "qid": "Q43453",
+   "image": "Plzeň_Montage_I.png",
+   "disambiguation": false
+  },
+  "Prachatice": {
+   "lat": 49.013013368826,
+   "lon": 13.997533003713,
+   "qid": "Q327764",
+   "image": "Prachatice,_Velké_náměstí_(srpen_2024).jpg",
+   "disambiguation": false
+  },
+  "Prostějov": {
+   "lat": 49.472222222222,
+   "lon": 17.110555555556,
+   "qid": "Q470445",
+   "image": null,
+   "disambiguation": false
+  },
+  "Přerov": {
+   "lat": 49.455555555556,
+   "lon": 17.451111111111,
+   "qid": "Q470380",
+   "image": null,
+   "disambiguation": false
+  },
+  "Příbram": {
+   "lat": 49.68996461067,
+   "lon": 14.010474512485,
+   "qid": "Q841296",
+   "image": "Příbram-12-Jakobskirche-2012-gje.jpg",
+   "disambiguation": false
+  },
+  "Rakovník": {
+   "lat": 50.103792787995,
+   "lon": 13.733472751214,
+   "qid": "Q985465",
+   "image": "Rak_radnice_DSCN1397.JPG",
+   "disambiguation": false
+  },
+  "Rokycany": {
+   "lat": 49.742793661264,
+   "lon": 13.594638741285,
+   "qid": "Q986072",
+   "image": "Rokycany_CZ_Our_Lady_of_the_Snow_church_and_Marian_column_0589.jpg",
+   "disambiguation": false
+  },
+  "Rychnov nad Kněžnou": {
+   "lat": 50.162870787815,
+   "lon": 16.274954757842,
+   "qid": "Q1000091",
+   "image": "Rychnov_nad_Kněžnou_from_air_K2-2.jpg",
+   "disambiguation": false
+  },
+  "Semily": {
+   "lat": 50.601957959876,
+   "lon": 15.33561979968,
+   "qid": "Q1008737",
+   "image": "Pohled na Semily.jpg",
+   "disambiguation": false
+  },
+  "Sokolov": {
+   "lat": 50.181415762132,
+   "lon": 12.640181474439,
+   "qid": "Q727383",
+   "image": "Sokolov_zámek_(4).JPG",
+   "disambiguation": false
+  },
+  "Strakonice": {
+   "lat": 49.261497897079,
+   "lon": 13.902396874574,
+   "qid": "Q750224",
+   "image": null,
+   "disambiguation": false
+  },
+  "Svitavy": {
+   "lat": 49.755965917692,
+   "lon": 16.468338539525,
+   "qid": "Q755698",
+   "image": "Svitavy_náměstí_Míru.jpg",
+   "disambiguation": false
+  },
+  "Šumperk": {
+   "lat": 49.965299915762,
+   "lon": 16.9706654352,
+   "qid": "Q392692",
+   "image": "Šumperk_(21).jpg",
+   "disambiguation": false
+  },
+  "Tábor": {
+   "lat": 49.414485338494,
+   "lon": 14.657835974031,
+   "qid": "Q193721",
+   "image": "Náměstí_Jana_Žižky_v_Táboře_2026.jpg",
+   "disambiguation": false
+  },
+  "Tachov": {
+   "lat": 49.795398066933,
+   "lon": 12.633709213451,
+   "qid": "Q191097",
+   "image": "Impression_from_Tachov_(4).jpg",
+   "disambiguation": false
+  },
+  "Teplice": {
+   "lat": 50.633333333333,
+   "lon": 13.816666666667,
+   "qid": "Q146342",
+   "image": "Teplice_náměstí_a_hotel_Prince_de_Ligne_2.jpg",
+   "disambiguation": false
+  },
+  "Trutnov": {
+   "lat": 50.561045737535,
+   "lon": 15.912798547953,
+   "qid": "Q320950",
+   "image": "Trutnov,_Krakonošovo_náměstí.jpg",
+   "disambiguation": false
+  },
+  "Třebíč": {
+   "lat": 49.214967400263,
+   "lon": 15.881675935311,
+   "qid": "Q270704",
+   "image": "Letecký_pohled_na_centrum_Třebíče_od_severozápadu.jpg",
+   "disambiguation": false
+  },
+  "Uherské Hradiště": {
+   "lat": 49.069757549526,
+   "lon": 17.459691353499,
+   "qid": "Q502993",
+   "image": "Uherské_Hradiště,_Masarykovo_náměstí_(1).jpg",
+   "disambiguation": false
+  },
+  "Ústí nad Labem": {
+   "lat": 50.659166666667,
+   "lon": 14.041666666667,
+   "qid": "Q156974",
+   "image": "Ústí_nad_Labem_Montage_I.png",
+   "disambiguation": false
+  },
+  "Ústí nad Orlicí": {
+   "lat": 49.973904297163,
+   "lon": 16.393670305445,
+   "qid": "Q330409",
+   "image": "Ústí_nad_Orlicí_náměstí.JPG",
+   "disambiguation": false
+  },
+  "Vsetín": {
+   "lat": 49.338702987886,
+   "lon": 17.996209032744,
+   "qid": "Q513417",
+   "image": null,
+   "disambiguation": false
+  },
+  "Vyškov": {
+   "lat": 49.277487239217,
+   "lon": 16.998993221633,
+   "qid": "Q954569",
+   "image": "Vyškov_-_pohled_na_náměstí.jpg",
+   "disambiguation": false
+  },
+  "Zlín": {
+   "lat": 49.233055555556,
+   "lon": 17.666944444444,
+   "qid": "Q171018",
+   "image": "20150531_130939_stitch.jpg",
+   "disambiguation": false
+  },
+  "Znojmo": {
+   "lat": 48.855540667876,
+   "lon": 16.048796054219,
+   "qid": "Q214956",
+   "image": "Znojmo_-_panorama_od_jihu_obr1.jpg",
+   "disambiguation": false
+  },
+  "Žďár nad Sázavou": {
+   "lat": 49.562675487861,
+   "lon": 15.939278339801,
+   "qid": "Q394453",
+   "image": "Žďár_nad_Sázavou_(Saar),_Hauptplatz_mit_Pestsäule_und_Rathaus_(39627995870).jpg",
+   "disambiguation": false
+  },
+  "Litomyšl": {
+   "lat": 49.872064383156,
+   "lon": 16.310576465877,
+   "qid": "Q722732",
+   "image": "Zlatá_Hvězda_Litomyšl_(14).jpg",
+   "disambiguation": false
+  },
+  "Pražský hrad": {
+   "lat": 50.09,
+   "lon": 14.4,
+   "qid": "Q193369",
+   "image": null,
+   "disambiguation": false
+  },
+  "Jaderná elektrárna Dukovany": {
+   "lat": 49.08509444,
+   "lon": 16.14899167,
+   "qid": "Q687033",
+   "image": null,
+   "disambiguation": false
+  },
+  "Velký strahovský stadion": {
+   "lat": 50.080336111111,
+   "lon": 14.387861111111,
+   "qid": "Q1353687",
+   "image": null,
+   "disambiguation": false
+  },
+  "Rožmberk (rybník)": {
+   "error": "stránka nenalezena"
+  },
+  "Zámek Pardubice": {
+   "lat": 50.04105833,
+   "lon": 15.77766944,
+   "qid": "Q369694",
+   "image": "Zamek_pce_2.jpg",
+   "disambiguation": false
+  },
+  "Pernštejn (hrad)": {
+   "lat": 49.450833333333,
+   "lon": 16.318888888889,
+   "qid": "Q655633",
+   "image": "Hrad_Pernštejn.jpg",
+   "disambiguation": false
+  },
+  "Vodní nádrž Lipno": {
+   "lat": 48.7,
+   "lon": 14.066666666667,
+   "qid": "Q2140385",
+   "image": "Lipno_nad_Vltavou_-_panoramio.jpg",
+   "disambiguation": false
+  },
+  "Lysá hora (Moravskoslezské Beskydy)": {
+   "lat": 49.545833333333,
+   "lon": 18.4475,
+   "qid": "Q1573557",
+   "image": "Lysá_hora_ze_západu.jpg",
+   "disambiguation": false
+  },
+  "Kleť": {
+   "lat": 48.865,
+   "lon": 14.283888888889,
+   "qid": "Q1757192",
+   "image": "Klet Aussichtsturm.JPG",
+   "disambiguation": false
+  },
+  "Chráněná krajinná oblast Pálava": {
+   "lat": 48.832,
+   "lon": 16.674,
+   "qid": "Q1815090",
+   "image": "Pálava-Kotel-a-Děvín.JPG",
+   "disambiguation": false
+  },
+  "Poutní kostel svatého Jana Nepomuckého (Žďár nad Sázavou)": {
+   "error": "stránka nenalezena"
+  },
+  "Přečerpávací vodní elektrárna Dlouhé stráně": {
+   "lat": 50.085,
+   "lon": 17.178888888889,
+   "qid": "Q1507459",
+   "image": null,
+   "disambiguation": false
+  },
+  "Kostnice v Sedlci": {
+   "lat": 49.961955555556,
+   "lon": 15.288291666667,
+   "qid": "Q513821",
+   "image": "Hřbitovní_kaple_Všech_Svatých_v_Sedlci_u_Kutné_Hory.jpg",
+   "disambiguation": false
+  },
+  "Chrám svaté Barbory": {
+   "lat": 49.9449328,
+   "lon": 15.2636278,
+   "qid": "Q913185",
+   "image": "Church_of_Saint_Barbara,_North_Facade,_Kurna_Hora.jpg",
+   "disambiguation": false
+  },
+  "Arcibiskupský zámek Kroměříž": {
+   "lat": 49.300277777778,
+   "lon": 17.393055555556,
+   "qid": "Q200693",
+   "image": "Kroměříž_zámek_1.jpg",
+   "disambiguation": false
+  },
+  "Písek (město)": {
+   "lat": 49.30888068684,
+   "lon": 14.147530601921,
+   "qid": "Q158245",
+   "image": "Písek,_centrum,_z_lávky_na_ostrov.jpg",
+   "disambiguation": false
+  },
+  "Rybník Rožmberk": {
+   "lat": 49.04722,
+   "lon": 14.76917,
+   "qid": "Q623196",
+   "image": null,
+   "disambiguation": false
+  }
+ },
+ "soubory": {
+  "Castello_(9572386406).jpg": {
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "free": true,
+   "author": "szerenka",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Castello_%289572386406%29.jpg/1280px-Castello_%289572386406%29.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Castello_%289572386406%29.jpg/640px-Castello_%289572386406%29.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Castello_%289572386406%29.jpg/500px-Castello_%289572386406%29.jpg"
+  },
+  "Hrad_Trosky,_letecký_snímek.jpg": {
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "free": true,
+   "author": "Zdeněk Fiedler",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Hrad_Trosky%2C_leteck%C3%BD_sn%C3%ADmek.jpg/1280px-Hrad_Trosky%2C_leteck%C3%BD_sn%C3%ADmek.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Hrad_Trosky%2C_leteck%C3%BD_sn%C3%ADmek.jpg/640px-Hrad_Trosky%2C_leteck%C3%BD_sn%C3%ADmek.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Hrad_Trosky%2C_leteck%C3%BD_sn%C3%ADmek.jpg/500px-Hrad_Trosky%2C_leteck%C3%BD_sn%C3%ADmek.jpg"
+  },
+  "Zamek_Hluboka_001_THWZ.jpg": {
+   "license": "CC BY-SA 3.0 de",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "free": true,
+   "author": "Thomas Zimmermann ( THWZ )",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Zamek_Hluboka_001_THWZ.jpg/1280px-Zamek_Hluboka_001_THWZ.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Zamek_Hluboka_001_THWZ.jpg/640px-Zamek_Hluboka_001_THWZ.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Zamek_Hluboka_001_THWZ.jpg/500px-Zamek_Hluboka_001_THWZ.jpg"
+  },
+  "Bezdez.jpg": {
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "free": true,
+   "author": "Jan Sovka aka sovicka",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Bezdez.jpg/1280px-Bezdez.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Bezdez.jpg/640px-Bezdez.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Bezdez.jpg/500px-Bezdez.jpg"
+  },
+  "Jested_002.JPG": {
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "free": true,
+   "author": "O. Mejsnar",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Jested_002.JPG/1280px-Jested_002.JPG",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Jested_002.JPG/640px-Jested_002.JPG",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Jested_002.JPG/500px-Jested_002.JPG"
+  },
+  "Bouzov_hrad_(Burg_Busau)_-_by_Pudelek_(cropped).jpg": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "Pudelek",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Bouzov_hrad_%28Burg_Busau%29_-_by_Pudelek_%28cropped%29.jpg/1280px-Bouzov_hrad_%28Burg_Busau%29_-_by_Pudelek_%28cropped%29.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Bouzov_hrad_%28Burg_Busau%29_-_by_Pudelek_%28cropped%29.jpg/640px-Bouzov_hrad_%28Burg_Busau%29_-_by_Pudelek_%28cropped%29.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Bouzov_hrad_%28Burg_Busau%29_-_by_Pudelek_%28cropped%29.jpg/500px-Bouzov_hrad_%28Burg_Busau%29_-_by_Pudelek_%28cropped%29.jpg"
+  },
+  "Kokorin_letecky_pohled.jpg": {
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "free": true,
+   "author": "Jan Sovka aka sovicka",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Kokorin_letecky_pohled.jpg/1280px-Kokorin_letecky_pohled.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Kokorin_letecky_pohled.jpg/640px-Kokorin_letecky_pohled.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Kokorin_letecky_pohled.jpg/500px-Kokorin_letecky_pohled.jpg"
+  },
+  "Hrad_Křivoklát_-_záběr_od_pomníku_Karla_Egona_II._z_Fürstenberka_crop.jpg": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "Wector.sector",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Hrad_K%C5%99ivokl%C3%A1t_-_z%C3%A1b%C4%9Br_od_pomn%C3%ADku_Karla_Egona_II._z_F%C3%BCrstenberka_crop.jpg/1280px-Hrad_K%C5%99ivokl%C3%A1t_-_z%C3%A1b%C4%9Br_od_pomn%C3%ADku_Karla_Egona_II._z_F%C3%BCrstenberka_crop.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Hrad_K%C5%99ivokl%C3%A1t_-_z%C3%A1b%C4%9Br_od_pomn%C3%ADku_Karla_Egona_II._z_F%C3%BCrstenberka_crop.jpg/640px-Hrad_K%C5%99ivokl%C3%A1t_-_z%C3%A1b%C4%9Br_od_pomn%C3%ADku_Karla_Egona_II._z_F%C3%BCrstenberka_crop.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Hrad_K%C5%99ivokl%C3%A1t_-_z%C3%A1b%C4%9Br_od_pomn%C3%ADku_Karla_Egona_II._z_F%C3%BCrstenberka_crop.jpg/500px-Hrad_K%C5%99ivokl%C3%A1t_-_z%C3%A1b%C4%9Br_od_pomn%C3%ADku_Karla_Egona_II._z_F%C3%BCrstenberka_crop.jpg"
+  },
+  "Kost-letecky-pohled.jpg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "JardaTravnicek",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Kost-letecky-pohled.jpg/1280px-Kost-letecky-pohled.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Kost-letecky-pohled.jpg/640px-Kost-letecky-pohled.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Kost-letecky-pohled.jpg/500px-Kost-letecky-pohled.jpg"
+  },
+  "Orlík_7.jpg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Karelj",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Orl%C3%ADk_7.jpg/1280px-Orl%C3%ADk_7.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Orl%C3%ADk_7.jpg/640px-Orl%C3%ADk_7.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Orl%C3%ADk_7.jpg/500px-Orl%C3%ADk_7.jpg"
+  },
+  "Zvíkov_4.jpg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Karelj",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Zv%C3%ADkov_4.jpg/1280px-Zv%C3%ADkov_4.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Zv%C3%ADkov_4.jpg/640px-Zv%C3%ADkov_4.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Zv%C3%ADkov_4.jpg/500px-Zv%C3%ADkov_4.jpg"
+  },
+  "VMP_reditelstvi_(6301).jpg": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "gampe",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/VMP_reditelstvi_%286301%29.jpg/1280px-VMP_reditelstvi_%286301%29.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/VMP_reditelstvi_%286301%29.jpg/640px-VMP_reditelstvi_%286301%29.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/VMP_reditelstvi_%286301%29.jpg/500px-VMP_reditelstvi_%286301%29.jpg"
+  },
+  "The_Buchlov_Castle.jpg": {
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "free": true,
+   "author": "Mercy from Wikimedia Commons",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/The_Buchlov_Castle.jpg/1280px-The_Buchlov_Castle.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/The_Buchlov_Castle.jpg/640px-The_Buchlov_Castle.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/The_Buchlov_Castle.jpg/500px-The_Buchlov_Castle.jpg"
+  },
+  "Vranov_nad_Dyji03(js)_crop.jpg": {
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "free": true,
+   "author": "Jerzy Strzelecki",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Vranov_nad_Dyji03%28js%29_crop.jpg/1280px-Vranov_nad_Dyji03%28js%29_crop.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Vranov_nad_Dyji03%28js%29_crop.jpg/640px-Vranov_nad_Dyji03%28js%29_crop.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Vranov_nad_Dyji03%28js%29_crop.jpg/500px-Vranov_nad_Dyji03%28js%29_crop.jpg"
+  },
+  "Litomysl_zamek.jpg": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "Přemysl Otakar",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Litomysl_zamek.jpg/1280px-Litomysl_zamek.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Litomysl_zamek.jpg/640px-Litomysl_zamek.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Litomysl_zamek.jpg/500px-Litomysl_zamek.jpg"
+  },
+  "Hospital_Kuks,_letecký_pohled.jpg": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Hospital_Kuks%2C_leteck%C3%BD_pohled.jpg/1280px-Hospital_Kuks%2C_leteck%C3%BD_pohled.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Hospital_Kuks%2C_leteck%C3%BD_pohled.jpg/640px-Hospital_Kuks%2C_leteck%C3%BD_pohled.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Hospital_Kuks%2C_leteck%C3%BD_pohled.jpg/500px-Hospital_Kuks%2C_leteck%C3%BD_pohled.jpg"
+  },
+  "Starostaastarostová.JPG": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Maudi",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Starostaastarostov%C3%A1.JPG/1280px-Starostaastarostov%C3%A1.JPG",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Starostaastarostov%C3%A1.JPG/640px-Starostaastarostov%C3%A1.JPG",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Starostaastarostov%C3%A1.JPG/500px-Starostaastarostov%C3%A1.JPG"
+  },
+  "Prachauer_felsen_03.jpg": {
+   "license": "CC BY-SA 2.0 de",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Prachauer_felsen_03.jpg/1280px-Prachauer_felsen_03.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Prachauer_felsen_03.jpg/640px-Prachauer_felsen_03.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Prachauer_felsen_03.jpg/500px-Prachauer_felsen_03.jpg"
+  },
+  "CZ_Sternberg_-_Castle_3.jpg": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "ToAr",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/CZ_Sternberg_-_Castle_3.jpg/1280px-CZ_Sternberg_-_Castle_3.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/CZ_Sternberg_-_Castle_3.jpg/640px-CZ_Sternberg_-_Castle_3.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/CZ_Sternberg_-_Castle_3.jpg/500px-CZ_Sternberg_-_Castle_3.jpg"
+  },
+  "Hrad_Špilberk_(Brno),_Brno_-_střed_208,_Brno.JPG": {
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "free": true,
+   "author": "Michal Kmínek",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Hrad_%C5%A0pilberk_%28Brno%29%2C_Brno_-_st%C5%99ed_208%2C_Brno.JPG/1280px-Hrad_%C5%A0pilberk_%28Brno%29%2C_Brno_-_st%C5%99ed_208%2C_Brno.JPG",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Hrad_%C5%A0pilberk_%28Brno%29%2C_Brno_-_st%C5%99ed_208%2C_Brno.JPG/640px-Hrad_%C5%A0pilberk_%28Brno%29%2C_Brno_-_st%C5%99ed_208%2C_Brno.JPG",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Hrad_%C5%A0pilberk_%28Brno%29%2C_Brno_-_st%C5%99ed_208%2C_Brno.JPG/500px-Hrad_%C5%A0pilberk_%28Brno%29%2C_Brno_-_st%C5%99ed_208%2C_Brno.JPG"
+  },
+  "Villa_Tugendhat,_Brno.jpg": {
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "free": true,
+   "author": "Thomas Ledl",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Villa_Tugendhat%2C_Brno.jpg/1280px-Villa_Tugendhat%2C_Brno.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Villa_Tugendhat%2C_Brno.jpg/640px-Villa_Tugendhat%2C_Brno.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Villa_Tugendhat%2C_Brno.jpg/500px-Villa_Tugendhat%2C_Brno.jpg"
+  },
+  "Hrad_Střekov,_Střekov,_okres_Ústí_nad_Labem.jpg": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "Jiří Komárek",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Hrad_St%C5%99ekov%2C_St%C5%99ekov%2C_okres_%C3%9Ast%C3%AD_nad_Labem.jpg/1280px-Hrad_St%C5%99ekov%2C_St%C5%99ekov%2C_okres_%C3%9Ast%C3%AD_nad_Labem.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Hrad_St%C5%99ekov%2C_St%C5%99ekov%2C_okres_%C3%9Ast%C3%AD_nad_Labem.jpg/640px-Hrad_St%C5%99ekov%2C_St%C5%99ekov%2C_okres_%C3%9Ast%C3%AD_nad_Labem.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Hrad_St%C5%99ekov%2C_St%C5%99ekov%2C_okres_%C3%9Ast%C3%AD_nad_Labem.jpg/500px-Hrad_St%C5%99ekov%2C_St%C5%99ekov%2C_okres_%C3%9Ast%C3%AD_nad_Labem.jpg"
+  },
+  "Vesnice_Točník,_z_hradu_Točník.jpg": {
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "free": true,
+   "author": "ŠJů ( cs:ŠJů )",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Vesnice_To%C4%8Dn%C3%ADk%2C_z_hradu_To%C4%8Dn%C3%ADk.jpg/1280px-Vesnice_To%C4%8Dn%C3%ADk%2C_z_hradu_To%C4%8Dn%C3%ADk.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Vesnice_To%C4%8Dn%C3%ADk%2C_z_hradu_To%C4%8Dn%C3%ADk.jpg/640px-Vesnice_To%C4%8Dn%C3%ADk%2C_z_hradu_To%C4%8Dn%C3%ADk.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Vesnice_To%C4%8Dn%C3%ADk%2C_z_hradu_To%C4%8Dn%C3%ADk.jpg/500px-Vesnice_To%C4%8Dn%C3%ADk%2C_z_hradu_To%C4%8Dn%C3%ADk.jpg"
+  },
+  "Prague_07-2016_View_from_Petrinska_Tower_img2.jpg": {
+   "license": "FAL",
+   "license_url": "http://artlibre.org/licence/lal/en",
+   "free": true,
+   "author": "A.Savin",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Prague_07-2016_View_from_Petrinska_Tower_img2.jpg/1280px-Prague_07-2016_View_from_Petrinska_Tower_img2.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Prague_07-2016_View_from_Petrinska_Tower_img2.jpg/640px-Prague_07-2016_View_from_Petrinska_Tower_img2.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Prague_07-2016_View_from_Petrinska_Tower_img2.jpg/500px-Prague_07-2016_View_from_Petrinska_Tower_img2.jpg"
+  },
+  "Popelčina_cestička.jpg": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "Jiří Strašek",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Popel%C4%8Dina_cesti%C4%8Dka.jpg/1280px-Popel%C4%8Dina_cesti%C4%8Dka.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Popel%C4%8Dina_cesti%C4%8Dka.jpg/640px-Popel%C4%8Dina_cesti%C4%8Dka.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Popel%C4%8Dina_cesti%C4%8Dka.jpg/500px-Popel%C4%8Dina_cesti%C4%8Dka.jpg"
+  },
+  "Benesov CoA CZ.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "unknown, convert to SVG Tlusťa",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Benesov_CoA_CZ.svg/1280px-Benesov_CoA_CZ.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Benesov_CoA_CZ.svg/640px-Benesov_CoA_CZ.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Benesov_CoA_CZ.svg/500px-Benesov_CoA_CZ.svg.png"
+  },
+  "Beroun znak.png": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Neznámý Unknown author",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Beroun_znak.png/1280px-Beroun_znak.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Beroun_znak.png/640px-Beroun_znak.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Beroun_znak.png/500px-Beroun_znak.png"
+  },
+  "Blansko CoA CZ.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Tlusťa",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Blansko_CoA_CZ.svg/1280px-Blansko_CoA_CZ.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Blansko_CoA_CZ.svg/640px-Blansko_CoA_CZ.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Blansko_CoA_CZ.svg/500px-Blansko_CoA_CZ.svg.png"
+  },
+  "Brno (znak).svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Czenek",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Brno_%28znak%29.svg/1280px-Brno_%28znak%29.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Brno_%28znak%29.svg/640px-Brno_%28znak%29.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Brno_%28znak%29.svg/500px-Brno_%28znak%29.svg.png"
+  },
+  "Coat of arms of Bruntál.jpg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Jan Tejkal [1] (upload) Steschke",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Coat_of_arms_of_Brunt%C3%A1l.jpg/1280px-Coat_of_arms_of_Brunt%C3%A1l.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Coat_of_arms_of_Brunt%C3%A1l.jpg/640px-Coat_of_arms_of_Brunt%C3%A1l.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Coat_of_arms_of_Brunt%C3%A1l.jpg/500px-Coat_of_arms_of_Brunt%C3%A1l.jpg"
+  },
+  "Břeclav znak.png": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Původně soubor načetl Pkotrla na projektu Wikipedie v jazyce čeština",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/B%C5%99eclav_znak.png/1280px-B%C5%99eclav_znak.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/B%C5%99eclav_znak.png/640px-B%C5%99eclav_znak.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/B%C5%99eclav_znak.png/500px-B%C5%99eclav_znak.png"
+  },
+  "Česká Lípa CoA CZ.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "svg made pan BMP",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/%C4%8Cesk%C3%A1_L%C3%ADpa_CoA_CZ.svg/1280px-%C4%8Cesk%C3%A1_L%C3%ADpa_CoA_CZ.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/%C4%8Cesk%C3%A1_L%C3%ADpa_CoA_CZ.svg/640px-%C4%8Cesk%C3%A1_L%C3%ADpa_CoA_CZ.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/%C4%8Cesk%C3%A1_L%C3%ADpa_CoA_CZ.svg/500px-%C4%8Cesk%C3%A1_L%C3%ADpa_CoA_CZ.svg.png"
+  },
+  "Coat of arms of České Budějovice.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "User \" Madden \" (this version)",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Coat_of_arms_of_%C4%8Cesk%C3%A9_Bud%C4%9Bjovice.svg/1280px-Coat_of_arms_of_%C4%8Cesk%C3%A9_Bud%C4%9Bjovice.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Coat_of_arms_of_%C4%8Cesk%C3%A9_Bud%C4%9Bjovice.svg/640px-Coat_of_arms_of_%C4%8Cesk%C3%A9_Bud%C4%9Bjovice.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Coat_of_arms_of_%C4%8Cesk%C3%A9_Bud%C4%9Bjovice.svg/500px-Coat_of_arms_of_%C4%8Cesk%C3%A9_Bud%C4%9Bjovice.svg.png"
+  },
+  "CZ Český Krumlov COA.svg": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "Chris die Seele",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/CZ_%C4%8Cesk%C3%BD_Krumlov_COA.svg/1280px-CZ_%C4%8Cesk%C3%BD_Krumlov_COA.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/CZ_%C4%8Cesk%C3%BD_Krumlov_COA.svg/640px-CZ_%C4%8Cesk%C3%BD_Krumlov_COA.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/CZ_%C4%8Cesk%C3%BD_Krumlov_COA.svg/500px-CZ_%C4%8Cesk%C3%BD_Krumlov_COA.svg.png"
+  },
+  "Coat of arms of Děčín.jpg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Coat_of_arms_of_D%C4%9B%C4%8D%C3%ADn.jpg/1280px-Coat_of_arms_of_D%C4%9B%C4%8D%C3%ADn.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Coat_of_arms_of_D%C4%9B%C4%8D%C3%ADn.jpg/640px-Coat_of_arms_of_D%C4%9B%C4%8D%C3%ADn.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Coat_of_arms_of_D%C4%9B%C4%8D%C3%ADn.jpg/500px-Coat_of_arms_of_D%C4%9B%C4%8D%C3%ADn.jpg"
+  },
+  "Domažlice znak.png": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Pkotrla",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Doma%C5%BElice_znak.png/1280px-Doma%C5%BElice_znak.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Doma%C5%BElice_znak.png/640px-Doma%C5%BElice_znak.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Doma%C5%BElice_znak.png/500px-Doma%C5%BElice_znak.png"
+  },
+  "Frýdek Místek CoA CZ.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Fr%C3%BDdek_M%C3%ADstek_CoA_CZ.svg/1280px-Fr%C3%BDdek_M%C3%ADstek_CoA_CZ.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Fr%C3%BDdek_M%C3%ADstek_CoA_CZ.svg/640px-Fr%C3%BDdek_M%C3%ADstek_CoA_CZ.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Fr%C3%BDdek_M%C3%ADstek_CoA_CZ.svg/500px-Fr%C3%BDdek_M%C3%ADstek_CoA_CZ.svg.png"
+  },
+  "Havlíčkův Brod znak.png": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Původně soubor načetl Pkotrla na projektu Wikipedie v jazyce čeština",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Havl%C3%AD%C4%8Dk%C5%AFv_Brod_znak.png/1280px-Havl%C3%AD%C4%8Dk%C5%AFv_Brod_znak.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Havl%C3%AD%C4%8Dk%C5%AFv_Brod_znak.png/640px-Havl%C3%AD%C4%8Dk%C5%AFv_Brod_znak.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Havl%C3%AD%C4%8Dk%C5%AFv_Brod_znak.png/500px-Havl%C3%AD%C4%8Dk%C5%AFv_Brod_znak.png"
+  },
+  "Hodonin CoA CZ.png": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Zdeněk Kubík",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Hodonin_CoA_CZ.png/1280px-Hodonin_CoA_CZ.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Hodonin_CoA_CZ.png/640px-Hodonin_CoA_CZ.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Hodonin_CoA_CZ.png/500px-Hodonin_CoA_CZ.png"
+  },
+  "Hradec Kralove CoA CZ.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Tomáš Urban",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Hradec_Kralove_CoA_CZ.svg/1280px-Hradec_Kralove_CoA_CZ.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Hradec_Kralove_CoA_CZ.svg/640px-Hradec_Kralove_CoA_CZ.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Hradec_Kralove_CoA_CZ.svg/500px-Hradec_Kralove_CoA_CZ.svg.png"
+  },
+  "Cheb coat of arms.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Czenek",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Cheb_coat_of_arms.svg/1280px-Cheb_coat_of_arms.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Cheb_coat_of_arms.svg/640px-Cheb_coat_of_arms.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Cheb_coat_of_arms.svg/500px-Cheb_coat_of_arms.svg.png"
+  },
+  "ChomutovCoA.PNG": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/ChomutovCoA.PNG/1280px-ChomutovCoA.PNG",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/ChomutovCoA.PNG/640px-ChomutovCoA.PNG",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/ChomutovCoA.PNG/500px-ChomutovCoA.PNG"
+  },
+  "Chrudim CoA CZ.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Neznámý Unknown author",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Chrudim_CoA_CZ.svg/1280px-Chrudim_CoA_CZ.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Chrudim_CoA_CZ.svg/640px-Chrudim_CoA_CZ.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Chrudim_CoA_CZ.svg/500px-Chrudim_CoA_CZ.svg.png"
+  },
+  "Jablonec-znak.svg": {
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "free": true,
+   "author": "Dadama",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Jablonec-znak.svg/1280px-Jablonec-znak.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Jablonec-znak.svg/640px-Jablonec-znak.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Jablonec-znak.svg/500px-Jablonec-znak.svg.png"
+  },
+  "Coat of arms of Jeseník.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Coat_of_arms_of_Jesen%C3%ADk.svg/1280px-Coat_of_arms_of_Jesen%C3%ADk.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Coat_of_arms_of_Jesen%C3%ADk.svg/640px-Coat_of_arms_of_Jesen%C3%ADk.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Coat_of_arms_of_Jesen%C3%ADk.svg/500px-Coat_of_arms_of_Jesen%C3%ADk.svg.png"
+  },
+  "Jicin CoA CZ.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "(of code) cs:User:-xfi",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Jicin_CoA_CZ.svg/1280px-Jicin_CoA_CZ.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Jicin_CoA_CZ.svg/640px-Jicin_CoA_CZ.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Jicin_CoA_CZ.svg/500px-Jicin_CoA_CZ.svg.png"
+  },
+  "Jihlava CoA CZ.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Jihlava_CoA_CZ.svg/1280px-Jihlava_CoA_CZ.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Jihlava_CoA_CZ.svg/640px-Jihlava_CoA_CZ.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Jihlava_CoA_CZ.svg/500px-Jihlava_CoA_CZ.svg.png"
+  },
+  "Jindřichův Hradec, znak.png": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Zdeněk Kubík",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Jind%C5%99ich%C5%AFv_Hradec%2C_znak.png/1280px-Jind%C5%99ich%C5%AFv_Hradec%2C_znak.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Jind%C5%99ich%C5%AFv_Hradec%2C_znak.png/640px-Jind%C5%99ich%C5%AFv_Hradec%2C_znak.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Jind%C5%99ich%C5%AFv_Hradec%2C_znak.png/500px-Jind%C5%99ich%C5%AFv_Hradec%2C_znak.png"
+  },
+  "Karlovy Vary COA.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Karlovy_Vary_COA.svg/1280px-Karlovy_Vary_COA.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Karlovy_Vary_COA.svg/640px-Karlovy_Vary_COA.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Karlovy_Vary_COA.svg/500px-Karlovy_Vary_COA.svg.png"
+  },
+  "Karwina herb.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Karwina_herb.svg/1280px-Karwina_herb.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Karwina_herb.svg/640px-Karwina_herb.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Karwina_herb.svg/500px-Karwina_herb.svg.png"
+  },
+  "Kladno CoA.png": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Kladno_CoA.png/1280px-Kladno_CoA.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Kladno_CoA.png/640px-Kladno_CoA.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Kladno_CoA.png/500px-Kladno_CoA.png"
+  },
+  "Klatovy-znak.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Neznámý Unknown author",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Klatovy-znak.svg/1280px-Klatovy-znak.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Klatovy-znak.svg/640px-Klatovy-znak.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Klatovy-znak.svg/500px-Klatovy-znak.svg.png"
+  },
+  "Kolín.svg": {
+   "license": "Public domain",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "Původní dílo: Stanislav Pokorný Vektory: Bałuty1908",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Kol%C3%ADn.svg/1280px-Kol%C3%ADn.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Kol%C3%ADn.svg/640px-Kol%C3%ADn.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Kol%C3%ADn.svg/500px-Kol%C3%ADn.svg.png"
+  },
+  "CZE Kroměříž COA.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Szczepan dyskusja Mail 11:06, 27 February 2007 (UTC)",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/CZE_Krom%C4%9B%C5%99%C3%AD%C5%BE_COA.svg/1280px-CZE_Krom%C4%9B%C5%99%C3%AD%C5%BE_COA.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/CZE_Krom%C4%9B%C5%99%C3%AD%C5%BE_COA.svg/640px-CZE_Krom%C4%9B%C5%99%C3%AD%C5%BE_COA.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/CZE_Krom%C4%9B%C5%99%C3%AD%C5%BE_COA.svg/500px-CZE_Krom%C4%9B%C5%99%C3%AD%C5%BE_COA.svg.png"
+  },
+  "COA Kutna Hora.png": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/COA_Kutna_Hora.png/1280px-COA_Kutna_Hora.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/COA_Kutna_Hora.png/640px-COA_Kutna_Hora.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/COA_Kutna_Hora.png/500px-COA_Kutna_Hora.png"
+  },
+  "Znak Liberec.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Rawac",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Znak_Liberec.svg/1280px-Znak_Liberec.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Znak_Liberec.svg/640px-Znak_Liberec.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Znak_Liberec.svg/500px-Znak_Liberec.svg.png"
+  },
+  "Litoměřice CoA CZ.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "SVG made by pan BMP",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Litom%C4%9B%C5%99ice_CoA_CZ.svg/1280px-Litom%C4%9B%C5%99ice_CoA_CZ.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Litom%C4%9B%C5%99ice_CoA_CZ.svg/640px-Litom%C4%9B%C5%99ice_CoA_CZ.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Litom%C4%9B%C5%99ice_CoA_CZ.svg/500px-Litom%C4%9B%C5%99ice_CoA_CZ.svg.png"
+  },
+  "Louny CoA CZ.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "SVG by pan BMP",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Louny_CoA_CZ.svg/1280px-Louny_CoA_CZ.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Louny_CoA_CZ.svg/640px-Louny_CoA_CZ.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Louny_CoA_CZ.svg/500px-Louny_CoA_CZ.svg.png"
+  },
+  "Mělník CoA CZ.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/M%C4%9Bln%C3%ADk_CoA_CZ.svg/1280px-M%C4%9Bln%C3%ADk_CoA_CZ.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/M%C4%9Bln%C3%ADk_CoA_CZ.svg/640px-M%C4%9Bln%C3%ADk_CoA_CZ.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/M%C4%9Bln%C3%ADk_CoA_CZ.svg/500px-M%C4%9Bln%C3%ADk_CoA_CZ.svg.png"
+  },
+  "CZ Mladá Boleslav COA.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/CZ_Mlad%C3%A1_Boleslav_COA.svg/1280px-CZ_Mlad%C3%A1_Boleslav_COA.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/CZ_Mlad%C3%A1_Boleslav_COA.svg/640px-CZ_Mlad%C3%A1_Boleslav_COA.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/CZ_Mlad%C3%A1_Boleslav_COA.svg/500px-CZ_Mlad%C3%A1_Boleslav_COA.svg.png"
+  },
+  "Most CoA.gif": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Most_CoA.gif/1280px-Most_CoA.gif",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Most_CoA.gif/640px-Most_CoA.gif",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Most_CoA.gif/500px-Most_CoA.gif"
+  },
+  "Náchod CoA CZ.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "SVG made by pan BMP using work of Spedona and Zigeuner (see source)",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/N%C3%A1chod_CoA_CZ.svg/1280px-N%C3%A1chod_CoA_CZ.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/N%C3%A1chod_CoA_CZ.svg/640px-N%C3%A1chod_CoA_CZ.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/N%C3%A1chod_CoA_CZ.svg/500px-N%C3%A1chod_CoA_CZ.svg.png"
+  },
+  "Coa Novy Jicin.jpg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Coa_Novy_Jicin.jpg/1280px-Coa_Novy_Jicin.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Coa_Novy_Jicin.jpg/640px-Coa_Novy_Jicin.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Coa_Novy_Jicin.jpg/500px-Coa_Novy_Jicin.jpg"
+  },
+  "Nymburk CoA CZ.jpg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Nymburk_CoA_CZ.jpg/1280px-Nymburk_CoA_CZ.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Nymburk_CoA_CZ.jpg/640px-Nymburk_CoA_CZ.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Nymburk_CoA_CZ.jpg/500px-Nymburk_CoA_CZ.jpg"
+  },
+  "Coat of arms of Olomouc, city in the Czech Republic.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Coat_of_arms_of_Olomouc%2C_city_in_the_Czech_Republic.svg/1280px-Coat_of_arms_of_Olomouc%2C_city_in_the_Czech_Republic.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Coat_of_arms_of_Olomouc%2C_city_in_the_Czech_Republic.svg/640px-Coat_of_arms_of_Olomouc%2C_city_in_the_Czech_Republic.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Coat_of_arms_of_Olomouc%2C_city_in_the_Czech_Republic.svg/500px-Coat_of_arms_of_Olomouc%2C_city_in_the_Czech_Republic.svg.png"
+  },
+  "Opava CoA.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Opava_CoA.svg/1280px-Opava_CoA.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Opava_CoA.svg/640px-Opava_CoA.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Opava_CoA.svg/500px-Opava_CoA.svg.png"
+  },
+  "Ostrava CoA CZ.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "unknown, convert to SVG Tlusťa",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Ostrava_CoA_CZ.svg/1280px-Ostrava_CoA_CZ.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Ostrava_CoA_CZ.svg/640px-Ostrava_CoA_CZ.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Ostrava_CoA_CZ.svg/500px-Ostrava_CoA_CZ.svg.png"
+  },
+  "Pardubice CoA CZ.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Unknown, convert to SVG Tlusťa",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Pardubice_CoA_CZ.svg/1280px-Pardubice_CoA_CZ.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Pardubice_CoA_CZ.svg/640px-Pardubice_CoA_CZ.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Pardubice_CoA_CZ.svg/500px-Pardubice_CoA_CZ.svg.png"
+  },
+  "Pelhrimov.gif": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Neznámý Unknown author",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Pelhrimov.gif/1280px-Pelhrimov.gif",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Pelhrimov.gif/640px-Pelhrimov.gif",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Pelhrimov.gif/500px-Pelhrimov.gif"
+  },
+  "Plzen small CoA.png": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "derivative work: Plzen_CoA.gif",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Plzen_small_CoA.png/1280px-Plzen_small_CoA.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Plzen_small_CoA.png/640px-Plzen_small_CoA.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Plzen_small_CoA.png/500px-Plzen_small_CoA.png"
+  },
+  "Prachatice znak.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Kubiik",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Prachatice_znak.svg/1280px-Prachatice_znak.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Prachatice_znak.svg/640px-Prachatice_znak.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Prachatice_znak.svg/500px-Prachatice_znak.svg.png"
+  },
+  "Prostejov CoA CZ.png": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Původně soubor načetl Pkotrla na projektu Wikipedie v jazyce čeština",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Prostejov_CoA_CZ.png/1280px-Prostejov_CoA_CZ.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Prostejov_CoA_CZ.png/640px-Prostejov_CoA_CZ.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Prostejov_CoA_CZ.png/500px-Prostejov_CoA_CZ.png"
+  },
+  "Znak města Přerov.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Město Přerov",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Znak_m%C4%9Bsta_P%C5%99erov.svg/1280px-Znak_m%C4%9Bsta_P%C5%99erov.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Znak_m%C4%9Bsta_P%C5%99erov.svg/640px-Znak_m%C4%9Bsta_P%C5%99erov.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Znak_m%C4%9Bsta_P%C5%99erov.svg/500px-Znak_m%C4%9Bsta_P%C5%99erov.svg.png"
+  },
+  "Příbram CoA CZ.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "SVG made by pan BMP",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/P%C5%99%C3%ADbram_CoA_CZ.svg/1280px-P%C5%99%C3%ADbram_CoA_CZ.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/P%C5%99%C3%ADbram_CoA_CZ.svg/640px-P%C5%99%C3%ADbram_CoA_CZ.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/P%C5%99%C3%ADbram_CoA_CZ.svg/500px-P%C5%99%C3%ADbram_CoA_CZ.svg.png"
+  },
+  "Rakovnik znak.jpg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Rakovnik_znak.jpg/1280px-Rakovnik_znak.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Rakovnik_znak.jpg/640px-Rakovnik_znak.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Rakovnik_znak.jpg/500px-Rakovnik_znak.jpg"
+  },
+  "Rokycany CoA CZ.png": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Neznámý Unknown author",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Rokycany_CoA_CZ.png/1280px-Rokycany_CoA_CZ.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Rokycany_CoA_CZ.png/640px-Rokycany_CoA_CZ.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Rokycany_CoA_CZ.png/500px-Rokycany_CoA_CZ.png"
+  },
+  "Rychnov nad Kněžnou znak.png": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Původně soubor načetl Pkotrla na projektu Wikipedie v jazyce čeština",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Rychnov_nad_Kn%C4%9B%C5%BEnou_znak.png/1280px-Rychnov_nad_Kn%C4%9B%C5%BEnou_znak.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Rychnov_nad_Kn%C4%9B%C5%BEnou_znak.png/640px-Rychnov_nad_Kn%C4%9B%C5%BEnou_znak.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Rychnov_nad_Kn%C4%9B%C5%BEnou_znak.png/500px-Rychnov_nad_Kn%C4%9B%C5%BEnou_znak.png"
+  },
+  "Znaksemily.gif": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Původně soubor načetl Dragone na projektu Wikipedie v jazyce čeština",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Znaksemily.gif/1280px-Znaksemily.gif",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Znaksemily.gif/640px-Znaksemily.gif",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Znaksemily.gif/500px-Znaksemily.gif"
+  },
+  "Sokolov COA.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "AXSCOA",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Sokolov_COA.svg/1280px-Sokolov_COA.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Sokolov_COA.svg/640px-Sokolov_COA.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Sokolov_COA.svg/500px-Sokolov_COA.svg.png"
+  },
+  "Strakonice znak.jpg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Neznámý Unknown author",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Strakonice_znak.jpg/1280px-Strakonice_znak.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Strakonice_znak.jpg/640px-Strakonice_znak.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Strakonice_znak.jpg/500px-Strakonice_znak.jpg"
+  },
+  "Svitavy znak 2.jpeg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "file - Jarda 75, design - ?",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Svitavy_znak_2.jpeg/1280px-Svitavy_znak_2.jpeg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Svitavy_znak_2.jpeg/640px-Svitavy_znak_2.jpeg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Svitavy_znak_2.jpeg/500px-Svitavy_znak_2.jpeg"
+  },
+  "Sumperk CoA CZ.png": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Neznámý Unknown author",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Sumperk_CoA_CZ.png/1280px-Sumperk_CoA_CZ.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Sumperk_CoA_CZ.png/640px-Sumperk_CoA_CZ.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Sumperk_CoA_CZ.png/500px-Sumperk_CoA_CZ.png"
+  },
+  "Tabor CoA CZ.png": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Neznámý Unknown author",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Tabor_CoA_CZ.png/1280px-Tabor_CoA_CZ.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Tabor_CoA_CZ.png/640px-Tabor_CoA_CZ.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Tabor_CoA_CZ.png/500px-Tabor_CoA_CZ.png"
+  },
+  "Tachov znak.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Czech Government",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Tachov_znak.svg/1280px-Tachov_znak.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Tachov_znak.svg/640px-Tachov_znak.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Tachov_znak.svg/500px-Tachov_znak.svg.png"
+  },
+  "CoA of Teplice.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Erb Teplic 2.png : Jankolman derivative work: Jurkij",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/CoA_of_Teplice.svg/1280px-CoA_of_Teplice.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/CoA_of_Teplice.svg/640px-CoA_of_Teplice.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/CoA_of_Teplice.svg/500px-CoA_of_Teplice.svg.png"
+  },
+  "Trutnov CoA CZ old.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "(of code) cs:User:-xfi",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Trutnov_CoA_CZ_old.svg/1280px-Trutnov_CoA_CZ_old.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Trutnov_CoA_CZ_old.svg/640px-Trutnov_CoA_CZ_old.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Trutnov_CoA_CZ_old.svg/500px-Trutnov_CoA_CZ_old.svg.png"
+  },
+  "CoA of Trebic.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/CoA_of_Trebic.svg/1280px-CoA_of_Trebic.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/CoA_of_Trebic.svg/640px-CoA_of_Trebic.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/CoA_of_Trebic.svg/500px-CoA_of_Trebic.svg.png"
+  },
+  "UH znak.png": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "Město UH",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/UH_znak.png/1280px-UH_znak.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/UH_znak.png/640px-UH_znak.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/UH_znak.png/500px-UH_znak.png"
+  },
+  "CoA of Ústí nad Labem.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Původní dílo: Neznámý Vektory: Jurkij",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/CoA_of_%C3%9Ast%C3%AD_nad_Labem.svg/1280px-CoA_of_%C3%9Ast%C3%AD_nad_Labem.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/CoA_of_%C3%9Ast%C3%AD_nad_Labem.svg/640px-CoA_of_%C3%9Ast%C3%AD_nad_Labem.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/CoA_of_%C3%9Ast%C3%AD_nad_Labem.svg/500px-CoA_of_%C3%9Ast%C3%AD_nad_Labem.svg.png"
+  },
+  "Znak města Ústí nad Orlicí.jpg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Lukas.prokes",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Znak_m%C4%9Bsta_%C3%9Ast%C3%AD_nad_Orlic%C3%AD.jpg/1280px-Znak_m%C4%9Bsta_%C3%9Ast%C3%AD_nad_Orlic%C3%AD.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Znak_m%C4%9Bsta_%C3%9Ast%C3%AD_nad_Orlic%C3%AD.jpg/640px-Znak_m%C4%9Bsta_%C3%9Ast%C3%AD_nad_Orlic%C3%AD.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Znak_m%C4%9Bsta_%C3%9Ast%C3%AD_nad_Orlic%C3%AD.jpg/500px-Znak_m%C4%9Bsta_%C3%9Ast%C3%AD_nad_Orlic%C3%AD.jpg"
+  },
+  "Coat of arms of Vsetín.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Městský úřad Vsetín",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Coat_of_arms_of_Vset%C3%ADn.svg/1280px-Coat_of_arms_of_Vset%C3%ADn.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Coat_of_arms_of_Vset%C3%ADn.svg/640px-Coat_of_arms_of_Vset%C3%ADn.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Coat_of_arms_of_Vset%C3%ADn.svg/500px-Coat_of_arms_of_Vset%C3%ADn.svg.png"
+  },
+  "Znak města Vyškova.svg": {
+   "license": "CC BY-SA 3.0 cz",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/cz/deed.en",
+   "free": true,
+   "author": "Úřad práce ve Vyškově",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Znak_m%C4%9Bsta_Vy%C5%A1kova.svg/1280px-Znak_m%C4%9Bsta_Vy%C5%A1kova.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Znak_m%C4%9Bsta_Vy%C5%A1kova.svg/640px-Znak_m%C4%9Bsta_Vy%C5%A1kova.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Znak_m%C4%9Bsta_Vy%C5%A1kova.svg/500px-Znak_m%C4%9Bsta_Vy%C5%A1kova.svg.png"
+  },
+  "CZ Zlín COA.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/CZ_Zl%C3%ADn_COA.svg/1280px-CZ_Zl%C3%ADn_COA.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/CZ_Zl%C3%ADn_COA.svg/640px-CZ_Zl%C3%ADn_COA.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/CZ_Zl%C3%ADn_COA.svg/500px-CZ_Zl%C3%ADn_COA.svg.png"
+  },
+  "CZE Znojmo COA.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/CZE_Znojmo_COA.svg/1280px-CZE_Znojmo_COA.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/CZE_Znojmo_COA.svg/640px-CZE_Znojmo_COA.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/CZE_Znojmo_COA.svg/500px-CZE_Znojmo_COA.svg.png"
+  },
+  "Zdar nad Sazavou CoA.png": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Původně soubor načetl Pkotrla na projektu Wikipedie v jazyce čeština",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Zdar_nad_Sazavou_CoA.png/1280px-Zdar_nad_Sazavou_CoA.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Zdar_nad_Sazavou_CoA.png/640px-Zdar_nad_Sazavou_CoA.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Zdar_nad_Sazavou_CoA.png/500px-Zdar_nad_Sazavou_CoA.png"
+  },
+  "Telc CoA.png": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Original uploader was Jedudedek at cs.wikipedia",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Telc_CoA.png/1280px-Telc_CoA.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Telc_CoA.png/640px-Telc_CoA.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Telc_CoA.png/500px-Telc_CoA.png"
+  },
+  "Litomyšl CoA CZ.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Litomy%C5%A1l_CoA_CZ.svg/1280px-Litomy%C5%A1l_CoA_CZ.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Litomy%C5%A1l_CoA_CZ.svg/640px-Litomy%C5%A1l_CoA_CZ.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Litomy%C5%A1l_CoA_CZ.svg/500px-Litomy%C5%A1l_CoA_CZ.svg.png"
+  },
+  "Coat of arms of Mikulov (official).svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Město Mikulov",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Coat_of_arms_of_Mikulov_%28official%29.svg/1280px-Coat_of_arms_of_Mikulov_%28official%29.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Coat_of_arms_of_Mikulov_%28official%29.svg/640px-Coat_of_arms_of_Mikulov_%28official%29.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Coat_of_arms_of_Mikulov_%28official%29.svg/500px-Coat_of_arms_of_Mikulov_%28official%29.svg.png"
+  },
+  "Znak mesta trebon II.svg": {
+   "license": "CC BY-SA 3.0 cz",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/cz/deed.en",
+   "free": true,
+   "author": "Johana Bednářová",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Znak_mesta_trebon_II.svg/1280px-Znak_mesta_trebon_II.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Znak_mesta_trebon_II.svg/640px-Znak_mesta_trebon_II.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Znak_mesta_trebon_II.svg/500px-Znak_mesta_trebon_II.svg.png"
+  },
+  "Church_of_Saint_Barbara,_North_Facade,_Kurna_Hora.jpg": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "Thomas Ledl",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Church_of_Saint_Barbara%2C_North_Facade%2C_Kurna_Hora.jpg/1280px-Church_of_Saint_Barbara%2C_North_Facade%2C_Kurna_Hora.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Church_of_Saint_Barbara%2C_North_Facade%2C_Kurna_Hora.jpg/640px-Church_of_Saint_Barbara%2C_North_Facade%2C_Kurna_Hora.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Church_of_Saint_Barbara%2C_North_Facade%2C_Kurna_Hora.jpg/500px-Church_of_Saint_Barbara%2C_North_Facade%2C_Kurna_Hora.jpg"
+  },
+  "Burg Karlstein - Karlštejn - panoramio.jpg": {
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "free": true,
+   "author": "Jürgen Regel, Marian…",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Burg_Karlstein_-_Karl%C5%A1tejn_-_panoramio.jpg/1280px-Burg_Karlstein_-_Karl%C5%A1tejn_-_panoramio.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Burg_Karlstein_-_Karl%C5%A1tejn_-_panoramio.jpg/640px-Burg_Karlstein_-_Karl%C5%A1tejn_-_panoramio.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Burg_Karlstein_-_Karl%C5%A1tejn_-_panoramio.jpg/500px-Burg_Karlstein_-_Karl%C5%A1tejn_-_panoramio.jpg"
+  },
+  "Pravčická brána (Prebischtor) - by Pudelek.jpg": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "Pudelek",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Prav%C4%8Dick%C3%A1_br%C3%A1na_%28Prebischtor%29_-_by_Pudelek.jpg/1280px-Prav%C4%8Dick%C3%A1_br%C3%A1na_%28Prebischtor%29_-_by_Pudelek.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Prav%C4%8Dick%C3%A1_br%C3%A1na_%28Prebischtor%29_-_by_Pudelek.jpg/640px-Prav%C4%8Dick%C3%A1_br%C3%A1na_%28Prebischtor%29_-_by_Pudelek.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Prav%C4%8Dick%C3%A1_br%C3%A1na_%28Prebischtor%29_-_by_Pudelek.jpg/500px-Prav%C4%8Dick%C3%A1_br%C3%A1na_%28Prebischtor%29_-_by_Pudelek.jpg"
+  },
+  "Lednice - Schloss (a).JPG": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "C.Stadler/Bwag",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Lednice_-_Schloss_%28a%29.JPG/1280px-Lednice_-_Schloss_%28a%29.JPG",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Lednice_-_Schloss_%28a%29.JPG/640px-Lednice_-_Schloss_%28a%29.JPG",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Lednice_-_Schloss_%28a%29.JPG/500px-Lednice_-_Schloss_%28a%29.JPG"
+  },
+  "Hrad_Pernštejn.jpg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "cs:User:Akil",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Hrad_Pern%C5%A1tejn.jpg/1280px-Hrad_Pern%C5%A1tejn.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Hrad_Pern%C5%A1tejn.jpg/640px-Hrad_Pern%C5%A1tejn.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Hrad_Pern%C5%A1tejn.jpg/500px-Hrad_Pern%C5%A1tejn.jpg"
+  },
+  "Konopiste CZ 02.jpg": {
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "free": true,
+   "author": "Marek Prokop from Říčany, Czech Republic",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Konopiste_CZ_02.jpg/1280px-Konopiste_CZ_02.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Konopiste_CZ_02.jpg/640px-Konopiste_CZ_02.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Konopiste_CZ_02.jpg/500px-Konopiste_CZ_02.jpg"
+  },
+  "Hrad Loket květen 2020.jpg": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "Lubor Ferenc",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Hrad_Loket_kv%C4%9Bten_2020.jpg/1280px-Hrad_Loket_kv%C4%9Bten_2020.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Hrad_Loket_kv%C4%9Bten_2020.jpg/640px-Hrad_Loket_kv%C4%9Bten_2020.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Hrad_Loket_kv%C4%9Bten_2020.jpg/500px-Hrad_Loket_kv%C4%9Bten_2020.jpg"
+  },
+  "Hrad rozmberk 2.JPG": {
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "free": true,
+   "author": "Pastorius",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Hrad_rozmberk_2.JPG/1280px-Hrad_rozmberk_2.JPG",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Hrad_rozmberk_2.JPG/640px-Hrad_rozmberk_2.JPG",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Hrad_rozmberk_2.JPG/500px-Hrad_rozmberk_2.JPG"
+  },
+  "Holasovice1.jpg": {
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "free": true,
+   "author": "Původně soubor načetl Sgbeer na projektu Wikipedie v jazyce němčina",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Holasovice1.jpg/1280px-Holasovice1.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Holasovice1.jpg/640px-Holasovice1.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Holasovice1.jpg/500px-Holasovice1.jpg"
+  },
+  "Štramberk (CZE) - general view of the town.jpg": {
+   "license": "CC BY-SA 2.5",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+   "free": true,
+   "author": "David Paloch ( Caroig )",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/%C5%A0tramberk_%28CZE%29_-_general_view_of_the_town.jpg/1280px-%C5%A0tramberk_%28CZE%29_-_general_view_of_the_town.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/%C5%A0tramberk_%28CZE%29_-_general_view_of_the_town.jpg/640px-%C5%A0tramberk_%28CZE%29_-_general_view_of_the_town.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/%C5%A0tramberk_%28CZE%29_-_general_view_of_the_town.jpg/500px-%C5%A0tramberk_%28CZE%29_-_general_view_of_the_town.jpg"
+  },
+  "Hřbitovní_kaple_Všech_Svatých_v_Sedlci_u_Kutné_Hory.jpg": {
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "free": true,
+   "author": "cs:User:Zp (autor:Zp)",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/H%C5%99bitovn%C3%AD_kaple_V%C5%A1ech_Svat%C3%BDch_v_Sedlci_u_Kutn%C3%A9_Hory.jpg/1280px-H%C5%99bitovn%C3%AD_kaple_V%C5%A1ech_Svat%C3%BDch_v_Sedlci_u_Kutn%C3%A9_Hory.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/H%C5%99bitovn%C3%AD_kaple_V%C5%A1ech_Svat%C3%BDch_v_Sedlci_u_Kutn%C3%A9_Hory.jpg/640px-H%C5%99bitovn%C3%AD_kaple_V%C5%A1ech_Svat%C3%BDch_v_Sedlci_u_Kutn%C3%A9_Hory.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/H%C5%99bitovn%C3%AD_kaple_V%C5%A1ech_Svat%C3%BDch_v_Sedlci_u_Kutn%C3%A9_Hory.jpg/500px-H%C5%99bitovn%C3%AD_kaple_V%C5%A1ech_Svat%C3%BDch_v_Sedlci_u_Kutn%C3%A9_Hory.jpg"
+  },
+  "Bitov, Burg mit Stausee.jpg": {
+   "license": "CC BY-SA 3.0",
+   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "free": true,
+   "author": "Christof Halbe",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Bitov%2C_Burg_mit_Stausee.jpg/1280px-Bitov%2C_Burg_mit_Stausee.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Bitov%2C_Burg_mit_Stausee.jpg/640px-Bitov%2C_Burg_mit_Stausee.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Bitov%2C_Burg_mit_Stausee.jpg/500px-Bitov%2C_Burg_mit_Stausee.jpg"
+  },
+  "Helfštýn.jpg": {
+   "license": "Copyrighted free use",
+   "license_url": "",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Helf%C5%A1t%C3%BDn.jpg/1280px-Helf%C5%A1t%C3%BDn.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Helf%C5%A1t%C3%BDn.jpg/640px-Helf%C5%A1t%C3%BDn.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Helf%C5%A1t%C3%BDn.jpg/500px-Helf%C5%A1t%C3%BDn.jpg"
+  },
+  "Holy Trinity Column.jpg": {
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "free": true,
+   "author": "neuveden",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Holy_Trinity_Column.jpg/1280px-Holy_Trinity_Column.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Holy_Trinity_Column.jpg/640px-Holy_Trinity_Column.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Holy_Trinity_Column.jpg/500px-Holy_Trinity_Column.jpg"
+  },
+  "Karlovy Vary - kolonáda detail.JPG": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "VitVit",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Karlovy_Vary_-_kolon%C3%A1da_detail.JPG/1280px-Karlovy_Vary_-_kolon%C3%A1da_detail.JPG",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Karlovy_Vary_-_kolon%C3%A1da_detail.JPG/640px-Karlovy_Vary_-_kolon%C3%A1da_detail.JPG",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Karlovy_Vary_-_kolon%C3%A1da_detail.JPG/500px-Karlovy_Vary_-_kolon%C3%A1da_detail.JPG"
+  },
+  "Dolní oblast Vítkovic 07-08-2012.JPG": {
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "free": true,
+   "author": "Honza chodec",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Doln%C3%AD_oblast_V%C3%ADtkovic_07-08-2012.JPG/1280px-Doln%C3%AD_oblast_V%C3%ADtkovic_07-08-2012.JPG",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Doln%C3%AD_oblast_V%C3%ADtkovic_07-08-2012.JPG/640px-Doln%C3%AD_oblast_V%C3%ADtkovic_07-08-2012.JPG",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Doln%C3%AD_oblast_V%C3%ADtkovic_07-08-2012.JPG/500px-Doln%C3%AD_oblast_V%C3%ADtkovic_07-08-2012.JPG"
+  },
+  "Kroměříž_zámek_1.jpg": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "VitVit",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Krom%C4%9B%C5%99%C3%AD%C5%BE_z%C3%A1mek_1.jpg/1280px-Krom%C4%9B%C5%99%C3%AD%C5%BE_z%C3%A1mek_1.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Krom%C4%9B%C5%99%C3%AD%C5%BE_z%C3%A1mek_1.jpg/640px-Krom%C4%9B%C5%99%C3%AD%C5%BE_z%C3%A1mek_1.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Krom%C4%9B%C5%99%C3%AD%C5%BE_z%C3%A1mek_1.jpg/500px-Krom%C4%9B%C5%99%C3%AD%C5%BE_z%C3%A1mek_1.jpg"
+  },
+  "Rabi - east view 01.jpg": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "V.Švarc",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Rabi_-_east_view_01.jpg/1280px-Rabi_-_east_view_01.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Rabi_-_east_view_01.jpg/640px-Rabi_-_east_view_01.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Rabi_-_east_view_01.jpg/500px-Rabi_-_east_view_01.jpg"
+  },
+  "Podzim na Kašperku.jpg": {
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "free": true,
+   "author": "Jiří Strašek",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Podzim_na_Ka%C5%A1perku.jpg/1280px-Podzim_na_Ka%C5%A1perku.jpg",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Podzim_na_Ka%C5%A1perku.jpg/640px-Podzim_na_Ka%C5%A1perku.jpg",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Podzim_na_Ka%C5%A1perku.jpg/500px-Podzim_na_Ka%C5%A1perku.jpg"
+  },
+  "Písek CoA.svg": {
+   "license": "Public domain",
+   "license_url": "",
+   "free": true,
+   "author": "Neznámý Unknown author",
+   "w1280": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/P%C3%ADsek_CoA.svg/1280px-P%C3%ADsek_CoA.svg.png",
+   "w640": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/P%C3%ADsek_CoA.svg/640px-P%C3%ADsek_CoA.svg.png",
+   "w500": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/P%C3%ADsek_CoA.svg/500px-P%C3%ADsek_CoA.svg.png"
+  }
+ },
+ "znaky": {
+  "Q470394": "Benesov CoA CZ.svg",
+  "Q827041": "Beroun znak.png",
+  "Q850676": "Blansko CoA CZ.svg",
+  "Q14960": "Brno (znak).svg",
+  "Q994280": "Coat of arms of Bruntál.jpg",
+  "Q581478": "Břeclav znak.png",
+  "Q740863": "Česká Lípa CoA CZ.svg",
+  "Q16506": "Coat of arms of České Budějovice.svg",
+  "Q188082": "CZ Český Krumlov COA.svg",
+  "Q146307": "Coat of arms of Děčín.jpg",
+  "Q986068": "Domažlice znak.png",
+  "Q48194": "Frýdek Místek CoA CZ.svg",
+  "Q954596": "Havlíčkův Brod znak.png",
+  "Q321778": "Hodonin CoA CZ.png",
+  "Q180139": "Hradec Kralove CoA CZ.svg",
+  "Q193719": "Cheb coat of arms.svg",
+  "Q146356": "ChomutovCoA.PNG",
+  "Q986070": "Chrudim CoA CZ.svg",
+  "Q147607": "Jablonec-znak.svg",
+  "Q954611": "Coat of arms of Jeseník.svg",
+  "Q656603": "Jicin CoA CZ.svg",
+  "Q183111": "Jihlava CoA CZ.svg",
+  "Q368929": "Jindřichův Hradec, znak.png",
+  "Q384544": "Karlovy Vary COA.svg",
+  "Q191793": "Karwina herb.svg",
+  "Q155993": "Kladno CoA.png",
+  "Q602976": "Klatovy-znak.svg",
+  "Q470369": "Kolín.svg",
+  "Q158239": "CZE Kroměříž COA.svg",
+  "Q155975": "COA Kutna Hora.png",
+  "Q146351": "Znak Liberec.svg",
+  "Q384403": "Litoměřice CoA CZ.svg",
+  "Q616877": "Louny CoA CZ.svg",
+  "Q320939": "Mělník CoA CZ.svg",
+  "Q191805": "CZ Mladá Boleslav COA.svg",
+  "Q146363": "Most CoA.gif",
+  "Q591823": "Náchod CoA CZ.svg",
+  "Q3584": "Coa Novy Jicin.jpg",
+  "Q430864": "Nymburk CoA CZ.jpg",
+  "Q81137": "Coat of arms of Olomouc, city in the Czech Republic.svg",
+  "Q156080": "Opava CoA.svg",
+  "Q8385": "Ostrava CoA CZ.svg",
+  "Q36989": "Pardubice CoA CZ.svg",
+  "Q1000073": "Pelhrimov.gif",
+  "Q406112": null,
+  "Q43453": "Plzen small CoA.png",
+  "Q327764": "Prachatice znak.svg",
+  "Q470445": "Prostejov CoA CZ.png",
+  "Q470380": "Znak města Přerov.svg",
+  "Q841296": "Příbram CoA CZ.svg",
+  "Q985465": "Rakovnik znak.jpg",
+  "Q986072": "Rokycany CoA CZ.png",
+  "Q1000091": "Rychnov nad Kněžnou znak.png",
+  "Q1008737": "Znaksemily.gif",
+  "Q727383": "Sokolov COA.svg",
+  "Q750224": "Strakonice znak.jpg",
+  "Q755698": "Svitavy znak 2.jpeg",
+  "Q392692": "Sumperk CoA CZ.png",
+  "Q193721": "Tabor CoA CZ.png",
+  "Q191097": "Tachov znak.svg",
+  "Q146342": "CoA of Teplice.svg",
+  "Q320950": "Trutnov CoA CZ old.svg",
+  "Q270704": "CoA of Trebic.svg",
+  "Q502993": "UH znak.png",
+  "Q156974": "CoA of Ústí nad Labem.svg",
+  "Q330409": "Znak města Ústí nad Orlicí.jpg",
+  "Q513417": "Coat of arms of Vsetín.svg",
+  "Q954569": "Znak města Vyškova.svg",
+  "Q171018": "CZ Zlín COA.svg",
+  "Q214956": "CZE Znojmo COA.svg",
+  "Q394453": "Zdar nad Sazavou CoA.png",
+  "Q373804": "Telc CoA.png",
+  "Q722732": "Litomyšl CoA CZ.svg",
+  "Q682544": "Coat of arms of Mikulov (official).svg",
+  "Q773312": "Znak mesta trebon II.svg",
+  "Q158245": "Písek CoA.svg"
+ }
+}

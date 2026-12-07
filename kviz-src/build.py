@@ -85,7 +85,7 @@ def more_links(current):
 
 FOOT = '''<div class="wrap">
 <footer>
-  <p class="links"><a href="/">Hejtman</a> <a href="/kviz/">Kvízy</a> <a href="/slepa-mapa/kraje-cr/">Slepá mapa krajů</a> <a href="/pro-ucitele/">Pro učitele</a> <a href="/podminky/">Podmínky služby</a> <a href="/soukromi/">Ochrana soukromí</a> <a href="/podpora/">Podpora</a></p>
+  <p class="links"><a href="/">Hejtman</a> <a href="/denni-hry/">Denní hry</a> <a href="/kviz/">Kvízy</a> <a href="/slepa-mapa/kraje-cr/">Slepá mapa krajů</a> <a href="/pro-ucitele/">Pro učitele</a> <a href="/podminky/">Podmínky služby</a> <a href="/soukromi/">Ochrana soukromí</a> <a href="/podpora/">Podpora</a></p>
   <p>© 2026 Hejtman · DyZi s.r.o.</p>
 </footer>
 </div>
@@ -160,6 +160,8 @@ def hub_page():
     nav, bc = crumbs([("Hejtman", "/"), ("Kvízy", None)])
     cards = [(f"/kviz/{k['slug']}/", k["title"], k["card"], f"{len(k['q'])} otázek") for k in KVIZY]
     cards.insert(1, ("/slepa-mapa/kraje-cr/", "Slepá mapa krajů ČR", "Najdi všech 14 krajů na mapě", "hra na mapě"))
+    cards.insert(0, ("/denni-hry/", "Denní hry o Česku", "Denní mapa, Kde to je?, Erb dne, Ze vzduchu", "každý den"))
+    cards.insert(2, ("/kviz-tydne/", "Kvíz týdne", "10 nových otázek pro hospodu i třídu", "každé pondělí"))
     lis = "".join(f'<li><a href="{p}"><span class="card-t">{E(t)}</span><span class="card-d">{E(d)}</span><span class="card-n">{E(n)}</span></a></li>' for p, t, d, n in cards)
     ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": SITE + p, "name": t} for i, (p, t, _, _) in enumerate(cards)]}
@@ -297,6 +299,7 @@ def sitemap():
     today = datetime.date.today().isoformat()
     static = ["", "podminky/", "nakupy/", "soukromi/", "smazani-uctu/", "podpora/"]
     gen = ["kviz/", "slepa-mapa/kraje-cr/", "pro-ucitele/"] + [f"kviz/{k['slug']}/" for k in KVIZY]
+    gen += ["denni-hry/", "denni-mapa/", "kde-to-je/", "erb-dne/", "ze-vzduchu/", "kviz-tydne/", "slepa-mapa/evropa/", "slepa-mapa/reky-cr/"]
     urls = [(p, lastmod(p + "index.html") if p else lastmod("index.html")) for p in static]
     urls[0] = ("", today)
     urls += [(p, today) for p in gen]

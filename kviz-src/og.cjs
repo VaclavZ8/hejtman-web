@@ -12,6 +12,14 @@ const items = [
   ["kviz-vanocni-kviz", "Vánoční kvíz", "15 otázek o českých zvycích"],
   ["slepa-mapa-kraje", "Slepá mapa krajů ČR", "Najdeš všech 14 krajů? Hra na čas"],
   ["pro-ucitele", "Hejtman pro učitele", "Kvízy, slepá mapa a vlastní otázky"],
+  ["denni-hry", "Denní hry o Česku", "Mapa · fotky · znaky · letecké snímky"],
+  ["denni-mapa", "Denní mapa", "Najdeš dnešní místo na mapě Česka?"],
+  ["denni-foto", "Kde to je?", "Poznáš místo v Česku z kousku fotky?"],
+  ["denni-erb", "Erb dne", "Poznáš české město podle znaku?"],
+  ["denni-vzduch", "Ze vzduchu", "Poznáš místo v Česku z letadla?"],
+  ["kviz-tydne", "Kvíz týdne", "10 nových otázek každé pondělí"],
+  ["slepa-mapa-evropa", "Slepá mapa Evropy", "Kolik států najdeš na čas?"],
+  ["slepa-mapa-reky", "Řeky Česka", "Najdeš Vltavu, Odru i Svitavu?"],
 ];
 (async () => {
   fs.mkdirSync("assets/img/og", { recursive: true });

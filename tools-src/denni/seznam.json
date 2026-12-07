@@ -1,0 +1,693 @@
+{
+"mapa": [
+[
+"Hrad Karlštejn",
+"Karlštejn (hrad)"
+],
+[
+"Pravčická brána",
+"Pravčická brána"
+],
+[
+"Sněžka",
+"Sněžka"
+],
+[
+"Zámek Lednice",
+"Lednice (zámek)"
+],
+[
+"Hrad Bouzov",
+"Bouzov (hrad)"
+],
+[
+"Hora Říp",
+"Říp"
+],
+[
+"Hrad Pernštejn",
+"Pernštejn (hrad)"
+],
+[
+"Propast Macocha",
+"Macocha"
+],
+[
+"Hrad Hukvaldy",
+"Hukvaldy (hrad)"
+],
+[
+"Hrad Kost",
+"Kost (hrad)"
+],
+[
+"Vodní nádrž Lipno",
+"Vodní nádrž Lipno"
+],
+[
+"Praděd",
+"Praděd"
+],
+[
+"Lysá hora",
+"Lysá hora (Moravskoslezské Beskydy)"
+],
+[
+"Ještěd",
+"Ještěd"
+],
+[
+"Hrad Kokořín",
+"Kokořín (hrad)"
+],
+[
+"Hrad Křivoklát",
+"Křivoklát (hrad)"
+],
+[
+"Zámek Konopiště",
+"Konopiště"
+],
+[
+"Hrad Rabí",
+"Rabí (hrad)"
+],
+[
+"Kleť",
+"Kleť"
+],
+[
+"Plešné jezero",
+"Plešné jezero"
+],
+[
+"Hrad Bítov",
+"Bítov (hrad)"
+],
+[
+"Zámek Vranov nad Dyjí",
+"Vranov nad Dyjí (zámek)"
+],
+[
+"Pálava",
+"Chráněná krajinná oblast Pálava"
+],
+[
+"Hrad Buchlov",
+"Buchlov"
+],
+[
+"Velehrad",
+"Velehrad"
+],
+[
+"Zámek Litomyšl",
+"Zámek Litomyšl"
+],
+[
+"Kuks",
+"Kuks (hospital)"
+],
+[
+"Adršpašské skály",
+"Adršpašsko-teplické skály"
+],
+[
+"Prachovské skály",
+"Prachovské skály"
+],
+[
+"Hrad Bezděz",
+"Bezděz (hrad)"
+],
+[
+"Máchovo jezero",
+"Máchovo jezero"
+],
+[
+"Terezín",
+"Terezín"
+],
+[
+"Hrad Loket",
+"Loket (hrad)"
+],
+[
+"Klínovec",
+"Klínovec"
+],
+[
+"Boží Dar",
+"Boží Dar"
+],
+[
+"Komorní hůrka",
+"Komorní hůrka"
+],
+[
+"Zámek Orlík",
+"Orlík (zámek)"
+],
+[
+"Hrad Zvíkov",
+"Zvíkov (hrad)"
+],
+[
+"Zámek Hluboká",
+"Hluboká (zámek)"
+],
+[
+"Hrad Rožmberk",
+"Rožmberk (hrad)"
+],
+[
+"Holašovice",
+"Holašovice"
+],
+[
+"Třeboň",
+"Třeboň"
+],
+[
+"Telč",
+"Telč"
+],
+[
+"Zelená hora u Žďáru",
+"Poutní kostel svatého Jana Nepomuckého (Žďár nad Sázavou)"
+],
+[
+"Javořice",
+"Javořice"
+],
+[
+"Štramberk",
+"Štramberk"
+],
+[
+"Valašské muzeum v přírodě",
+"Valašské muzeum v přírodě"
+],
+[
+"Radhošť",
+"Radhošť"
+],
+[
+"Kroměříž",
+"Kroměříž"
+],
+[
+"Slavkov u Brna",
+"Slavkov u Brna"
+],
+[
+"Mikulov",
+"Mikulov"
+],
+[
+"Punkevní jeskyně",
+"Punkevní jeskyně"
+],
+[
+"Hrad Šternberk",
+"Šternberk (hrad)"
+],
+[
+"Hrad Helfštýn",
+"Helfštýn"
+],
+[
+"Rejvíz",
+"Rejvíz"
+],
+[
+"Dlouhé stráně",
+"Přečerpávací vodní elektrárna Dlouhé stráně"
+],
+[
+"Kostnice v Sedlci",
+"Kostnice v Sedlci"
+],
+[
+"Hrad Kašperk",
+"Kašperk"
+],
+[
+"Hrad Švihov",
+"Švihov (hrad)"
+],
+[
+"Jaderná elektrárna Temelín",
+"Jaderná elektrárna Temelín"
+],
+[
+"Pevnost Josefov",
+"Josefov (Jaroměř)"
+],
+[
+"Hrad Trosky",
+"Trosky (hrad)"
+],
+[
+"Chrám svaté Barbory",
+"Chrám svaté Barbory"
+],
+[
+"Zámek Český Krumlov",
+"Český Krumlov (zámek)"
+],
+[
+"Hrad Střekov",
+"Střekov (hrad)"
+],
+[
+"Hrad Točník",
+"Točník"
+],
+[
+"Lomnice nad Popelkou",
+"Lomnice nad Popelkou"
+]
+],
+"foto": [
+[
+"Chrám svaté Barbory, Kutná Hora",
+"Chrám svaté Barbory"
+],
+[
+"Zámek Český Krumlov",
+"Český Krumlov (zámek)"
+],
+[
+"Hrad Trosky",
+"Trosky (hrad)"
+],
+[
+"Zámek Hluboká",
+"Hluboká (zámek)"
+],
+[
+"Hrad Bezděz",
+"Bezděz (hrad)"
+],
+[
+"Ještěd",
+"Ještěd (vysílač)"
+],
+[
+"Hrad Karlštejn",
+"Karlštejn (hrad)"
+],
+[
+"Pravčická brána",
+"Pravčická brána"
+],
+[
+"Zámek Lednice",
+"Lednice (zámek)"
+],
+[
+"Hrad Bouzov",
+"Bouzov (hrad)"
+],
+[
+"Hrad Pernštejn",
+"Pernštejn (hrad)"
+],
+[
+"Hrad Kokořín",
+"Kokořín (hrad)"
+],
+[
+"Hrad Křivoklát",
+"Křivoklát (hrad)"
+],
+[
+"Zámek Konopiště",
+"Konopiště"
+],
+[
+"Hrad Loket",
+"Loket (hrad)"
+],
+[
+"Hrad Kost",
+"Kost (hrad)"
+],
+[
+"Zámek Orlík",
+"Orlík (zámek)"
+],
+[
+"Hrad Zvíkov",
+"Zvíkov (hrad)"
+],
+[
+"Hrad Rožmberk",
+"Rožmberk (hrad)"
+],
+[
+"Holašovice",
+"Holašovice"
+],
+[
+"Zelená hora u Žďáru",
+"Poutní kostel svatého Jana Nepomuckého (Žďár nad Sázavou)"
+],
+[
+"Štramberk",
+"Štramberk"
+],
+[
+"Valašské muzeum v přírodě",
+"Valašské muzeum v přírodě"
+],
+[
+"Kostnice v Sedlci",
+"Kostnice v Sedlci"
+],
+[
+"Hrad Buchlov",
+"Buchlov"
+],
+[
+"Hrad Bítov",
+"Bítov (hrad)"
+],
+[
+"Zámek Vranov nad Dyjí",
+"Vranov nad Dyjí (zámek)"
+],
+[
+"Zámek Litomyšl",
+"Zámek Litomyšl"
+],
+[
+"Kuks",
+"Kuks (hospital)"
+],
+[
+"Adršpašské skály",
+"Adršpašsko-teplické skály"
+],
+[
+"Prachovské skály",
+"Prachovské skály"
+],
+[
+"Hrad Helfštýn",
+"Helfštýn"
+],
+[
+"Hrad Šternberk",
+"Šternberk (hrad)"
+],
+[
+"Sloup Nejsvětější Trojice, Olomouc",
+"Sloup Nejsvětější Trojice (Olomouc)"
+],
+[
+"Hrad Špilberk, Brno",
+"Špilberk"
+],
+[
+"Vila Tugendhat, Brno",
+"Vila Tugendhat"
+],
+[
+"Mlýnská kolonáda, Karlovy Vary",
+"Mlýnská kolonáda"
+],
+[
+"Dolní Vítkovice, Ostrava",
+"Dolní oblast Vítkovice"
+],
+[
+"Hrad Střekov",
+"Střekov (hrad)"
+],
+[
+"Hrad Točník",
+"Točník"
+],
+[
+"Karlův most",
+"Karlův most"
+],
+[
+"Zámek Kroměříž",
+"Arcibiskupský zámek Kroměříž"
+],
+[
+"Hrad Rabí",
+"Rabí (hrad)"
+],
+[
+"Hrad Kašperk",
+"Kašperk"
+],
+[
+"Hrad Švihov",
+"Švihov (hrad)"
+]
+],
+"erb": [
+"Benešov",
+"Beroun",
+"Blansko",
+"Brno",
+"Bruntál",
+"Břeclav",
+"Česká Lípa",
+"České Budějovice",
+"Český Krumlov",
+"Děčín",
+"Domažlice",
+"Frýdek-Místek",
+"Havlíčkův Brod",
+"Hodonín",
+"Hradec Králové",
+"Cheb",
+"Chomutov",
+"Chrudim",
+"Jablonec nad Nisou",
+"Jeseník",
+"Jičín",
+"Jihlava",
+"Jindřichův Hradec",
+"Karlovy Vary",
+"Karviná",
+"Kladno",
+"Klatovy",
+"Kolín",
+"Kroměříž",
+"Kutná Hora",
+"Liberec",
+"Litoměřice",
+"Louny",
+"Mělník",
+"Mladá Boleslav",
+"Most (město)",
+"Náchod",
+"Nový Jičín",
+"Nymburk",
+"Olomouc",
+"Opava",
+"Ostrava",
+"Pardubice",
+"Pelhřimov",
+"Písek (město)",
+"Plzeň",
+"Prachatice",
+"Prostějov",
+"Přerov",
+"Příbram",
+"Rakovník",
+"Rokycany",
+"Rychnov nad Kněžnou",
+"Semily",
+"Sokolov",
+"Strakonice",
+"Svitavy",
+"Šumperk",
+"Tábor",
+"Tachov",
+"Teplice",
+"Trutnov",
+"Třebíč",
+"Uherské Hradiště",
+"Ústí nad Labem",
+"Ústí nad Orlicí",
+"Vsetín",
+"Vyškov",
+"Zlín",
+"Znojmo",
+"Žďár nad Sázavou",
+"Telč",
+"Litomyšl",
+"Mikulov",
+"Třeboň"
+],
+"vzduch": [
+[
+"Pražský hrad",
+"Pražský hrad"
+],
+[
+"Hrad Špilberk, Brno",
+"Špilberk"
+],
+[
+"Kroměříž",
+"Kroměříž"
+],
+[
+"Zámek Hluboká",
+"Hluboká (zámek)"
+],
+[
+"Hrad Karlštejn",
+"Karlštejn (hrad)"
+],
+[
+"Telč",
+"Telč"
+],
+[
+"Zámek Český Krumlov",
+"Český Krumlov (zámek)"
+],
+[
+"Terezín",
+"Terezín"
+],
+[
+"Pevnost Josefov",
+"Josefov (Jaroměř)"
+],
+[
+"Zámek Lednice",
+"Lednice (zámek)"
+],
+[
+"Hrad Zvíkov",
+"Zvíkov (hrad)"
+],
+[
+"Zámek Orlík",
+"Orlík (zámek)"
+],
+[
+"Kutná Hora",
+"Kutná Hora"
+],
+[
+"Zámek Litomyšl",
+"Zámek Litomyšl"
+],
+[
+"Slavkov u Brna",
+"Slavkov u Brna"
+],
+[
+"Holašovice",
+"Holašovice"
+],
+[
+"Třeboň",
+"Třeboň"
+],
+[
+"Tábor",
+"Tábor"
+],
+[
+"Olomouc",
+"Olomouc"
+],
+[
+"Jaderná elektrárna Temelín",
+"Jaderná elektrárna Temelín"
+],
+[
+"Jaderná elektrárna Dukovany",
+"Jaderná elektrárna Dukovany"
+],
+[
+"Velký strahovský stadion",
+"Velký strahovský stadion"
+],
+[
+"Rybník Rožmberk",
+"Rybník Rožmberk"
+],
+[
+"Máchovo jezero",
+"Máchovo jezero"
+],
+[
+"Kuks",
+"Kuks (hospital)"
+],
+[
+"Zelená hora u Žďáru",
+"Poutní kostel svatého Jana Nepomuckého (Žďár nad Sázavou)"
+],
+[
+"Zámek Pardubice",
+"Zámek Pardubice"
+],
+[
+"Dolní Vítkovice, Ostrava",
+"Dolní oblast Vítkovice"
+],
+[
+"Hrad Bouzov",
+"Bouzov (hrad)"
+],
+[
+"Hrad Kost",
+"Kost (hrad)"
+],
+[
+"Plzeň",
+"Plzeň"
+],
+[
+"Hradec Králové",
+"Hradec Králové"
+],
+[
+"Mikulov",
+"Mikulov"
+],
+[
+"Hrad Pernštejn",
+"Pernštejn (hrad)"
+],
+[
+"Vodní nádrž Lipno",
+"Vodní nádrž Lipno"
+],
+[
+"Sněžka",
+"Sněžka"
+],
+[
+"Velehrad",
+"Velehrad"
+],
+[
+"Štramberk",
+"Štramberk"
+],
+[
+"Loket",
+"Loket (hrad)"
+],
+[
+"Hrad Helfštýn",
+"Helfštýn"
+]
+]
+}

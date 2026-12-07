@@ -54,6 +54,49 @@
     }
   };
 
+  /* Sdílecí panel výsledku: náhled textu, systémové sdílení (telefon), WhatsApp, Facebook, X, Messenger a kopírování.
+     Text nese odkaz přímo v sobě, aby ho aplikace neztratily. Facebook umí jen odkaz, náhled bere z og: značek stránky. */
+  window.hejtmanShareBox = function (box, text, url, campaign) {
+    if (!box) return;
+    var tagged = url + (url.indexOf("?") < 0 ? "?" : "&") + "utm_source=sdileni&utm_medium=social&utm_campaign=" + encodeURIComponent(campaign || "web");
+    var full = text + "\n" + url;
+    var enc = encodeURIComponent;
+    var links = [
+      ["WhatsApp", "https://wa.me/?text=" + enc(full)],
+      ["Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + enc(tagged)],
+      ["X", "https://x.com/intent/post?text=" + enc(full)],
+      ["Messenger", "fb-messenger://share/?link=" + enc(tagged)]
+    ];
+    box.innerHTML = '<pre class="share-preview"></pre><div class="share-row"></div><p class="share-note" role="status"></p>';
+    box.querySelector(".share-preview").textContent = full;
+    var row = box.querySelector(".share-row"), note = box.querySelector(".share-note");
+    function btn(label, cls, onClick) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "share-btn " + cls; b.textContent = label;
+      b.addEventListener("click", onClick); row.appendChild(b); return b;
+    }
+    function copy() {
+      var ok = function () { note.textContent = "Zkopírováno. Vlož to kamarádům nebo do příspěvku."; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(ok, fallback);
+      else fallback();
+      function fallback() {
+        var t = document.createElement("textarea"); t.value = full; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); ok(); } catch (e) { note.textContent = "Označ text výše a zkopíruj ho."; }
+        document.body.removeChild(t);
+      }
+    }
+    if (navigator.share) btn("Sdílet výsledek", "main", function () { navigator.share({ text: full }).catch(function () {}); });
+    else btn("Zkopírovat výsledek", "main", copy);
+    links.forEach(function (l) {
+      if (l[0] === "Messenger" && !(isIOS || isAndroid)) return; // odkaz otevírá aplikaci Messenger, na počítači ji nemáme
+      var a = document.createElement("a");
+      a.className = "share-btn net"; a.textContent = l[0]; a.href = l[1]; a.target = "_blank"; a.rel = "noopener";
+      row.appendChild(a);
+    });
+    if (navigator.share) btn("Kopírovat", "net", copy);
+  };
+
   /* Hodnost podle výsledku, stejné tituly jako ve hře. */
   window.hejtmanRank = function (ratio) {
     if (ratio >= 1) return ["Hejtman", "Bezchybně. Takového znalce by chtěl každý král."];
