@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://hejtman.eu/</loc></url>
-  <url><loc>https://hejtman.eu/podminky/</loc></url>
-  <url><loc>https://hejtman.eu/nakupy/</loc></url>
-  <url><loc>https://hejtman.eu/soukromi/</loc></url>
-  <url><loc>https://hejtman.eu/smazani-uctu/</loc></url>
-  <url><loc>https://hejtman.eu/podpora/</loc></url>
+  <url><loc>https://hejtman.eu/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://hejtman.eu/podminky/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://hejtman.eu/nakupy/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://hejtman.eu/soukromi/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://hejtman.eu/smazani-uctu/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://hejtman.eu/podpora/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://hejtman.eu/kviz/ceske-dejiny/</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>

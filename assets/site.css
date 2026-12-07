@@ -293,3 +293,26 @@ main.land{padding:0; margin:0; border:0; border-radius:0; background:var(--canva
 .trailer.tr-narrow .tr-pts{font-size:clamp(30px,12cqw,140px);}
 @media(max-width:820px){ .trailer-sec{padding:0 12px; margin-top:-36px;} .trailer{border-radius:14px;} }
 @media(max-width:700px){ .trailer{aspect-ratio:4/5;} }
+
+/* Časté otázky na úvodní stránce a kvízové stránky */
+.faq-sec{max-width:820px; padding-top:72px; padding-bottom:40px;}
+.faq details,.kviz details{background:var(--surface); border:1px solid var(--line); border-radius:14px; margin:0 0 10px; padding:0 20px;}
+.faq summary,.kviz summary{cursor:pointer; padding:16px 0; font-weight:600; color:var(--ink); font-size:18px;}
+.faq summary::marker,.kviz summary::marker{color:var(--brass);}
+.faq details p{margin:0 0 16px; color:var(--inkSoft);}
+.faq-more{text-align:center; margin:26px 0 0;}
+.kviz{list-style:none; counter-reset:q; padding:0; margin:18px 0;}
+.kviz li{counter-increment:q; margin:0 0 14px;}
+.kviz .q{margin:0 0 6px; font-weight:600;}
+.kviz .q::before{content:counter(q) ". "; color:var(--forest);}
+.kviz .opts{margin:0 0 8px; color:var(--inkSoft);}
+.kviz details{padding:0 16px;}
+.kviz summary{font-size:16px; padding:10px 0; color:var(--forest);}
+.kviz details p{margin:0 0 12px;}
+.kviz-cta{text-align:center; background:var(--deep); color:var(--cream); border-radius:16px; padding:26px 20px; margin:30px 0 24px;}
+.kviz-cta p{margin:0 0 14px;}
+.kviz-cta a{color:var(--brassLight); font-weight:600;}
+header .h1-site{margin:0; font-family:var(--display); font-weight:700; font-size:46px; line-height:1.05;}
+header .h1-site a{color:var(--cream); text-decoration:none;}
+.page-h1{font-family:var(--display); font-weight:700; color:var(--forest); font-size:clamp(30px,4.6vw,40px); line-height:1.1; margin:4px 0 12px;}
+.kviz-cta .stores{justify-content:center; margin-top:0;}
