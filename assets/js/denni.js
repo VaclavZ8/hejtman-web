@@ -402,7 +402,7 @@
           '<div class="dctyr">' + ctyr + (cDone < cAll ? '<p class="dmore-l">' + chips + "</p>" : "") + "</div>" +
           '<p class="dnext">Další ' + esc(D.unit) + ' za <strong data-el="cd"></strong>.</p>'
         : '<p class="dnext">Tohle je starší kolo. <a href="' + location.pathname + '">Zahraj si dnešní</a></p>') +
-      '<div class="dapp" data-app hidden><p>Nechce se ti čekat do zítřka? V aplikaci <strong>Hejtman</strong> hraješ dál hned: Denní výzva s žebříčkem a souboje o kraje proti přátelům.</p></div>' +
+      '<div class="dapp" data-app hidden><p>' + (day === today ? "Další kolo je až zítra. " : "") + 'V aplikaci <strong>Hejtman</strong> hraješ hned: tipuješ na mapě a odpovídáš na otázky z dějin a zeměpisu, o kraje proti kamarádům i živým soupeřům. Zdarma.</p></div>' +
       '<details class="dstat"><summary>Statistiky</summary>' +
         '<dl class="dstats"><div><dt>Odehráno</dt><dd>' + stats.played + "</dd></div><div><dt>Výhry</dt><dd>" + (stats.played ? Math.round(stats.wins / stats.played * 100) : 0) + ' %</dd></div><div><dt>Série</dt><dd>' + stats.streak + "</dd></div><div><dt>Nejdelší</dt><dd>" + stats.best + "</dd></div></dl>" +
         '<p class="dsub">Na kolik pokusů hádáš</p><ol class="dbars">' + bars + "</ol></details>";

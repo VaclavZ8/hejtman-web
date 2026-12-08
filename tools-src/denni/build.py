@@ -317,7 +317,7 @@ def game_page(mode, its, order):
     <li>Čtyři denní hry dohromady tvoří <a href="/denni-hry/#ctyrboj">denní čtyřboj</a>. Statistiky a série se ukládají jen v tvém prohlížeči.</li>
   </ul>
 
-{stores("denni-" + mode, "Baví tě to? V aplikaci <strong>Hejtman</strong> čeká každý den Denní výzva s žebříčkem a kraje Koruny české k dobytí proti přátelům i živým soupeřům. Zdarma na iPhonu i Androidu.")}
+{stores("denni-" + mode, "V aplikaci <strong>Hejtman</strong> tipuješ na mapě taky, jen o kraje: správnými odpověďmi dobýváš země Koruny české proti kamarádům i živým soupeřům. Každý den nová Denní výzva s žebříčkem. Zdarma na iPhonu i Androidu.")}
 {others(path)}
 </main>
 </div>
