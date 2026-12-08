@@ -43,6 +43,40 @@ const items = [
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: `assets/img/og/${file}.jpg`, type: "jpeg", quality: 82 });
   }
+  // Náhledy výzev: /<hra>/vyzva/<výsledek>/ má vlastní obrázek s pečetí a výsledkem odesílatele (4 hry × 7 výsledků).
+  const pts = [];
+  for (let i = 0; i < 96; i++) { const a = i / 96 * 2 * Math.PI, r = 29 + 2.2 * Math.cos(a * 12); pts.push((32 + r * Math.cos(a)).toFixed(1) + "," + (32 + r * Math.sin(a)).toFixed(1)); }
+  let nv = 0;
+  for (const [slug, name] of [["denni-mapa", "Denní mapa"], ["kde-to-je", "Kde to je?"], ["erb-dne", "Erb dne"], ["ze-vzduchu", "Ze vzduchu"]]) {
+    for (const r of ["1", "2", "3", "4", "5", "6", "x"]) {
+      const lost = r === "x", n = lost ? 6 : +r;
+      const head = lost ? "Šest pokusů nestačilo" : r === "1" ? "Trefa napoprvé" : `Trefa na ${r}. pokus`;
+      const ask = lost ? "Dáš to ty?" : r === "1" ? "Vyrovnáš to?" : "Dáš to líp?";
+      let sq = "";
+      for (let i = 0; i < 6; i++) sq += `<i class="${i >= n ? "e" : !lost && i === n - 1 ? "g" : "m"}"></i>`;
+      await p.setContent(`<!doctype html><html><head><style>
+        @font-face{font-family:G;src:url(${FONT})}
+        @font-face{font-family:A;src:url(${A_EXT});unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
+        @font-face{font-family:A;src:url(${A_LAT});unicode-range:U+0000-00FF,U+2000-206F}
+        body{margin:0;width:1200px;height:630px;background:radial-gradient(circle at 24% 46%,#0f4334,#022419 62%);font-family:A,Georgia,serif;color:#F5EFDD;display:flex;align-items:center;}
+        .in{padding:0 76px;display:flex;gap:60px;align-items:center}
+        svg{width:330px;height:330px;flex:none;transform:rotate(-7deg);filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
+        polygon{fill:${lost ? "#7C7767" : "#A43B32"}} circle{fill:${lost ? "#68634F" : "#8E2F27"};stroke:${lost ? "#9A9584" : "#C4584E"};stroke-width:1.2}
+        text{font-family:G,Georgia,serif;font-weight:700;font-size:30px;fill:#F5EFDD}
+        .g{font-size:40px;color:#E3C98A;margin:0 0 6px}
+        h1{font-family:G,Georgia,serif;font-size:86px;line-height:1;margin:0 0 14px}
+        .q{font-family:G,Georgia,serif;font-size:60px;line-height:1;color:#E3C98A;margin:0 0 30px}
+        .sq{display:flex;gap:10px} .sq i{width:52px;height:52px;border-radius:10px;box-sizing:border-box}
+        .sq .m{background:#B9B29A} .sq .g{background:#4C9A61} .sq .e{border:3px solid #5B7166}
+        .u{position:absolute;bottom:38px;left:76px;font-size:26px;color:#B9C6BC}
+        .s{position:absolute;inset:0;border:10px solid #C2A15A;opacity:.35}
+      </style></head><body><div class="s"></div><div class="in"><svg viewBox="0 0 64 64"><polygon points="${pts.join(" ")}"/><circle cx="32" cy="32" r="21.5"/><text x="32" y="43" text-anchor="middle">${lost ? "×" : r}</text></svg>
+      <div><p class="g">${name}</p><h1>${head}</h1><p class="q">${ask}</p><div class="sq">${sq}</div></div></div><div class="u">hejtman.eu, každý den nové kolo zdarma</div></body></html>`, { waitUntil: "networkidle" });
+      await p.evaluate(() => document.fonts.ready);
+      await p.screenshot({ path: `assets/img/og/vyzva-${slug}-${r}.jpg`, type: "jpeg", quality: 80 });
+      nv++;
+    }
+  }
   await b.close();
-  console.log("og hotovo", items.length);
+  console.log("og hotovo", items.length, "+ výzvy", nv);
 })();

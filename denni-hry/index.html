@@ -34,8 +34,20 @@
 <div class="wrap">
 <main>
   <h1 class="page-h1">Denní hry o Česku</h1>
-  <p>Krátké hry na každý den: najdi místo na mapě, poznej ho z fotky, ze znaku nebo z letadla. Každý den nové zadání pro všechny, šest pokusů a výsledek, který pošleš kamarádům. Zdarma a bez registrace.</p>
-  <ul class="cards"><li><a href="/denni-mapa/"><span class="card-t">Denní mapa</span><span class="card-d">Najdeš dnešní místo na mapě Česka?</span><span class="card-n">každý den</span></a></li><li><a href="/kde-to-je/"><span class="card-t">Kde to je?</span><span class="card-d">Poznáš místo v Česku z kousku fotky?</span><span class="card-n">každý den</span></a></li><li><a href="/erb-dne/"><span class="card-t">Erb dne</span><span class="card-d">Poznáš české město podle znaku?</span><span class="card-n">každý den</span></a></li><li><a href="/ze-vzduchu/"><span class="card-t">Ze vzduchu</span><span class="card-d">Poznáš místo v Česku z letadla?</span><span class="card-n">každý den</span></a></li><li><a href="/kviz-tydne/"><span class="card-t">Kvíz týdne</span><span class="card-d">10 otázek pro hospodu, třídu i rodinu</span><span class="card-n">každé pondělí</span></a></li><li><a href="/slepa-mapa/evropa/"><span class="card-t">Slepá mapa Evropy</span><span class="card-d">Najdi státy Evropy na čas</span><span class="card-n">hra na mapě</span></a></li><li><a href="/slepa-mapa/reky-cr/"><span class="card-t">Řeky Česka</span><span class="card-d">Vltava, Odra, Morava a další</span><span class="card-n">hra na mapě</span></a></li><li><a href="/slepa-mapa/kraje-cr/"><span class="card-t">Slepá mapa krajů ČR</span><span class="card-d">Všech 14 krajů na čas</span><span class="card-n">hra na mapě</span></a></li></ul>
+  <p>Čtyři krátké hry na každý den: najdi místo na mapě, poznej ho z fotky, ze znaku nebo z letadla. Zadání je pro všechny stejné, máš šest pokusů a výsledek pošleš kamarádům jako výzvu. Zdarma a bez registrace.</p>
+
+  <section class="ctyr" id="ctyrboj" data-start="2026-12-08" aria-labelledby="h-ctyr">
+    <div class="ctyr-head">
+      <h2 id="h-ctyr">Dnešní čtyřboj</h2>
+      <p class="ctyr-sum" data-el="sum" aria-live="polite"></p>
+    </div>
+    <ul class="cards ctyr-cards"><li><a href="/denni-mapa/" data-slug="denni-mapa"><span class="card-t">Denní mapa</span><span class="card-d">Najdeš dnešní místo na mapě Česka?</span><span class="card-n" data-el="stav">Hrát dnešní kolo</span></a></li><li><a href="/kde-to-je/" data-slug="kde-to-je"><span class="card-t">Kde to je?</span><span class="card-d">Poznáš místo v Česku z kousku fotky?</span><span class="card-n" data-el="stav">Hrát dnešní kolo</span></a></li><li><a href="/erb-dne/" data-slug="erb-dne"><span class="card-t">Erb dne</span><span class="card-d">Poznáš české město podle znaku?</span><span class="card-n" data-el="stav">Hrát dnešní kolo</span></a></li><li><a href="/ze-vzduchu/" data-slug="ze-vzduchu"><span class="card-t">Ze vzduchu</span><span class="card-d">Poznáš místo v Česku z letadla?</span><span class="card-n" data-el="stav">Hrát dnešní kolo</span></a></li></ul>
+    <p class="ctyr-rule">Trefa napoprvé je za 6 bodů, každý další pokus o bod míň. Za čtyři hry získáš nejvýš 24 bodů.</p>
+    <div class="ctyr-share" data-el="share" hidden></div>
+  </section>
+
+  <h2>Další hry</h2>
+  <ul class="cards"><li><a href="/kviz-tydne/"><span class="card-t">Kvíz týdne</span><span class="card-d">10 otázek pro hospodu, třídu i rodinu</span><span class="card-n">každé pondělí</span></a></li><li><a href="/slepa-mapa/evropa/"><span class="card-t">Slepá mapa Evropy</span><span class="card-d">Najdi státy Evropy na čas</span><span class="card-n">hra na mapě</span></a></li><li><a href="/slepa-mapa/reky-cr/"><span class="card-t">Řeky Česka</span><span class="card-d">Vltava, Odra, Morava a další</span><span class="card-n">hra na mapě</span></a></li><li><a href="/slepa-mapa/kraje-cr/"><span class="card-t">Slepá mapa krajů ČR</span><span class="card-d">Všech 14 krajů na čas</span><span class="card-n">hra na mapě</span></a></li></ul>
   <div class="kviz-cta" data-campaign="denni-hry">
     <p>Chceš víc než jedno kolo denně? V aplikaci <strong>Hejtman</strong> dobýváš kraje věděním proti přátelům, počítači i živým soupeřům.</p>
     <div class="stores">
@@ -47,6 +59,8 @@
 
 </main>
 </div>
+<script type="application/json" id="ctyr-data">[["denni-mapa", "Denní mapa", "🗺️"], ["kde-to-je", "Kde to je?", "📷"], ["erb-dne", "Erb dne", "🛡️"], ["ze-vzduchu", "Ze vzduchu", "✈️"]]</script>
+<script src="/assets/js/denni-hub.js" defer></script>
 <div class="wrap">
 <footer>
   <p class="links"><a href="/">Hejtman</a> <a href="/denni-hry/">Denní hry</a> <a href="/kviz/">Kvízy</a> <a href="/slepa-mapa/kraje-cr/">Slepá mapa krajů</a> <a href="/pro-ucitele/">Pro učitele</a> <a href="/podminky/">Podmínky služby</a> <a href="/soukromi/">Ochrana soukromí</a> <a href="/podpora/">Podpora</a></p>

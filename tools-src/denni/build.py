@@ -259,6 +259,7 @@ def game_page(mode, its, order):
           "publisher": {"@type": "Organization", "name": "DyZi s.r.o.", "url": SITE}}
     pd = {"mode": mode, "slug": path.strip("/"), "name": g["name"], "unit": g["unit"], "url": SITE + path, "start": START,
           "radius": 12, "ask": g["ask"], "order": order,
+          "hry": [[GAMES[m]["path"].strip("/"), GAMES[m]["name"]] for m in ORDER],
           "items": [{k: v for k, v in it.items() if k != "t"} for it in its]}
     if mode == "vzduch":
         pd.update(wms=WMS, okna=OKNA)
@@ -278,12 +279,12 @@ def game_page(mode, its, order):
     body = f'''{nav}
 <div class="wrap wide">
 <main>
-  <p class="hra-kicker">{E(g["kicker"])}</p>
   <h1 class="page-h1">{E(g["h1"])}</h1>
   <p>{E(g["lead"])}</p>
 
   <section class="denni" id="denni" hidden aria-label="{E(g['name'])}">
-    <p class="dtop"><span class="dnum"></span> · 6 pokusů · trefa do 12 km</p>
+    <p class="dtop"><span class="dnum"></span>: šest pokusů, trefa do 12 km</p>
+    <p class="dvyzva" hidden></p>
     <div class="dgrid">
       <div class="dleft">
 {pic}        <div class="dpanel">
@@ -310,9 +311,10 @@ def game_page(mode, its, order):
   <h2>Jak se hraje</h2>
   <ul>
     <li>Každý den o půlnoci je nové zadání, pro všechny stejné. Můžeš tak soutěžit s kamarády.</li>
-    <li>Po každém tipu vidíš vzdálenost a směr. Zelená je trefa do 12 km, žlutá do 50 km, oranžová do 120 km, červená dál.</li>
+    <li>Po každém tipu vidíš vzdálenost a směr. Na mapě se objeví oblouk: hledané místo leží někde na něm. Zelená je trefa do 12 km, žlutá do 50 km, oranžová do 120 km, červená dál.</li>
     <li>{E(how)}</li>
-    <li>Výsledek pošleš barevnou mřížkou, která neprozradí odpověď. Statistiky a série se ukládají jen v tvém prohlížeči.</li>
+    <li>Výsledek pošleš jako výzvu. Kamarád uvidí, co má překonat, a po dohrání se dozví, kdo z vás vyhrál. Odpověď odkaz neprozradí.</li>
+    <li>Čtyři denní hry dohromady tvoří <a href="/denni-hry/#ctyrboj">denní čtyřboj</a>. Statistiky a série se ukládají jen v tvém prohlížeči.</li>
   </ul>
 
 {stores("denni-" + mode, "Baví tě to? V aplikaci <strong>Hejtman</strong> čeká každý den Denní výzva s žebříčkem a kraje Koruny české k dobytí proti přátelům i živým soupeřům. Zdarma na iPhonu i Androidu.")}
@@ -326,26 +328,91 @@ def game_page(mode, its, order):
                                                  f"/assets/img/og/denni-{mode}.jpg", [bc, ld]) + body + FOOT + "</body>\n</html>\n")
 
 
+VYZVA = ["1", "2", "3", "4", "5", "6", "x"]
+
+
+def vyzva_title(name, r):
+    if r == "x":
+        return f"{name}: šest pokusů nestačilo. Dáš to ty?"
+    if r == "1":
+        return f"{name}: trefa napoprvé. Vyrovnáš to?"
+    return f"{name}: trefa na {r}. pokus. Dáš to líp?"
+
+
+def vyzva_pages(mode):
+    """Sdílený odkaz vede sem: /hra/vyzva/<výsledek>/?v=<den>.<barvy>. Stránka má vlastní náhled (og:) s výsledkem
+    odesílatele a hned přesměruje do hry, která si z ?v= přečte, co má příjemce překonat.
+    Schválně bez og:url a canonical: Facebook by jinak z odkazu zahodil ?v= a výzva by se ztratila."""
+    g = GAMES[mode]
+    slug = g["path"].strip("/")
+    for r in VYZVA:
+        path = f"{g['path']}vyzva/{r}/"
+        t = vyzva_title(g["name"], r)
+        d = g["og"][1] + " Šest pokusů, zdarma a bez registrace."
+        html = f'''<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(t)} · Hejtman</title>
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="{E(d)}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Hejtman">
+<meta property="og:title" content="{E(t)}">
+<meta property="og:description" content="{E(d)}">
+<meta property="og:image" content="{SITE}/assets/img/og/vyzva-{slug}-{r}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>location.replace("{g['path']}" + location.search);</script>
+</head>
+<body>
+<p><a href="{g['path']}">Pokračuj do hry {E(g["name"])}</a></p>
+</body>
+</html>
+'''
+        write(path.strip("/") + "/index.html", html)
+
+
 def hub_page():
     path = "/denni-hry/"
     nav, bc = crumbs([("Hejtman", "/"), ("Denní hry", None)])
-    cards = [(GAMES[m]["path"], GAMES[m]["name"], GAMES[m]["og"][1], "každý den") for m in ORDER] + [
-        ("/kviz-tydne/", "Kvíz týdne", "10 otázek pro hospodu, třídu i rodinu", "každé pondělí"),
-        ("/slepa-mapa/evropa/", "Slepá mapa Evropy", "Najdi státy Evropy na čas", "hra na mapě"),
-        ("/slepa-mapa/reky-cr/", "Řeky Česka", "Vltava, Odra, Morava a další", "hra na mapě"),
-        ("/slepa-mapa/kraje-cr/", "Slepá mapa krajů ČR", "Všech 14 krajů na čas", "hra na mapě")]
-    lis = "".join(f'<li><a href="{p}"><span class="card-t">{E(t)}</span><span class="card-d">{E(d)}</span><span class="card-n">{E(n)}</span></a></li>' for p, t, d, n in cards)
+    daily = [(GAMES[m]["path"], GAMES[m]["name"], GAMES[m]["og"][1]) for m in ORDER]
+    other = [("/kviz-tydne/", "Kvíz týdne", "10 otázek pro hospodu, třídu i rodinu", "každé pondělí"),
+             ("/slepa-mapa/evropa/", "Slepá mapa Evropy", "Najdi státy Evropy na čas", "hra na mapě"),
+             ("/slepa-mapa/reky-cr/", "Řeky Česka", "Vltava, Odra, Morava a další", "hra na mapě"),
+             ("/slepa-mapa/kraje-cr/", "Slepá mapa krajů ČR", "Všech 14 krajů na čas", "hra na mapě")]
+    dl = "".join(f'<li><a href="{p}" data-slug="{p.strip("/")}"><span class="card-t">{E(t)}</span><span class="card-d">{E(d)}</span><span class="card-n" data-el="stav">Hrát dnešní kolo</span></a></li>' for p, t, d in daily)
+    ol = "".join(f'<li><a href="{p}"><span class="card-t">{E(t)}</span><span class="card-d">{E(d)}</span><span class="card-n">{E(n)}</span></a></li>' for p, t, d, n in other)
+    cards = [(p, t) for p, t, _ in daily] + [(p, t) for p, t, _, _ in other]
     il = {"@context": "https://schema.org", "@type": "ItemList", "name": "Denní hry o Česku", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "url": SITE + p, "name": t} for i, (p, t, _, _) in enumerate(cards)]}
+        {"@type": "ListItem", "position": i + 1, "url": SITE + p, "name": t} for i, (p, t) in enumerate(cards)]}
+    hry = json.dumps([[GAMES[m]["path"].strip("/"), GAMES[m]["name"], e] for m, e in zip(ORDER, ["🗺️", "📷", "🛡️", "✈️"])], ensure_ascii=False)
     body = f'''{nav}
 <div class="wrap">
 <main>
   <h1 class="page-h1">Denní hry o Česku</h1>
-  <p>Krátké hry na každý den: najdi místo na mapě, poznej ho z fotky, ze znaku nebo z letadla. Každý den nové zadání pro všechny, šest pokusů a výsledek, který pošleš kamarádům. Zdarma a bez registrace.</p>
-  <ul class="cards">{lis}</ul>
+  <p>Čtyři krátké hry na každý den: najdi místo na mapě, poznej ho z fotky, ze znaku nebo z letadla. Zadání je pro všechny stejné, máš šest pokusů a výsledek pošleš kamarádům jako výzvu. Zdarma a bez registrace.</p>
+
+  <section class="ctyr" id="ctyrboj" data-start="{START}" aria-labelledby="h-ctyr">
+    <div class="ctyr-head">
+      <h2 id="h-ctyr">Dnešní čtyřboj</h2>
+      <p class="ctyr-sum" data-el="sum" aria-live="polite"></p>
+    </div>
+    <ul class="cards ctyr-cards">{dl}</ul>
+    <p class="ctyr-rule">Trefa napoprvé je za 6 bodů, každý další pokus o bod míň. Za čtyři hry získáš nejvýš 24 bodů.</p>
+    <div class="ctyr-share" data-el="share" hidden></div>
+  </section>
+
+  <h2>Další hry</h2>
+  <ul class="cards">{ol}</ul>
 {stores("denni-hry", "Chceš víc než jedno kolo denně? V aplikaci <strong>Hejtman</strong> dobýváš kraje věděním proti přátelům, počítači i živým soupeřům.")}
 </main>
 </div>
+<script type="application/json" id="ctyr-data">{hry}</script>
+<script src="/assets/js/denni-hub.js" defer></script>
 '''
     write("denni-hry/index.html", head("Denní hry o Česku: mapa, fotky, znaky a letecké snímky · Hejtman",
           "Denní hry o Česku zdarma: Denní mapa, Kde to je?, Erb dne, Ze vzduchu, Kvíz týdne a slepé mapy. Každý den nové zadání a sdílení výsledku.",
@@ -493,9 +560,10 @@ def main():
     orders = avoid_clash(orders, lists)
     for m in ORDER:
         game_page(m, lists[m], orders[m])
+        vyzva_pages(m)
     hub_page(); europe_page(); rivers_page(); weekly_page()
     print("\n".join(report))
-    print("hotovo: 4 denní hry, rozcestník, Evropa, řeky, Kvíz týdne")
+    print("hotovo: 4 denní hry, 28 stránek výzev, rozcestník, Evropa, řeky, Kvíz týdne")
 
 
 if __name__ == "__main__":

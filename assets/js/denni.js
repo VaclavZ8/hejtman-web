@@ -2,9 +2,9 @@
    Data jsou v <script id="denni-data"> (vyrábí tools-src/denni/build.py). Stav se ukládá jen v prohlížeči. */
 (function () {
   "use strict";
-  function shareBox(box, text, url, c) {
-    if (window.hejtmanShareBox) window.hejtmanShareBox(box, text, url, c);
-    else document.addEventListener("DOMContentLoaded", function () { window.hejtmanShareBox(box, text, url, c); });
+  function shareBox(box, text, url, c, what) {
+    if (window.hejtmanShareBox) window.hejtmanShareBox(box, text, url, c, what);
+    else document.addEventListener("DOMContentLoaded", function () { window.hejtmanShareBox(box, text, url, c, what); });
   }
   function ready(fn) {
     if (window.hejtmanShareBox) fn(); else document.addEventListener("DOMContentLoaded", fn);
@@ -33,6 +33,11 @@
   var params = new URLSearchParams(location.search);
   var day = today;
   if (params.has("den")) { var w = parseInt(params.get("den"), 10); if (w >= 1 && w <= today) day = w; }
+  /* Výzva od kamaráda: ?v=<den>.<barvy tipů>. Odkaz nese jen číslo dne a barvy tipů (1 zelená až 4 červená),
+     žádné jméno ani souřadnice. Platí jen dohraná hra: končí trefou, nebo má šest tipů. */
+  var vm = /^(\d{1,4})\.((?:[2-4]{0,5}1)|(?:[2-4]{6}))$/.exec(params.get("v") || "");
+  if (vm && (+vm[1] < 1 || +vm[1] > today)) vm = null;
+  if (vm) day = +vm[1];
   var item = D.items[D.order[(day - 1) % D.order.length]];
 
   /* ---------- projekce mapy (stejná jako v kraje.json) ---------- */
@@ -49,6 +54,12 @@
     var y = Math.sin((b[1] - a[1]) * rad) * Math.cos(b[0] * rad);
     var x = Math.cos(a[0] * rad) * Math.sin(b[0] * rad) - Math.sin(a[0] * rad) * Math.cos(b[0] * rad) * Math.cos((b[1] - a[1]) * rad);
     return (Math.atan2(y, x) / rad + 360) % 360;
+  }
+  function dest(la, lo, brg, km) { // bod ve vzdálenosti km a směru brg od [la, lo]
+    var d = km / 6371, t = brg * rad, p1 = la * rad;
+    var p2 = Math.asin(Math.sin(p1) * Math.cos(d) + Math.cos(p1) * Math.sin(d) * Math.cos(t));
+    var l2 = lo * rad + Math.atan2(Math.sin(t) * Math.sin(d) * Math.cos(p1), Math.cos(d) - Math.sin(p1) * Math.sin(p2));
+    return [p2 / rad, l2 / rad];
   }
   var ARROWS = ["↑", "↗", "→", "↘", "↓", "↙", "←", "↖"];
   var DIRS = ["na sever", "na severovýchod", "na východ", "na jihovýchod", "na jih", "na jihozápad", "na západ", "na severozápad"];
@@ -67,7 +78,15 @@
     set: function (k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) { /* soukromý režim */ } }
   };
   var guesses = store.get("den-" + day, []);
+  // Kdo už hrál, nepotřebuje úvodní vysvětlení: hra je hned nahoře.
+  if ((store.get("stats", {}).played || 0) > 0) document.body.classList.add("d-back");
   var done = false, won = false;
+  var gradeDigit = function (km) { return km <= RADIUS ? 1 : km <= 50 ? 2 : km <= 120 ? 3 : 4; };
+  var myDigits = function () { return guesses.map(function (g) { return gradeDigit(g[2]); }).join(""); };
+  var rival = store.get("vyzva-" + day, null);
+  if (typeof rival !== "string" || !/^(?:[2-4]{0,5}1|[2-4]{6})$/.test(rival)) rival = null;
+  if (vm && vm[2] !== myDigits()) { rival = vm[2]; store.set("vyzva-" + day, rival); } // vlastní odkaz není výzva
+  var rivalScore = function () { return /1$/.test(rival) ? rival.length : 7; }; // 7 = nenašel
 
   /* ---------- mapa: zoom, posun, špendlík ---------- */
   var map = q("svg.dmapa");
@@ -77,7 +96,7 @@
   var marks = sv("g", { "class": "marks" });
   var pinG = sv("g", { "class": "pin" });
   map.appendChild(marks); map.appendChild(pinG);
-  var pending = null;
+  var pending = null, freshArc = false;
   function applyVB() {
     vb.w = Math.min(full.w, Math.max(full.w / 6, vb.w)); vb.h = vb.w * H / 1000;
     vb.x = Math.min(full.w - vb.w, Math.max(0, vb.x)); vb.y = Math.min(full.h - vb.h, Math.max(0, vb.y));
@@ -162,6 +181,14 @@
     var wpx = map.getBoundingClientRect().width || 700;
     var u = vb.w / wpx, fs = (wpx < 520 ? 12.5 : 14) * u;
     marks.innerHTML = ""; pinG.innerHTML = "";
+    // Oblouk ukazuje, kde hledané místo leží: ve vzdálenosti tipu a v oznámeném směru (osmina kruhu).
+    // Hráč tak nemusí odhadovat kilometry na mapě bez měřítka.
+    if (!done) guesses.forEach(function (g, i) {
+      var c = oct(g[3]) * 45, pts = [];
+      for (var a = -22.5; a <= 22.5; a += 2.5) { var dd = dest(g[0], g[1], c + a, g[2]), pp = proj(dd[0], dd[1]); pts.push(pp[0].toFixed(1) + "," + pp[1].toFixed(1)); }
+      var last = i === guesses.length - 1;
+      marks.appendChild(sv("path", { d: "M" + pts.join("L"), "clip-path": "url(#czclip)", "class": "arc " + grade(g[2]).cls + (last ? " last" + (freshArc ? " new" : "") : "") }));
+    });
     guesses.forEach(function (g, i) {
       var p = proj(g[0], g[1]), gr = grade(g[2]);
       marks.appendChild(sv("circle", { cx: p[0], cy: p[1], r: 6.5 * u, "class": "gm " + gr.cls }));
@@ -269,16 +296,55 @@
       return "<li><span>" + (i + 1) + ". tip</span><span>" + (g[2] <= RADIUS ? "Trefa!" : fmtKm(g[2]) + " km " + DIRS[oct(g[3])]) + "</span></li>";
     }).join("");
     var fb = q(".dfeed");
-    fb.textContent = last && !done ? grade(last[2]).word + ": " + fmtKm(last[2]) + " km, hledané místo je " + DIRS[oct(last[3])] + "." : "";
+    fb.textContent = last && !done ? grade(last[2]).word + ": " + fmtKm(last[2]) + " km " + DIRS[oct(last[3])] + ". Hledej na oblouku." : "";
+    freshArc = !!fresh; renderRival();
     root.classList.toggle("is-done", done);
     q(".dhint").textContent = done ? "" : hint();
     var btn = q("[data-act=guess]");
     btn.disabled = true;
     btn.textContent = done ? "Hotovo" : "Klepni na mapu, kam tipuješ";
     q(".dplay").hidden = done;
-    draw(); updatePic();
+    draw(); updatePic(); freshArc = false;
     if (done) finish(fresh);
     else if (fresh && window.matchMedia("(max-width:820px)").matches) q(pic ? ".dleft" : ".dpanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* ---------- výzva, série, čtyřboj ---------- */
+  function renderRival() {
+    var el = document.querySelector(".dvyzva"); if (!el) return;
+    if (!rival || done) { el.hidden = true; return; }
+    var t = rivalScore();
+    el.innerHTML = "<strong>Máš výzvu.</strong>" +
+      '<span class="dsq" aria-hidden="true">' + rival.split("").map(function (d) { return '<i class="g' + d + '"></i>'; }).join("") + "</span> " +
+      "<span>" + (t === 7 ? "Soupeř tohle místo na šest pokusů nenašel. Najdeš ho?" : t === 1 ? "Soupeř to trefil napoprvé. Vyrovnáš to?" : "Soupeř to trefil na " + t + ". pokus. Dáš to líp?") + "</span>";
+    // Kdo přišel z výzvy, má ji vidět jako první věc na stránce.
+    var h1 = document.querySelector(".page-h1");
+    if (h1 && el.parentNode !== h1.parentNode) h1.parentNode.insertBefore(el, h1);
+    el.hidden = false;
+  }
+  function dayState(slug, d) { // dohraný den: { won, n }, jinak null
+    try {
+      var g = JSON.parse(localStorage.getItem("hejtman:" + slug + ":den-" + d) || "[]");
+      if (!g.length) return null;
+      if (g[g.length - 1][2] <= RADIUS) return { won: true, n: g.length };
+      return g.length >= MAXT ? { won: false, n: g.length } : null;
+    } catch (e) { return null; }
+  }
+  var WD = ["Po", "Út", "St", "Čt", "Pá", "So", "Ne"];
+  function weekRow() { // tento týden od pondělí: trefa s počtem pokusů, prohra, nebo prázdný den
+    var s0 = Date.UTC(+D.start.slice(0, 4), +D.start.slice(5, 7) - 1, +D.start.slice(8, 10));
+    var mon = today - (new Date(s0 + (today - 1) * 864e5).getUTCDay() + 6) % 7, h = "";
+    for (var d = mon; d < mon + 7; d++) {
+      var st = d >= 1 && d <= today ? dayState(D.slug, d) : null;
+      h += '<li class="' + (st ? (st.won ? "w" : "l") : "") + (d === today ? " now" : "") + '"><span>' + WD[d - mon] + "</span><b>" + (st ? (st.won ? st.n : "×") : "") + "</b></li>";
+    }
+    return '<ol class="dweek" aria-label="Tento týden">' + h + "</ol>";
+  }
+  var dny = function (n) { return n === 1 ? "1 den" : n >= 2 && n <= 4 ? n + " dny" : n + " dní"; };
+  function seal(txt, cls) { // vosková pečeť s číslem pokusu, motiv z ikony hry
+    var pts = [];
+    for (var i = 0; i < 96; i++) { var a = i / 96 * 2 * Math.PI, r = 29 + 2.2 * Math.cos(a * 12); pts.push((32 + r * Math.cos(a)).toFixed(1) + "," + (32 + r * Math.sin(a)).toFixed(1)); }
+    return '<svg class="dseal ' + cls + '" viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><polygon points="' + pts.join(" ") + '"/><circle cx="32" cy="32" r="21.5"/><text x="32" y="43" text-anchor="middle">' + txt + "</text></svg>";
   }
 
   function finish(fresh) {
@@ -290,44 +356,62 @@
       stats.last = won ? day : stats.last;
       store.set("stats", stats);
     }
+    var n = guesses.length;
     var squares = guesses.map(function (g) { return grade(g[2]).sq; }).join("");
     var best = Math.min.apply(null, guesses.map(function (g) { return g[2]; }));
-    var text = "Hejtman · " + D.name + " #" + day + "\n" + squares + " " + (won ? guesses.length : "X") + "/" + MAXT +
-      (won ? "" : "\nNejblíž: " + fmtKm(best) + " km");
-    var url = D.url;
-    var end = q(".dend");
-    var maxD = Math.max.apply(null, stats.dist.concat([1]));
-    var bars = stats.dist.map(function (n, i) {
-      var mine = won ? i === guesses.length - 1 : i === 6;
-      return '<li class="' + (mine ? (won ? "me" : "me x") : "") + '"><span>' + (i < 6 ? i + 1 : "×") + '</span><b style="width:' + Math.max(8, n / maxD * 100) + '%">' + n + "</b></li>";
-    }).join("");
-    end.innerHTML =
-      '<p class="dend-t">' + (won ? (guesses.length === 1 ? "Napoprvé! Klobouk dolů." : "Trefa na " + guesses.length + ". pokus!") : "Tentokrát to nevyšlo.") + "</p>" +
-      "<p>Hledané místo: <strong>" + esc(item.n) + "</strong> (" + esc(item.kraj) + ")." + (item.about ? " " + esc(item.about) : "") + "</p>" +
-      '<div class="dshare" data-share></div>' +
-      '<p class="dnext">Další ' + esc(D.unit) + ' za <strong data-el="cd"></strong>.' + (day !== today ? ' <a href="' + location.pathname + '">Zpět na dnešní</a>' : "") + "</p>" +
-      '<div class="dmore" data-more hidden><p class="dsub">Nechce se ti čekat? Zkus další dnešní hru</p><p class="dmore-l"></p></div>' +
-      '<div class="dapp" data-app hidden><p>Nebo hraj hned dál v aplikaci <strong>Hejtman</strong>: Denní výzva s žebříčkem a souboje o kraje proti přátelům.</p></div>' +
-      '<dl class="dstats"><div><dt>Odehráno</dt><dd>' + stats.played + "</dd></div><div><dt>Výhry</dt><dd>" + (stats.played ? Math.round(stats.wins / stats.played * 100) : 0) + ' %</dd></div><div><dt>Série</dt><dd>' + stats.streak + "</dd></div><div><dt>Nejdelší</dt><dd>" + stats.best + "</dd></div></dl>" +
-      '<p class="dsub">Na kolik pokusů hádáš</p><ol class="dbars">' + bars + "</ol>";
-    // Odkazy na další denní hry (ze seznamu dole na stránce) a tlačítka obchodů (web.js je už označil kampaní).
-    var more = end.querySelector("[data-more]"), ml = more.querySelector(".dmore-l");
-    document.querySelectorAll("ul.more a").forEach(function (a) {
-      if (ml.children.length >= 3) return;
-      var c = a.cloneNode(true), sl = (a.getAttribute("href") || "").replace(/^\/|\/$/g, "");
-      try { // už dnes dohraná hra dostane fajfku
-        var g = JSON.parse(localStorage.getItem("hejtman:" + sl + ":den-" + today) || "[]");
-        if (g.length && (g[g.length - 1][2] <= RADIUS || g.length >= MAXT)) c.textContent += " ✓";
-      } catch (e) { /* bez uloženého stavu */ }
-      ml.appendChild(c);
+    // Sdílený text je zároveň výzva: odkaz nese výsledek, příjemce uvidí, co má překonat.
+    var text = "Hejtman · " + D.name + " #" + day + "\n" + squares + " " + (won ? n : "X") + "/" + MAXT + "\n" +
+      (won ? (n === 1 ? "Vyrovnáš to?" : "Dáš to líp?") : "Nejblíž " + fmtKm(best) + " km. Dáš to ty?");
+    var url = D.url + "vyzva/" + (won ? n : "x") + "/?v=" + day + "." + myDigits();
+
+    var duel = "";
+    if (rival) {
+      var mine = won ? n : 7, their = rivalScore(), dt, dc;
+      if (mine < their) { dc = "win"; dt = their === 7 ? "Souboj je tvůj. Soupeř místo nenašel, ty máš " + mine + "/6." : "Souboj je tvůj: " + mine + "/6 proti " + their + "/6."; }
+      else if (mine === their) { dc = "tie"; dt = mine === 7 ? "Remíza. Místo nenašel nikdo z vás." : "Remíza: oba " + mine + "/6."; }
+      else { dc = "loss"; dt = mine === 7 ? "Souboj vyhrál soupeř, trefil na " + their + ". pokus." : "Souboj vyhrál soupeř: " + their + "/6 proti tvým " + mine + "/6."; }
+      duel = '<p class="dduel ' + dc + '">' + dt + " Pošli výsledek zpátky.</p>";
+    }
+
+    // Čtyřboj: čtyři denní hry dohromady. Trefa napoprvé je za 6 bodů, každý další pokus o bod míň.
+    var cDone = 0, cPts = 0, chips = "";
+    (D.hry || []).forEach(function (h) {
+      var st = dayState(h[0], today);
+      if (st) { cDone++; cPts += st.won ? 7 - st.n : 0; }
+      if (!st) chips += '<a href="/' + h[0] + '/">' + esc(h[1]) + "</a>";
     });
-    more.hidden = !ml.children.length;
-    ready(function () {
+    var cAll = (D.hry || []).length;
+    var ctyr = cDone >= cAll
+      ? '<p class="dctyr-t">Čtyřboj je hotový: <strong>' + cPts + " z " + cAll * 6 + ' bodů</strong>. <a href="/denni-hry/#ctyrboj">Sdílet čtyřboj</a></p>'
+      : '<p class="dctyr-t">Dnešní čtyřboj: ' + cDone + " ze " + cAll + " her, zatím <strong>" + cPts + (cPts === 1 ? " bod" : cPts >= 2 && cPts <= 4 ? " body" : " bodů") + "</strong>. Zbývá:</p>";
+
+    var maxD = Math.max.apply(null, stats.dist.concat([1]));
+    var bars = stats.dist.map(function (c, i) {
+      var mine = won ? i === n - 1 : i === 6;
+      return '<li class="' + (mine ? (won ? "me" : "me x") : "") + '"><span>' + (i < 6 ? i + 1 : "×") + '</span><b style="width:' + Math.max(8, c / maxD * 100) + '%">' + c + "</b></li>";
+    }).join("");
+    var end = q(".dend");
+    end.innerHTML =
+      '<div class="dres">' + seal(won ? n : "×", (won ? "" : "lost") + (fresh ? " stamp" : "")) +
+        '<div><p class="dend-t">' + (won ? (n === 1 ? "Napoprvé!" : "Trefa na " + n + ". pokus") : "Tentokrát to nevyšlo") + "</p>" +
+        '<p class="dres-p">' + esc(item.n) + ", " + esc(item.kraj) + "</p></div></div>" +
+      duel +
+      '<div class="dshare" data-share></div>' +
+      (day === today
+        ? '<div class="dstreak"><p class="dstreak-t">' + (stats.streak > 0 ? "Série: <strong>" + dny(stats.streak) + "</strong> v řadě" : "Dnes bez trefy, série začíná zítra znovu.") + "</p>" + weekRow() + "</div>" +
+          '<div class="dctyr">' + ctyr + (cDone < cAll ? '<p class="dmore-l">' + chips + "</p>" : "") + "</div>" +
+          '<p class="dnext">Další ' + esc(D.unit) + ' za <strong data-el="cd"></strong>.</p>'
+        : '<p class="dnext">Tohle je starší kolo. <a href="' + location.pathname + '">Zahraj si dnešní</a></p>') +
+      '<div class="dapp" data-app hidden><p>Nechce se ti čekat do zítřka? V aplikaci <strong>Hejtman</strong> hraješ dál hned: Denní výzva s žebříčkem a souboje o kraje proti přátelům.</p></div>' +
+      '<details class="dstat"><summary>Statistiky</summary>' +
+        '<dl class="dstats"><div><dt>Odehráno</dt><dd>' + stats.played + "</dd></div><div><dt>Výhry</dt><dd>" + (stats.played ? Math.round(stats.wins / stats.played * 100) : 0) + ' %</dd></div><div><dt>Série</dt><dd>' + stats.streak + "</dd></div><div><dt>Nejdelší</dt><dd>" + stats.best + "</dd></div></dl>" +
+        '<p class="dsub">Na kolik pokusů hádáš</p><ol class="dbars">' + bars + "</ol></details>";
+    ready(function () { // tlačítka obchodů už web.js označil kampaní
       var st = document.querySelector(".kviz-cta .stores"), app = end.querySelector("[data-app]");
       if (st && app) { app.appendChild(st.cloneNode(true)); app.hidden = false; }
     });
     end.hidden = false;
-    shareBox(end.querySelector("[data-share]"), text, url, D.slug);
+    shareBox(end.querySelector("[data-share]"), text, url, D.slug, { share: "Vyzvat kamarády", copy: "Zkopírovat výzvu" });
     tickCountdown();
     if (fresh) end.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
@@ -356,7 +440,7 @@
   }
 
   if (D.ask.indexOf("{n}") >= 0) q(".dask").innerHTML = esc(D.ask).replace("{n}", "<strong>" + esc(item.n) + "</strong>");
-  q(".dnum").textContent = "#" + day + (day === today ? "" : " (archiv)");
+  q(".dnum").textContent = "Kolo " + day + (day === today ? "" : " (archiv)");
   root.hidden = false;
   var ns = document.getElementById("denni-noscript"); if (ns) ns.hidden = true;
   setupPic(); applyVB(); render(false);

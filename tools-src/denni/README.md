@@ -12,7 +12,7 @@ Stránky `/denni-hry/`, `/denni-mapa/`, `/kde-to-je/`, `/erb-dne/`, `/ze-vzduchu
 3. `python3 -I tools-src/denni/build.py` vyrobí stránky a vypíše, co vynechal a proč
    (bez souřadnic, bez obrázku, nevolná licence, neznámý autor).
 4. `python3 -I kviz-src/build.py` přegeneruje rozcestník kvízů a `sitemap.xml`.
-5. `node kviz-src/og.cjs` vyrobí obrázky pro sdílení (jen když přibude stránka).
+5. `node kviz-src/og.cjs` vyrobí obrázky pro sdílení (jen když přibude stránka) a 28 náhledů výzev.
 
 ## Jak to funguje
 
@@ -30,3 +30,17 @@ Stránky `/denni-hry/`, `/denni-mapa/`, `/kde-to-je/`, `/erb-dne/`, `/ze-vzduchu
   (například „pohled z hradu“ ukazuje okolí, ne hrad).
 - Na telefonu se značky na mapě kreslí v pixelech obrazovky (`draw` v `denni.js`), výpis tipů se během hry schová
   a slepá mapa Evropy se dá přiblížit (`klik-mapa.js`). Po úpravách vždy zkus hru i v šířce 390 px.
+
+## Výzva, oblouk a čtyřboj
+
+- **Oblouk na mapě:** po špatném tipu se nakreslí osmina kruhu ve vzdálenosti tipu a v oznámeném směru. Hledané místo
+  leží vždy na něm. Poslední oblouk je výrazný, starší zeslábnou. Hra je tím lehčí (většina lidí dohraje do čtyř pokusů);
+  kdyby to bylo moc, stačí v `draw()` v `denni.js` oblouky vypnout.
+- **Výzva:** sdílený odkaz je `/<hra>/vyzva/<výsledek>/?v=<den>.<barvy tipů>` (barvy 1 zelená až 4 červená).
+  Stránky `/vyzva/1…6,x/` vyrábí `vyzva_pages()`; mají jen vlastní náhled (obrázek s pečetí) a přesměrují do hry.
+  Hra z `?v=` ukáže „Máš výzvu“ a po dohrání verdikt souboje. Odkaz nenese jméno, souřadnice ani odpověď.
+  Výzva se pamatuje v `hejtman:<hra>:vyzva-<den>`. Vlastní odkaz (stejné barvy) výzvu nespustí.
+- **Denní čtyřboj:** čtyři hry dohromady, trefa napoprvé 6 bodů, každý další pokus o bod míň, nejvýš 24.
+  Stav a sdílení jsou na `/denni-hry/` (`assets/js/denni-hub.js`), konec každé hry nabídne zbývající hry.
+- **Konec hry:** pečeť s číslem pokusu, výzva jako hlavní tlačítko, série s řádkem týdne, čtyřboj, odpočet,
+  aplikace, statistiky rozbalovací. Kdo už hrál (`body.d-back`), nemá na telefonu úvodní odstavec.
