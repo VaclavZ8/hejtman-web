@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nahlásit chybu nebo přání · Hejtman</title>
+<meta name="description" content="Narazili jste ve hře Hejtman na chybu, nebo vám něco chybí? Napište nám to. Každé hlášení čteme.">
+<link rel="canonical" href="https://hejtman.eu/nahlasit-chybu/">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#022419">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Hejtman">
+<meta property="og:title" content="Nahlásit chybu nebo přání · Hejtman">
+<meta property="og:description" content="Narazili jste na chybu, nebo vám něco chybí? Napište nám to.">
+<meta property="og:url" content="https://hejtman.eu/nahlasit-chybu/">
+<meta property="og:image" content="https://hejtman.eu/assets/img/og.jpg">
+<link rel="preload" as="image" href="/assets/img/hlaseni/pisarna-720.webp" imagesrcset="/assets/img/hlaseni/pisarna-720.webp 720w, /assets/img/hlaseni/pisarna.webp 1200w" imagesizes="(max-width:860px) 100vw, 820px">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/hlaseni.css">
+</head>
+<body>
+<header class="hl-head">
+  <a href="/"><img class="erb" src="/assets/img/ikona.webp" alt="" width="96" height="96"></a>
+  <h1><a href="/">Hejtman</a></h1>
+  <p class="tag">Věděním dobývej panství</p>
+</header>
+
+<nav>
+  <a href="/podminky/">Podmínky služby</a>
+  <a href="/nakupy/">Nákupy a reklamace</a>
+  <a href="/soukromi/">Ochrana soukromí</a>
+  <a href="/smazani-uctu/">Smazání účtu</a>
+  <a href="/podpora/">Podpora</a>
+</nav>
+
+<div class="wrap">
+<main class="hl">
+
+  <figure class="hl-malba">
+    <img src="/assets/img/hlaseni/pisarna-720.webp" srcset="/assets/img/hlaseni/pisarna-720.webp 720w, /assets/img/hlaseni/pisarna.webp 1200w" sizes="(max-width:860px) 100vw, 820px" alt="Písárna na hradě: otevřená kniha, brk v kalamáři a zapečetěný list" width="1200" height="900">
+    <figcaption>
+      <p class="kicker">Písárna hejtmanství</p>
+      <h2>Nahlásit chybu nebo přání</h2>
+    </figcaption>
+  </figure>
+
+  <p class="hl-lead">Něco ve hře nefunguje, jak má, nebo vám něco chybí? Napište nám to. Každé hlášení čteme a nejčastější přání bereme do dalších verzí.</p>
+  <p class="muted hl-tip">Chybnou otázku nahlásíte nejrychleji přímo ve hře, tlačítkem u otázky. Nákupy, reklamace a osobní údaje řešíme e-mailem, viz <a href="/podpora/">Podpora</a>.</p>
+
+  <form id="hl-form" class="hl-form" novalidate>
+    <fieldset class="hl-kind">
+      <legend>Co nám chcete poslat?</legend>
+      <label class="hl-choice">
+        <input type="radio" name="kind" value="chyba" checked>
+        <span><strong>Chybu</strong><small>Něco nefunguje, padá nebo vypadá špatně</small></span>
+      </label>
+      <label class="hl-choice">
+        <input type="radio" name="kind" value="prani">
+        <span><strong>Přání</strong><small>Nápad, vylepšení, co by se vám líbilo</small></span>
+      </label>
+    </fieldset>
+
+    <div class="hl-field">
+      <label for="hl-area">Kde ve hře?</label>
+      <select id="hl-area" name="area" required>
+        <option value="">Vyberte…</option>
+        <option value="hra">Hra proti botům nebo výuka</option>
+        <option value="soutez">Soutěž</option>
+        <option value="pratele">Hra s přáteli a vlastní sady</option>
+        <option value="denni">Denní výzva</option>
+        <option value="otazky">Otázky a odpovědi</option>
+        <option value="mapa">Mapa, území a hrady</option>
+        <option value="ucet">Účet, přihlášení, rod a erb</option>
+        <option value="nakupy">Zlaťáky, prémium a reklamy</option>
+        <option value="vzhled">Vzhled, zvuk a ovládání</option>
+        <option value="jine">Něco jiného</option>
+      </select>
+      <p class="hl-err" id="hl-area-err" hidden>Vyberte, kde ve hře to je.</p>
+    </div>
+
+    <div class="hl-field">
+      <label for="hl-title" data-chyba="Krátce, co se děje" data-prani="Krátce, co byste si přáli">Krátce, co se děje</label>
+      <input id="hl-title" name="title" type="text" maxlength="120" required autocomplete="off"
+        data-chyba="Například: Po dobytí hradu se zasekne mapa" data-prani="Například: Možnost hrát ve dvou na jednom telefonu"
+        placeholder="Například: Po dobytí hradu se zasekne mapa">
+      <p class="hl-err" id="hl-title-err" hidden>Napište aspoň pár slov.</p>
+    </div>
+
+    <div class="hl-field">
+      <label for="hl-desc" data-chyba="Popis" data-prani="Popis">Popis</label>
+      <p class="hl-hint" id="hl-desc-hint" data-chyba="Co jste čekali a co se stalo místo toho." data-prani="Jak by to mělo fungovat a proč by vám to pomohlo.">Co jste čekali a co se stalo místo toho.</p>
+      <textarea id="hl-desc" name="description" rows="5" maxlength="4000" required aria-describedby="hl-desc-hint"></textarea>
+      <p class="hl-count muted" aria-hidden="true"><span id="hl-desc-count">0</span> / 4000</p>
+      <p class="hl-err" id="hl-desc-err" hidden>Popište to prosím aspoň jednou větou.</p>
+    </div>
+
+    <div class="hl-field" data-only="chyba">
+      <label for="hl-steps">Jak to zopakovat <span class="hl-opt">nepovinné</span></label>
+      <p class="hl-hint" id="hl-steps-hint">Kroky, po kterých se to stane. Třeba: 1. Soutěž, 2. druhé kolo, 3. klepnu na hrad.</p>
+      <textarea id="hl-steps" name="steps" rows="3" maxlength="2000" aria-describedby="hl-steps-hint"></textarea>
+    </div>
+
+    <fieldset class="hl-group" data-only="chyba">
+      <legend>Na čem hrajete <span class="hl-opt">nepovinné, ale moc pomůže</span></legend>
+      <div class="hl-row">
+        <div class="hl-field">
+          <label for="hl-platform">Systém</label>
+          <select id="hl-platform" name="platform">
+            <option value="">Nevím</option>
+            <option value="android">Android</option>
+            <option value="ios">iPhone (iOS)</option>
+            <option value="web">Web v prohlížeči</option>
+            <option value="jine">Jiné</option>
+          </select>
+        </div>
+        <div class="hl-field">
+          <label for="hl-version">Verze hry</label>
+          <input id="hl-version" name="app_version" type="text" maxlength="40" inputmode="decimal" autocomplete="off" placeholder="např. 1.1.1" aria-describedby="hl-version-hint">
+        </div>
+      </div>
+      <p class="hl-hint" id="hl-version-hint">Verzi najdete v Google Play nebo App Store v informacích o aplikaci.</p>
+      <div class="hl-field">
+        <label for="hl-device">Telefon nebo tablet</label>
+        <input id="hl-device" name="device" type="text" maxlength="120" autocomplete="off" placeholder="např. Samsung Galaxy A54, iPhone 13">
+      </div>
+    </fieldset>
+
+    <fieldset class="hl-group">
+      <legend>Kdo píše <span class="hl-opt">nepovinné</span></legend>
+      <div class="hl-field">
+        <label for="hl-house">Název rodu ve hře</label>
+        <input id="hl-house" name="house_name" type="text" maxlength="60" autocomplete="off" aria-describedby="hl-house-hint">
+        <p class="hl-hint" id="hl-house-hint">Podle něj dohledáme váš zápas, když jde o konkrétní hru.</p>
+      </div>
+      <div class="hl-field">
+        <label for="hl-email">E-mail</label>
+        <input id="hl-email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" aria-describedby="hl-email-hint">
+        <p class="hl-hint" id="hl-email-hint">Jen když chcete odpověď nebo vědět, že je to opravené. Nic jiného vám posílat nebudeme.</p>
+        <p class="hl-err" id="hl-email-err" hidden>Tahle adresa nevypadá úplně správně.</p>
+      </div>
+    </fieldset>
+
+    <!-- Past na roboty: člověk pole nevidí ani na něj nedojde tabulátorem -->
+    <div class="hl-trap" aria-hidden="true">
+      <label for="hl-web">Web</label>
+      <input id="hl-web" name="web" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <p class="hl-privacy muted">Odesláním nám předáte to, co jste vyplnili, a technické údaje prohlížeče. Hlášení uchováváme do vyřízení, nejdéle 2 roky. K hlášení neukládáme IP adresu, jen její otisk na 2 dny kvůli ochraně před spamem. Víc v <a href="/soukromi/#udaje">Zásadách ochrany osobních údajů</a>.</p>
+
+    <div class="hl-actions">
+      <button type="submit" class="hl-send" id="hl-send">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-6-8-2Z"/><path d="m12 14 8-10"/></svg>
+        <span>Odeslat hlášení</span>
+      </button>
+      <p class="hl-status" id="hl-status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+
+  <section class="hl-done" id="hl-done" hidden tabindex="-1" aria-labelledby="hl-done-title">
+    <img src="/assets/img/hlaseni/holubnik.webp" alt="" width="200" height="200">
+    <h2 id="hl-done-title">Zpráva odletěla</h2>
+    <p id="hl-done-text">Děkujeme. Hlášení máme a podíváme se na něj.</p>
+    <p class="muted" id="hl-done-mail" hidden>Až bude co říct, ozveme se na váš e-mail.</p>
+    <p class="hl-done-actions">
+      <button type="button" class="hl-again" id="hl-again">Poslat další</button>
+      <a class="hl-back" href="/">Zpět na úvod</a>
+    </p>
+  </section>
+
+  <noscript><p class="box">Formulář potřebuje zapnutý JavaScript. Hlášení můžete poslat i e-mailem na <a href="mailto:vaclav@dyzi.cz?subject=Hl%C3%A1%C5%A1en%C3%AD%20chyby">vaclav@dyzi.cz</a>.</p></noscript>
+
+</main>
+
+<footer>
+  <p class="links"><a href="/">Hejtman</a> <a href="/podminky/">Podmínky služby</a> <a href="/nakupy/">Nákupy a reklamace</a> <a href="/soukromi/">Ochrana soukromí</a> <a href="/smazani-uctu/">Smazání účtu</a> <a href="/podpora/">Podpora</a></p>
+  <p>© 2026 Hejtman · DyZi s.r.o.</p>
+  <p class="ident">Provozovatel: DyZi s.r.o., IČO 21365792 · <a href="/podpora/">Údaje o provozovateli a kontakt</a></p>
+</footer>
+</div>
+<script src="/assets/js/hlaseni.js" defer></script>
+</body>
+</html>
