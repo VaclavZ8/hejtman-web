@@ -9,7 +9,7 @@ const ICON = "data:image/webp;base64," + fs.readFileSync("assets/img/ikona.webp"
 // Malby pod denními hrami (assets/img/denni/): obrázek vpravo pod zeleným závojem.
 const ART = { "denni-hry": "denni-mapa", "denni-mapa": "denni-mapa", "denni-foto": "kde-to-je", "denni-erb": "erb-dne",
   "denni-vzduch": "ze-vzduchu", "kviz-tydne": "kviz-tydne", "slepa-mapa-evropa": "slepa-mapa-evropy", "slepa-mapa-reky": "reky-ceska",
-  "slepa-mapa-kraje": "slepe-mapy", "kviz-ceske-dejiny": "ceske-dejiny", "kviz-zemepis-cesko": "zemepis-cesko",
+  "slepa-mapa-kraje": "slepe-mapy", "slepe-mapy": "slepa-mapa-evropy", "kviz-ceske-dejiny": "ceske-dejiny", "kviz-zemepis-cesko": "zemepis-cesko",
   "kviz-hlavni-mesta-evropy": "hlavni-mesta-evropy", "kviz-vanocni-kviz": "vanocni-kviz" };
 const art = (file) => ART[file] ? "data:image/webp;base64," + fs.readFileSync(`assets/img/denni/${ART[file]}.webp`).toString("base64") : null;
 const items = [
@@ -19,6 +19,7 @@ const items = [
   ["kviz-hlavni-mesta-evropy", "Hlavní města Evropy", "20 otázek · dáš všechny?"],
   ["kviz-vanocni-kviz", "Vánoční kvíz", "15 otázek o českých zvycích"],
   ["slepa-mapa-kraje", "Slepá mapa krajů ČR", "Najdeš všech 14 krajů? Hra na čas"],
+  ["slepe-mapy", "Slepé mapy online", "Kraje Česka · státy Evropy · řeky"],
   ["pro-ucitele", "Hejtman pro učitele", "Kvízy, slepá mapa a vlastní otázky"],
   ["denni-hry", "Denní hry o Česku", "Mapa · fotky · znaky · letecké snímky"],
   ["denni-mapa", "Denní mapa", "Najdeš dnešní místo na mapě Česka?"],
@@ -29,11 +30,14 @@ const items = [
   ["slepa-mapa-evropa", "Slepá mapa Evropy", "Kolik států najdeš na čas?"],
   ["slepa-mapa-reky", "Řeky Česka", "Najdeš Vltavu, Odru i Svitavu?"],
 ];
+// node kviz-src/og.cjs slepe-mapy … vyrobí jen vyjmenované obrázky (bez náhledů výzev). Bez jmen vyrobí všechny.
+const ONLY = process.argv.slice(2);
 (async () => {
   fs.mkdirSync("assets/img/og", { recursive: true });
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
   for (const [file, title, sub] of items) {
+    if (ONLY.length && !ONLY.includes(file)) continue;
     await p.setContent(`<!doctype html><html><head><style>
       @font-face{font-family:G;src:url(${FONT})}
       @font-face{font-family:A;src:url(${A_EXT});unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
@@ -53,7 +57,7 @@ const items = [
   const pts = [];
   for (let i = 0; i < 96; i++) { const a = i / 96 * 2 * Math.PI, r = 29 + 2.2 * Math.cos(a * 12); pts.push((32 + r * Math.cos(a)).toFixed(1) + "," + (32 + r * Math.sin(a)).toFixed(1)); }
   let nv = 0;
-  for (const [slug, name] of [["denni-mapa", "Denní mapa"], ["kde-to-je", "Kde to je?"], ["erb-dne", "Erb dne"], ["ze-vzduchu", "Ze vzduchu"]]) {
+  for (const [slug, name] of ONLY.length ? [] : [["denni-mapa", "Denní mapa"], ["kde-to-je", "Kde to je?"], ["erb-dne", "Erb dne"], ["ze-vzduchu", "Ze vzduchu"]]) {
     for (const r of ["1", "2", "3", "4", "5", "6", "x"]) {
       const lost = r === "x", n = lost ? 6 : +r;
       const head = lost ? "Šest pokusů nestačilo" : r === "1" ? "Trefa napoprvé" : `Trefa na ${r}. pokus`;

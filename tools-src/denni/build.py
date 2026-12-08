@@ -425,7 +425,7 @@ def hub_page():
 def europe_page():
     path = "/slepa-mapa/evropa/"
     eu = geo["europe"]
-    nav, bc = crumbs([("Hejtman", "/"), ("Denní hry", "/denni-hry/"), ("Slepá mapa Evropy", None)])
+    nav, bc = crumbs([("Hejtman", "/"), ("Slepé mapy", "/slepa-mapa/"), ("Slepá mapa Evropy", None)])
     paths = "".join(f'<path class="c{"" if c["target"] else " nt"}" data-id="{c["code"]}" d="{c["d"]}"><title>{E(c["name"]) if not c["target"] else ""}</title></path>' for c in eu["countries"])
     tg = sorted([c for c in eu["countries"] if c["target"]], key=lambda c: c["name"])
     rows = "".join(f"<li>{E(c['name'])}</li>" for c in tg)
@@ -467,7 +467,7 @@ def europe_page():
 
 def rivers_page():
     path = "/slepa-mapa/reky-cr/"
-    nav, bc = crumbs([("Hejtman", "/"), ("Denní hry", "/denni-hry/"), ("Řeky Česka", None)])
+    nav, bc = crumbs([("Hejtman", "/"), ("Slepé mapy", "/slepa-mapa/"), ("Řeky Česka", None)])
     h = kraje["h"]
     kr = "".join(f'<path class="kraj" d="{k["d"]}"/>' for k in kraje["kraje"])
     clip = "".join(f'<path d="{k["d"]}"/>' for k in kraje["kraje"])
@@ -517,9 +517,11 @@ def weekly_page():
     body = f'''{nav}
 <div class="wrap">
 <main>
-  <p class="hra-kicker no-print">Každé pondělí nová sada</p>
-  <h1 class="page-h1 no-print">Kvíz týdne: 10 otázek pro hospodu, třídu i rodinu</h1>
-  <p class="no-print">Deset nových otázek každý týden a rozstřel na konec. Promítni je na plátno nebo televizi, vytiskni týmům listy na odpovědi a moderátorovi klíč. Hodí se do hospodského kvízu, do hodiny dějepisu i na rodinnou oslavu.</p>
+  <div class="intro no-print">
+  <p class="hra-kicker">Každé pondělí nová sada</p>
+  <h1 class="page-h1">Kvíz týdne: 10 otázek pro hospodu, třídu i rodinu</h1>
+  <p>Deset nových otázek každý týden a rozstřel na konec. Promítni je na plátno nebo televizi, vytiskni týmům listy na odpovědi a moderátorovi klíč. Hodí se do hospodského kvízu, do hodiny dějepisu i na rodinnou oslavu.</p>
+  </div>
   <section class="kt" id="kt" aria-live="polite">
     <div class="kt-head no-print"><p class="kt-week" data-el="week">Týden 1 · {E(name)}</p>
       <div class="kt-actions">
