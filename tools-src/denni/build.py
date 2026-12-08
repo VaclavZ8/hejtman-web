@@ -279,8 +279,10 @@ def game_page(mode, its, order):
     body = f'''{nav}
 <div class="wrap wide">
 <main>
+  <div class="intro">
   <h1 class="page-h1">{E(g["h1"])}</h1>
   <p>{E(g["lead"])}</p>
+  </div>
 
   <section class="denni" id="denni" hidden aria-label="{E(g['name'])}">
     <p class="dtop"><span class="dnum"></span>: šest pokusů, trefa do 12 km</p>
@@ -436,8 +438,10 @@ def europe_page():
     body = f'''{nav}
 <div class="wrap wide">
 <main>
+  <div class="intro">
   <h1 class="page-h1">Slepá mapa Evropy: najdi státy na čas</h1>
   <p>Klepni na stát, který je napsaný nad mapou. Druhý omyl ti stát ukáže. Zahraj si patnáct náhodných států, nebo všech {len(tg)} najednou, a pošli čas kamarádům.</p>
+  </div>
   <section class="kmapa" id="kmapa" data-kind="evropa">
     <div class="km-bar"><div class="km-modes" role="group" aria-label="Počet států"></div><div class="km-stat"><span data-el="ok">0</span> · <span data-el="time">0:00</span></div></div>
     <p class="km-prompt" data-el="prompt" aria-live="polite">Klepni na <strong>Spustit</strong>.</p>
@@ -477,8 +481,10 @@ def rivers_page():
     body = f'''{nav}
 <div class="wrap wide">
 <main>
+  <div class="intro">
   <h1 class="page-h1">Slepá mapa řek Česka</h1>
   <p>Klepni na řeku, která je napsaná nad mapou. Na mapě je {len(names)} hlavních řek: {", ".join(names)}. Druhý omyl ti řeku ukáže.</p>
+  </div>
   <section class="kmapa" id="kmapa" data-kind="reky">
     <div class="km-bar"><div class="km-modes" role="group" aria-label="Režim"></div><div class="km-stat"><span data-el="ok">0</span> · <span data-el="time">0:00</span></div></div>
     <p class="km-prompt" data-el="prompt" aria-live="polite">Klepni na <strong>Spustit</strong>.</p>

@@ -24,8 +24,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hejtman", "item": "https://hejtman.eu/"}, {"@type": "ListItem", "position": 2, "name": "Denní hry", "item": "https://hejtman.eu/denni-hry/"}, {"@type": "ListItem", "position": 3, "name": "Erb dne"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Game", "name": "Erb dne", "url": "https://hejtman.eu/erb-dne/", "description": "Denní hra s heraldikou: poznej české město podle jeho znaku a najdi ho na mapě. Po každém omylu přibude nápověda. Zdarma, bez registrace.", "inLanguage": "cs", "isAccessibleForFree": true, "genre": "Vědomostní hra", "numberOfPlayers": {"@type": "QuantitativeValue", "value": 1}, "publisher": {"@type": "Organization", "name": "DyZi s.r.o.", "url": "https://hejtman.eu"}}</script>
 </head>
-<body>
-<header class="hdr-art" style="--hdr:url(/assets/img/denni/erb-dne.webp)">
+<body class="art" style="--art:url(/assets/img/denni/erb-dne.webp)">
+<header>
   <a href="/"><img class="erb" src="/assets/img/ikona.webp" alt="" width="96" height="96"></a>
   <p class="h1-site"><a href="/">Hejtman</a></p>
   <p class="tag">Věděním dobývej panství</p>
@@ -33,8 +33,10 @@
 <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Hejtman</a> <span aria-hidden="true">›</span> <a href="/denni-hry/">Denní hry</a> <span aria-hidden="true">›</span> <span aria-current="page">Erb dne</span></nav>
 <div class="wrap wide">
 <main>
+  <div class="intro">
   <h1 class="page-h1">Erb dne: čí je to znak?</h1>
   <p>Každý den znak jednoho českého města. Najdi město na mapě. Po každém omylu přibude nápověda: kraj, první písmeno a nakonec část názvu. Máš šest pokusů.</p>
+  </div>
 
   <section class="denni" id="denni" hidden aria-label="Erb dne">
     <p class="dtop"><span class="dnum"></span>: šest pokusů, trefa do 12 km</p>

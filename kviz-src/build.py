@@ -19,7 +19,7 @@ L = "ABCD"
 
 
 def head(title, desc, path, og_title, og_desc, og_img, ld, og_type="website", hdr=None):
-    """hdr: cesta k malbě pod hlavičkou (assets/img/denni/), nebo None."""
+    """hdr: malba stránky (assets/img/denni/): v hlavičce, u her na počítači v kartě vedle nadpisu. None = bez malby."""
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     return f'''<!DOCTYPE html>
 <html lang="cs">
@@ -45,8 +45,8 @@ def head(title, desc, path, og_title, og_desc, og_img, ld, og_type="website", hd
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/site.css">
 {lds}</head>
-<body>
-<header{f' class="hdr-art" style="--hdr:url({hdr})"' if hdr else ""}>
+<body{f' class="art" style="--art:url({hdr})"' if hdr else ""}>
+<header>
   <a href="/"><img class="erb" src="/assets/img/ikona.webp" alt="" width="96" height="96"></a>
   <p class="h1-site"><a href="/">Hejtman</a></p>
   <p class="tag">Věděním dobývej panství</p>
