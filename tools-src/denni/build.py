@@ -325,7 +325,8 @@ def game_page(mode, its, order):
 <script src="/assets/js/denni.js" defer></script>
 '''
     write(path.strip("/") + "/index.html", head(g["title"], g["desc"], path, g["og"][0] + " · Hejtman", g["og"][1],
-                                                 f"/assets/img/og/denni-{mode}.jpg", [bc, ld]) + body + FOOT + "</body>\n</html>\n")
+                                                 f"/assets/img/og/denni-{mode}.jpg", [bc, ld],
+                                                 hdr=f"/assets/img/denni/{path.strip('/')}.webp") + body + FOOT + "</body>\n</html>\n")
 
 
 VYZVA = ["1", "2", "3", "4", "5", "6", "x"]
@@ -384,7 +385,7 @@ def hub_page():
              ("/slepa-mapa/evropa/", "Slepá mapa Evropy", "Najdi státy Evropy na čas", "hra na mapě"),
              ("/slepa-mapa/reky-cr/", "Řeky Česka", "Vltava, Odra, Morava a další", "hra na mapě"),
              ("/slepa-mapa/kraje-cr/", "Slepá mapa krajů ČR", "Všech 14 krajů na čas", "hra na mapě")]
-    dl = "".join(f'<li><a href="{p}" data-slug="{p.strip("/")}"><span class="card-t">{E(t)}</span><span class="card-d">{E(d)}</span><span class="card-n" data-el="stav">Hrát dnešní kolo</span></a></li>' for p, t, d in daily)
+    dl = "".join(f'<li><a href="{p}" data-slug="{p.strip("/")}"><img class="card-img" src="/assets/img/denni/{p.strip("/")}-k.webp" alt="" width="640" height="360" loading="lazy"><span class="card-t">{E(t)}</span><span class="card-d">{E(d)}</span><span class="card-n" data-el="stav">Hrát dnešní kolo</span></a></li>' for p, t, d in daily)
     ol = "".join(f'<li><a href="{p}"><span class="card-t">{E(t)}</span><span class="card-d">{E(d)}</span><span class="card-n">{E(n)}</span></a></li>' for p, t, d, n in other)
     cards = [(p, t) for p, t, _ in daily] + [(p, t) for p, t, _, _ in other]
     il = {"@context": "https://schema.org", "@type": "ItemList", "name": "Denní hry o Česku", "itemListElement": [
@@ -457,7 +458,7 @@ def europe_page():
 '''
     write("slepa-mapa/evropa/index.html", head("Slepá mapa Evropy online: státy Evropy na čas · Hejtman",
           "Slepá mapa Evropy zdarma: procvič si státy Evropy, hraj na čas 15 náhodných nebo všechny státy a pošli výsledek kamarádům.",
-          path, "Slepá mapa Evropy", "Kolik států Evropy najdeš na čas?", "/assets/img/og/slepa-mapa-evropa.jpg", [bc, ld]) + body + FOOT + "</body>\n</html>\n")
+          path, "Slepá mapa Evropy", "Kolik států Evropy najdeš na čas?", "/assets/img/og/slepa-mapa-evropa.jpg", [bc, ld], hdr="/assets/img/denni/slepe-mapy.webp") + body + FOOT + "</body>\n</html>\n")
 
 
 def rivers_page():
@@ -496,7 +497,7 @@ def rivers_page():
 '''
     write("slepa-mapa/reky-cr/index.html", head("Slepá mapa řek Česka online · Hejtman",
           "Slepá mapa řek České republiky zdarma: najdi Vltavu, Labe, Odru, Moravu a další řeky na čas. Procvičování zeměpisu online.",
-          path, "Řeky Česka na slepé mapě", "Najdeš Vltavu, Odru i Svitavu?", "/assets/img/og/slepa-mapa-reky.jpg", [bc, ld]) + body + FOOT + "</body>\n</html>\n")
+          path, "Řeky Česka na slepé mapě", "Najdeš Vltavu, Odru i Svitavu?", "/assets/img/og/slepa-mapa-reky.jpg", [bc, ld], hdr="/assets/img/denni/slepe-mapy.webp") + body + FOOT + "</body>\n</html>\n")
 
 
 def weekly_page():
@@ -547,7 +548,7 @@ def weekly_page():
 '''
     write("kviz-tydne/index.html", head("Kvíz týdne: 10 otázek pro hospodský kvíz zdarma · Hejtman",
           "Kvíz týdne zdarma: každé pondělí 10 nových otázek o Česku s rozstřelem. Promítání pro moderátora, listy k vytištění a klíč s odpověďmi.",
-          path, "Kvíz týdne", "10 nových otázek každé pondělí. Promítni, vytiskni, hraj.", "/assets/img/og/kviz-tydne.jpg", [bc, ld]) + body + FOOT + "</body>\n</html>\n")
+          path, "Kvíz týdne", "10 nových otázek každé pondělí. Promítni, vytiskni, hraj.", "/assets/img/og/kviz-tydne.jpg", [bc, ld], hdr="/assets/img/denni/kviz-tydne.webp") + body + FOOT + "</body>\n</html>\n")
 
 
 def main():

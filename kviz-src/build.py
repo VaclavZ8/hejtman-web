@@ -18,7 +18,8 @@ E = html.escape
 L = "ABCD"
 
 
-def head(title, desc, path, og_title, og_desc, og_img, ld, og_type="website"):
+def head(title, desc, path, og_title, og_desc, og_img, ld, og_type="website", hdr=None):
+    """hdr: cesta k malbě pod hlavičkou (assets/img/denni/), nebo None."""
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     return f'''<!DOCTYPE html>
 <html lang="cs">
@@ -45,7 +46,7 @@ def head(title, desc, path, og_title, og_desc, og_img, ld, og_type="website"):
 <link rel="stylesheet" href="/assets/site.css">
 {lds}</head>
 <body>
-<header>
+<header{f' class="hdr-art" style="--hdr:url({hdr})"' if hdr else ""}>
   <a href="/"><img class="erb" src="/assets/img/ikona.webp" alt="" width="96" height="96"></a>
   <p class="h1-site"><a href="/">Hejtman</a></p>
   <p class="tag">Věděním dobývej panství</p>
@@ -247,7 +248,7 @@ def map_page():
     write("slepa-mapa/kraje-cr/index.html", head("Slepá mapa krajů ČR: online hra i k vytištění · Hejtman",
           "Slepá mapa krajů České republiky zdarma: interaktivní procvičování krajů a krajských měst na čas a slepá mapa k vytištění jako pracovní list s klíčem.",
           path, "Slepá mapa krajů ČR: najdeš všech 14?", "Online hra na čas i pracovní list k vytištění.",
-          "/assets/img/og/slepa-mapa-kraje.jpg", [bc, game_ld]) + body + FOOT + "</body>\n</html>\n")
+          "/assets/img/og/slepa-mapa-kraje.jpg", [bc, game_ld], hdr="/assets/img/denni/slepe-mapy.webp") + body + FOOT + "</body>\n</html>\n")
 
 
 def teachers_page():

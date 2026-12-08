@@ -44,3 +44,9 @@ Stránky `/denni-hry/`, `/denni-mapa/`, `/kde-to-je/`, `/erb-dne/`, `/ze-vzduchu
   Stav a sdílení jsou na `/denni-hry/` (`assets/js/denni-hub.js`), konec každé hry nabídne zbývající hry.
 - **Konec hry:** pečeť s číslem pokusu, výzva jako hlavní tlačítko, série s řádkem týdne, čtyřboj, odpočet,
   aplikace, statistiky rozbalovací. Kdo už hrál (`body.d-back`), nemá na telefonu úvodní odstavec.
+
+## Malby
+
+Malby pod hlavičkami her a na kartách čtyřboje jsou v `assets/img/denni/` (`<hra>.webp` 1600 × 900 do hlavičky,
+`<hra>-k.webp` 640 × 360 na kartu). Pocházejí ze sady ilustrací v repu hejtman (`assets/illustrations-2026-12-08`).
+Hlavičku zapne parametr `hdr` ve funkci `head()`, obrázky pro sdílení je berou podle mapy `ART` v `kviz-src/og.cjs`.

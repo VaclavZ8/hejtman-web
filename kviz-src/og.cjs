@@ -6,6 +6,11 @@ const FONT = "data:font/woff2;base64," + fs.readFileSync("assets/fonts/grenze-go
 const A_EXT = "data:font/woff2;base64," + fs.readFileSync("assets/fonts/alegreya-latin-ext-400-normal.woff2").toString("base64");
 const A_LAT = "data:font/woff2;base64," + fs.readFileSync("assets/fonts/alegreya-latin-400-normal.woff2").toString("base64");
 const ICON = "data:image/webp;base64," + fs.readFileSync("assets/img/ikona.webp").toString("base64");
+// Malby pod denními hrami (assets/img/denni/): obrázek vpravo pod zeleným závojem.
+const ART = { "denni-hry": "denni-mapa", "denni-mapa": "denni-mapa", "denni-foto": "kde-to-je", "denni-erb": "erb-dne",
+  "denni-vzduch": "ze-vzduchu", "kviz-tydne": "kviz-tydne", "slepa-mapa-evropa": "slepe-mapy", "slepa-mapa-reky": "slepe-mapy",
+  "slepa-mapa-kraje": "slepe-mapy" };
+const art = (file) => ART[file] ? "data:image/webp;base64," + fs.readFileSync(`assets/img/denni/${ART[file]}.webp`).toString("base64") : null;
 const items = [
   ["kviz", "Kvízy zdarma", "Dějepis · zeměpis · slepá mapa"],
   ["kviz-ceske-dejiny", "Kvíz z českých dějin", "20 otázek · od Přemyslovců po rok 1993"],
@@ -32,7 +37,7 @@ const items = [
       @font-face{font-family:G;src:url(${FONT})}
       @font-face{font-family:A;src:url(${A_EXT});unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F}
       @font-face{font-family:A;src:url(${A_LAT});unicode-range:U+0000-00FF,U+2000-206F}
-      body{margin:0;width:1200px;height:630px;background:radial-gradient(circle at 75% 40%,#0d3b2e,#022419 70%);font-family:A,Georgia,serif;color:#F5EFDD;display:flex;align-items:center;}
+      body{margin:0;width:1200px;height:630px;background:${art(file) ? `linear-gradient(90deg,rgba(2,36,25,.97) 0%,rgba(2,36,25,.9) 38%,rgba(2,36,25,.45) 75%,rgba(2,36,25,.25) 100%),url(${art(file)}) 70% 45%/cover` : "radial-gradient(circle at 75% 40%,#0d3b2e,#022419 70%)"};font-family:A,Georgia,serif;color:#F5EFDD;display:flex;align-items:center;}
       .in{padding:0 80px;display:flex;gap:56px;align-items:center}
       img{width:220px;height:220px;border-radius:22%;box-shadow:0 20px 50px rgba(0,0,0,.5)}
       h1{font-family:G,Georgia,serif;font-size:84px;line-height:1;margin:0 0 18px;color:#F5EFDD}
