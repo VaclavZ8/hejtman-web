@@ -49,6 +49,7 @@ Stránky `/denni-hry/`, `/denni-mapa/`, `/kde-to-je/`, `/erb-dne/`, `/ze-vzduchu
 
 Malby her jsou v `assets/img/denni/` (`<hra>.webp` 1600 × 900, `<hra>-k.webp` 640 × 360 na kartu čtyřboje).
 Pocházejí ze sady ilustrací v repu hejtman (`assets/illustrations-2026-12-08`). Parametr `hdr` ve funkci `head()`
-dá `<body class="art">` s proměnnou `--art`: u her a slepých map je malba na telefonu vpravo v úzké hlavičce
-a na počítači v kartě vedle nadpisu (`<div class="intro">`), u ostatních stránek ve vysoké hlavičce.
+dá `<body class="art">` s proměnnou `--art`: u her a slepých map (včetně krajů) stojí malba v kartě u nadpisu
+(`<div class="intro">`), na telefonu jako pruh nad nadpisem a od 760 px vpravo vedle něj, a rozpouští se do pergamenu.
+Hlavička her je čistá. U Kvízu týdne je malba ve vysoké hlavičce. Při tisku pracovního listu se malba netiskne.
 Obrázky pro sdílení je berou podle mapy `ART` v `kviz-src/og.cjs`.

@@ -201,8 +201,10 @@ def map_page():
     body = f'''{nav}
 <div class="wrap wide">
 <main>
+  <div class="intro">
   <h1 class="page-h1">Slepá mapa krajů ČR: online hra i k vytištění</h1>
   <p class="no-print">Česko má 14 krajů: 13 krajů a hlavní město Prahu. Klikni na správný kraj, zkus to na čas a pošli výsledek kamarádům. Slepou mapu s čísly si můžeš také vytisknout jako pracovní list.</p>
+  </div>
 
   <section class="mapa-hra" id="mapa-hra" aria-live="polite">
     <div class="mh-bar no-print">

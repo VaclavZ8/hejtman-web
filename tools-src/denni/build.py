@@ -410,7 +410,7 @@ def hub_page():
   </section>
 
   <h2>Další hry</h2>
-  <ul class="cards">{ol}</ul>
+  <ul class="cards duo">{ol}</ul>
 {stores("denni-hry", "Chceš víc než jedno kolo denně? V aplikaci <strong>Hejtman</strong> dobýváš kraje věděním proti přátelům, počítači i živým soupeřům.")}
 </main>
 </div>

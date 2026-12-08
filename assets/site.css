@@ -321,6 +321,7 @@ header .h1-site a{color:var(--cream); text-decoration:none;}
 .crumbs{max-width:860px; margin:16px auto 0; padding:0 20px; font-size:14px; color:var(--inkSoft);}
 .crumbs a{color:var(--forest);}
 .wrap.wide{max-width:1040px;}
+body:has(.wrap.wide) .crumbs{max-width:1040px;}
 .cta-small{margin:14px 0 0 !important;}
 .btn{display:inline-block; font:inherit; font-weight:700; font-size:17px; padding:12px 22px; border-radius:12px; border:0; cursor:pointer;
   background:var(--forest); color:var(--cream); margin:6px 6px 0 0;}
@@ -594,10 +595,10 @@ body.kt-on{overflow:hidden;}
 
 /* ---------- Denní hry: oblouk, výzva, výsledek s pečetí, čtyřboj ---------- */
 /* Na stránkách her je hlavička jen úzký pruh, ať je hra hned nahoře (telefon i počítač). */
-body:has(.denni,.kmapa,.ctyr) > header{padding:10px 16px; display:flex; align-items:center; justify-content:center; gap:10px;}
-body:has(.denni,.kmapa,.ctyr) > header .erb{width:36px; height:36px; margin:0;}
-body:has(.denni,.kmapa,.ctyr) > header .h1-site{font-size:28px;}
-body:has(.denni,.kmapa,.ctyr) > header .tag{display:none;}
+body:has(.denni,.kmapa,.ctyr,.mapa-hra) > header{padding:10px 16px; display:flex; align-items:center; justify-content:center; gap:10px;}
+body:has(.denni,.kmapa,.ctyr,.mapa-hra) > header .erb{width:36px; height:36px; margin:0;}
+body:has(.denni,.kmapa,.ctyr,.mapa-hra) > header .h1-site{font-size:28px;}
+body:has(.denni,.kmapa,.ctyr,.mapa-hra) > header .tag{display:none;}
 
 /* Oblouk: hledané místo leží ve vzdálenosti tipu a v oznámeném směru. Poslední oblouk je výrazný, starší ustoupí. */
 .dmapa .arc{fill:none; stroke-width:4; stroke-linecap:round; vector-effect:non-scaling-stroke; opacity:.22; pointer-events:none;}
@@ -692,18 +693,32 @@ main > .dvyzva, .intro > .dvyzva{margin:0 0 14px;}
 @media (max-width:820px){ body.d-back:has(.denni) .page-h1 + p{display:none;} }
 
 /* Malby ilustrací (assets/img/denni/): body.art nese --art. Kvíz týdne má malbu ve vysoké hlavičce.
-   U her (úzká hlavička) na telefonu vykukuje malba vpravo v hlavičce, na počítači stojí v kartě vedle nadpisu. */
-body.art > header{background:linear-gradient(90deg,rgba(2,36,25,.95) 0%,rgba(2,36,25,.8) 42%,rgba(2,36,25,.45) 100%),var(--art) 70% 40%/cover no-repeat,var(--deep);}
-body.art:has(.denni,.kmapa) > header{background:linear-gradient(90deg,var(--deep) 0,var(--deep) calc(100% - 210px),rgba(2,36,25,.6) calc(100% - 110px),rgba(2,36,25,.2) 100%),var(--art) right 42%/auto 240% no-repeat,var(--deep);}
+   U her (úzká hlavička) stojí malba v kartě u nadpisu: na telefonu jako pruh nad nadpisem, na počítači vpravo vedle něj.
+   V obou případech se rozpouští do pergamenu, hlavička zůstává čistá. */
+body.art > header{background:linear-gradient(90deg,rgba(2,36,25,.95) 0%,rgba(2,36,25,.8) 42%,rgba(2,36,25,.45) 100%),var(--art) 70% 26%/cover no-repeat,var(--deep);}
+body.art:has(.denni,.kmapa,.mapa-hra) > header{background:var(--deep);}
+body.art .intro{position:relative; margin:-30px -34px 0; padding:0 34px; border-radius:15px 15px 0 0; overflow:hidden;}
+body.art .intro::before{content:""; display:block; height:136px; margin:0 -34px -34px; pointer-events:none;
+  background:linear-gradient(0deg,var(--surface) 0,rgba(255,252,245,.78) 20%,rgba(255,252,245,0) 60%),
+    var(--art) right 36%/125% auto no-repeat;}
+body.art .intro > *{position:relative;}
+@media (max-width:600px){
+  body.art .intro{margin:-24px -18px 0; padding:0 18px;}
+  body.art .intro::before{height:100px; margin:0 -18px -34px; background-size:auto,140% auto;}
+  body.art:has(.intro) .crumbs{margin-top:12px;}
+  body.art:has(.intro) main{margin-top:12px;}
+}
 @media (min-width:760px){
-  body.art:has(.denni,.kmapa) > header{background:var(--deep);}
   /* Úvod (nadpis a odstavec) dostane malbu vpravo; vysoká je přesně jako úvod a rozpouští se doleva a dolů. */
-  body.art .intro{position:relative; margin:-30px -34px 0; padding:30px 34px 4px; border-radius:15px 15px 0 0; overflow:hidden;}
-  body.art .intro::before{content:""; position:absolute; top:0; right:0; bottom:0; width:min(480px,46%); pointer-events:none;
+  body.art .intro{padding:30px 34px 4px;}
+  body.art .intro::before{position:absolute; top:0; right:0; bottom:0; width:min(480px,46%); height:auto; margin:0;
     background:linear-gradient(90deg,var(--surface) 0,rgba(255,252,245,.82) 22%,rgba(255,252,245,.2) 62%,rgba(255,252,245,0) 100%),
       linear-gradient(0deg,var(--surface) 0,rgba(255,252,245,0) 38%),
       var(--art) center 45%/cover no-repeat;}
-  body.art .intro > *{position:relative; max-width:max(58%,calc(100% - 330px));}
+  body.art .intro > *{max-width:max(58%,calc(100% - 330px));}
 }
+@media print{ body.art .intro{margin:0; padding:0; overflow:visible;} body.art .intro::before{display:none;} body.art .intro > *{max-width:none;} }
+/* Čtyři karty „Další hry“: dvě a dvě, ať jedna nezůstane sama na řádku. */
+@media (min-width:620px){ .cards.duo{grid-template-columns:repeat(2,minmax(0,1fr));} }
 .cards a:has(.card-img){overflow:hidden; padding-top:0;}
 .card-img{display:block; width:calc(100% + 36px); max-width:none; height:auto; aspect-ratio:16/9; object-fit:cover; margin:0 -18px 10px; background:var(--deep);}
