@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.join(ROOT, "kviz-src"))
 import importlib.util  # noqa: E402
 _spec = importlib.util.spec_from_file_location("kvizbuild", os.path.join(ROOT, "kviz-src", "build.py"))
 _kb = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_kb)
-head, crumbs, stores, FOOT, write, E, SITE = _kb.head, _kb.crumbs, _kb.stores, _kb.FOOT, _kb.write, _kb.E, _kb.SITE
+head, crumbs, stores, FOOT, write, E, SITE, card = _kb.head, _kb.crumbs, _kb.stores, _kb.FOOT, _kb.write, _kb.E, _kb.SITE, _kb.card
 sys.path.insert(0, HERE)
 from kviz_tydne import TYDNY  # noqa: E402
 
@@ -388,7 +388,7 @@ def hub_page():
              ("/slepa-mapa/reky-cr/", "Řeky Česka", "Vltava, Odra, Morava a další", "hra na mapě"),
              ("/slepa-mapa/kraje-cr/", "Slepá mapa krajů ČR", "Všech 14 krajů na čas", "hra na mapě")]
     dl = "".join(f'<li><a href="{p}" data-slug="{p.strip("/")}"><img class="card-img" src="/assets/img/denni/{p.strip("/")}-k.webp" alt="" width="640" height="360" loading="lazy"><span class="card-t">{E(t)}</span><span class="card-d">{E(d)}</span><span class="card-n" data-el="stav">Hrát dnešní kolo</span></a></li>' for p, t, d in daily)
-    ol = "".join(f'<li><a href="{p}"><span class="card-t">{E(t)}</span><span class="card-d">{E(d)}</span><span class="card-n">{E(n)}</span></a></li>' for p, t, d, n in other)
+    ol = "".join(card(p, t, d, n) for p, t, d, n in other)
     cards = [(p, t) for p, t, _ in daily] + [(p, t) for p, t, _, _ in other]
     il = {"@context": "https://schema.org", "@type": "ItemList", "name": "Denní hry o Česku", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": SITE + p, "name": t} for i, (p, t) in enumerate(cards)]}
@@ -410,7 +410,7 @@ def hub_page():
   </section>
 
   <h2>Další hry</h2>
-  <ul class="cards duo">{ol}</ul>
+  <ul class="cards pic rows duo">{ol}</ul>
 {stores("denni-hry", "Chceš víc než jedno kolo denně? V aplikaci <strong>Hejtman</strong> dobýváš kraje věděním proti přátelům, počítači i živým soupeřům.")}
 </main>
 </div>
@@ -462,7 +462,7 @@ def europe_page():
 '''
     write("slepa-mapa/evropa/index.html", head("Slepá mapa Evropy online: státy Evropy na čas · Hejtman",
           "Slepá mapa Evropy zdarma: procvič si státy Evropy, hraj na čas 15 náhodných nebo všechny státy a pošli výsledek kamarádům.",
-          path, "Slepá mapa Evropy", "Kolik států Evropy najdeš na čas?", "/assets/img/og/slepa-mapa-evropa.jpg", [bc, ld], hdr="/assets/img/denni/slepe-mapy.webp") + body + FOOT + "</body>\n</html>\n")
+          path, "Slepá mapa Evropy", "Kolik států Evropy najdeš na čas?", "/assets/img/og/slepa-mapa-evropa.jpg", [bc, ld], hdr="/assets/img/denni/slepa-mapa-evropy.webp", hdr_y="52%") + body + FOOT + "</body>\n</html>\n")
 
 
 def rivers_page():
@@ -503,7 +503,7 @@ def rivers_page():
 '''
     write("slepa-mapa/reky-cr/index.html", head("Slepá mapa řek Česka online · Hejtman",
           "Slepá mapa řek České republiky zdarma: najdi Vltavu, Labe, Odru, Moravu a další řeky na čas. Procvičování zeměpisu online.",
-          path, "Řeky Česka na slepé mapě", "Najdeš Vltavu, Odru i Svitavu?", "/assets/img/og/slepa-mapa-reky.jpg", [bc, ld], hdr="/assets/img/denni/slepe-mapy.webp") + body + FOOT + "</body>\n</html>\n")
+          path, "Řeky Česka na slepé mapě", "Najdeš Vltavu, Odru i Svitavu?", "/assets/img/og/slepa-mapa-reky.jpg", [bc, ld], hdr="/assets/img/denni/reky-ceska.webp", hdr_y="58%") + body + FOOT + "</body>\n</html>\n")
 
 
 def weekly_page():
@@ -554,7 +554,7 @@ def weekly_page():
 '''
     write("kviz-tydne/index.html", head("Kvíz týdne: 10 otázek pro hospodský kvíz zdarma · Hejtman",
           "Kvíz týdne zdarma: každé pondělí 10 nových otázek o Česku s rozstřelem. Promítání pro moderátora, listy k vytištění a klíč s odpověďmi.",
-          path, "Kvíz týdne", "10 nových otázek každé pondělí. Promítni, vytiskni, hraj.", "/assets/img/og/kviz-tydne.jpg", [bc, ld], hdr="/assets/img/denni/kviz-tydne.webp") + body + FOOT + "</body>\n</html>\n")
+          path, "Kvíz týdne", "10 nových otázek každé pondělí. Promítni, vytiskni, hraj.", "/assets/img/og/kviz-tydne.jpg", [bc, ld], hdr="/assets/img/denni/kviz-tydne.webp", hdr_y="26%") + body + FOOT + "</body>\n</html>\n")
 
 
 def main():

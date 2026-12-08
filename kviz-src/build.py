@@ -18,8 +18,9 @@ E = html.escape
 L = "ABCD"
 
 
-def head(title, desc, path, og_title, og_desc, og_img, ld, og_type="website", hdr=None):
-    """hdr: malba stránky (assets/img/denni/): v hlavičce, u her na počítači v kartě vedle nadpisu. None = bez malby."""
+def head(title, desc, path, og_title, og_desc, og_img, ld, og_type="website", hdr=None, hdr_y=None):
+    """hdr: malba stránky (assets/img/denni/): u her v kartě u nadpisu, jinde ve vysoké hlavičce. None = bez malby.
+    hdr_y: svislý výřez malby (např. "58%"), když námět neleží tam, kde ho bere výchozí výřez."""
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     return f'''<!DOCTYPE html>
 <html lang="cs">
@@ -45,7 +46,7 @@ def head(title, desc, path, og_title, og_desc, og_img, ld, og_type="website", hd
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/site.css">
 {lds}</head>
-<body{f' class="art" style="--art:url({hdr})"' if hdr else ""}>
+<body{f' class="art" style="--art:url({hdr}){";--art-y:" + hdr_y if hdr_y else ""}"' if hdr else ""}>
 <header>
   <a href="/"><img class="erb" src="/assets/img/ikona.webp" alt="" width="96" height="96"></a>
   <p class="h1-site"><a href="/">Hejtman</a></p>
@@ -92,6 +93,24 @@ FOOT = '''<div class="wrap">
 </div>
 <script src="/assets/js/web.js" defer></script>
 '''
+
+
+# Malby na kartách: cesta stránky -> soubor v assets/img/denni/ (bez přípony, karta má příponu -k).
+CARD_ART = {
+    "/denni-hry/": "denni-mapa", "/kviz-tydne/": "kviz-tydne", "/slepa-mapa/kraje-cr/": "slepe-mapy",
+    "/slepa-mapa/evropa/": "slepa-mapa-evropy", "/slepa-mapa/reky-cr/": "reky-ceska",
+    "/kviz/ceske-dejiny/": "ceske-dejiny", "/kviz/zemepis-cesko/": "zemepis-cesko",
+    "/kviz/hlavni-mesta-evropy/": "hlavni-mesta-evropy", "/kviz/vanocni-kviz/": "vanocni-kviz",
+}
+# Svislý výřez malby ve vysoké hlavičce kvízu.
+QUIZ_ART_Y = {"ceske-dejiny": "40%", "zemepis-cesko": "40%", "hlavni-mesta-evropy": "45%", "vanocni-kviz": "45%"}
+
+
+def card(p, t, d, n, cls=""):
+    """Karta rozcestníku. Když má stránka malbu, dostane ji i karta."""
+    art = CARD_ART.get(p)
+    img = f'<img class="card-img" src="/assets/img/denni/{art}-k.webp" alt="" width="640" height="360" loading="lazy">' if art else ""
+    return f'<li{cls and f' class="{cls}"'}><a href="{p}">{img}<span class="card-t">{E(t)}</span><span class="card-d">{E(d)}</span><span class="card-n">{E(n)}</span></a></li>'
 
 
 def write(rel, content):
@@ -153,7 +172,8 @@ def quiz_page(k):
 '''
     write(f"kviz/{k['slug']}/index.html",
           head(f"{k['seo_title']} · Hejtman", k["desc"], path, k["og"], k["card"] + ". Otázky s odpověďmi a vysvětlením.",
-               f"/assets/img/og/kviz-{k['slug']}.jpg", [bc, quiz_ld], "article") + body + FOOT + "</body>\n</html>\n")
+               f"/assets/img/og/kviz-{k['slug']}.jpg", [bc, quiz_ld], "article",
+               hdr=f"/assets/img/denni/{k['slug']}.webp", hdr_y=QUIZ_ART_Y.get(k["slug"])) + body + FOOT + "</body>\n</html>\n")
 
 
 def hub_page():
@@ -163,7 +183,8 @@ def hub_page():
     cards.insert(1, ("/slepa-mapa/kraje-cr/", "Slepá mapa krajů ČR", "Najdi všech 14 krajů na mapě", "hra na mapě"))
     cards.insert(0, ("/denni-hry/", "Denní hry o Česku", "Denní mapa, Kde to je?, Erb dne, Ze vzduchu", "každý den"))
     cards.insert(2, ("/kviz-tydne/", "Kvíz týdne", "10 nových otázek pro hospodu i třídu", "každé pondělí"))
-    lis = "".join(f'<li><a href="{p}"><span class="card-t">{E(t)}</span><span class="card-d">{E(d)}</span><span class="card-n">{E(n)}</span></a></li>' for p, t, d, n in cards)
+    # První karta (denní hry) je přes celou šířku, šest kvízů pod ní po třech.
+    lis = "".join(card(p, t, d, n, "wide" if i == 0 else "") for i, (p, t, d, n) in enumerate(cards))
     ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": SITE + p, "name": t} for i, (p, t, _, _) in enumerate(cards)]}
     body = f'''{nav}
@@ -171,7 +192,7 @@ def hub_page():
 <main>
   <h1 class="page-h1">Kvízy zdarma: dějepis, zeměpis a české zvyky</h1>
   <p>Kvízy s odpověďmi a vysvětlením, které můžeš hrát online nebo volně použít ve škole, v rodině a v hospodském kvízu. Každý kvíz jde zahrát přímo v prohlížeči a výsledek poslat kamarádům.</p>
-  <ul class="cards">{lis}</ul>
+  <ul class="cards pic trio">{lis}</ul>
 {stores("kviz-rozcestnik", "Tisíce dalších otázek a souboj o kraje Koruny české najdeš ve hře <strong>Hejtman</strong>. Zdarma na iPhonu i Androidu.")}
 </main>
 </div>

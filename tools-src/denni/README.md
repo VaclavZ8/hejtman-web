@@ -47,9 +47,16 @@ Stránky `/denni-hry/`, `/denni-mapa/`, `/kde-to-je/`, `/erb-dne/`, `/ze-vzduchu
 
 ## Malby
 
-Malby her jsou v `assets/img/denni/` (`<hra>.webp` 1600 × 900, `<hra>-k.webp` 640 × 360 na kartu čtyřboje).
+Malby her a kvízů jsou v `assets/img/denni/` (`<hra>.webp` 1600 × 900, `<hra>-k.webp` 640 × 360 na kartu čtyřboje).
 Pocházejí ze sady ilustrací v repu hejtman (`assets/illustrations-2026-12-08`). Parametr `hdr` ve funkci `head()`
 dá `<body class="art">` s proměnnou `--art`: u her a slepých map (včetně krajů) stojí malba v kartě u nadpisu
 (`<div class="intro">`), na telefonu jako pruh nad nadpisem a od 760 px vpravo vedle něj, a rozpouští se do pergamenu.
 Hlavička her je čistá. U Kvízu týdne je malba ve vysoké hlavičce. Při tisku pracovního listu se malba netiskne.
+Svislý výřez malby jde u stránky upravit parametrem `hdr_y` (např. `"58%"`), když námět neleží uprostřed.
 Obrázky pro sdílení je berou podle mapy `ART` v `kviz-src/og.cjs`.
+
+Karty rozcestníků dělá `card()` v `kviz-src/build.py`: stránka, která je v mapě `CARD_ART`, má na kartě malbu
+(`<hra>-k.webp`). Seznam `cards pic` má malbu nahoře a na telefonu vlevo jako řádek, `rows` je řádek vždy,
+`li.wide` je karta přes celou šířku. Počet sloupců určují `duo`, `trio` a `quad`. Úvodní stránka (`index.html`)
+se negeneruje, karty „Vyzkoušej si to“ jsou v ní zapsané ručně. Nová stránka s malbou: obrázek 1600 × 900
+a 640 × 360 do `assets/img/denni/`, záznam do `CARD_ART`, `hdr=` u stránky a záznam do `ART` v `og.cjs`.

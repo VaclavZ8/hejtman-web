@@ -8,8 +8,9 @@ const A_LAT = "data:font/woff2;base64," + fs.readFileSync("assets/fonts/alegreya
 const ICON = "data:image/webp;base64," + fs.readFileSync("assets/img/ikona.webp").toString("base64");
 // Malby pod denními hrami (assets/img/denni/): obrázek vpravo pod zeleným závojem.
 const ART = { "denni-hry": "denni-mapa", "denni-mapa": "denni-mapa", "denni-foto": "kde-to-je", "denni-erb": "erb-dne",
-  "denni-vzduch": "ze-vzduchu", "kviz-tydne": "kviz-tydne", "slepa-mapa-evropa": "slepe-mapy", "slepa-mapa-reky": "slepe-mapy",
-  "slepa-mapa-kraje": "slepe-mapy" };
+  "denni-vzduch": "ze-vzduchu", "kviz-tydne": "kviz-tydne", "slepa-mapa-evropa": "slepa-mapa-evropy", "slepa-mapa-reky": "reky-ceska",
+  "slepa-mapa-kraje": "slepe-mapy", "kviz-ceske-dejiny": "ceske-dejiny", "kviz-zemepis-cesko": "zemepis-cesko",
+  "kviz-hlavni-mesta-evropy": "hlavni-mesta-evropy", "kviz-vanocni-kviz": "vanocni-kviz" };
 const art = (file) => ART[file] ? "data:image/webp;base64," + fs.readFileSync(`assets/img/denni/${ART[file]}.webp`).toString("base64") : null;
 const items = [
   ["kviz", "Kvízy zdarma", "Dějepis · zeměpis · slepá mapa"],
