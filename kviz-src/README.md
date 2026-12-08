@@ -31,3 +31,9 @@ je při každém spuštění `build.py` přepíše na aktuální podobu. Odkaz s
 Chování v prohlížeči: `assets/js/kviz-hra.js` (kvíz), `assets/js/mapa-hra.js` (slepá mapa), `assets/js/web.js`
 (obchod podle zařízení, označení zdroje v odkazech do obchodů, sdílení, hodnosti podle výsledku).
 Zdroj v App Store začne fungovat po doplnění `APP_STORE_PROVIDER_TOKEN` ve `web.js`.
+
+## Náhled PR na Vercelu
+
+Ostrý web běží z GitHub Pages (větev `main`, doména hejtman.eu). Repozitář je navíc připojený k Vercelu jen kvůli
+náhledům: každá větev s PR tam dostane vlastní adresu, kde jde web vyzkoušet před sloučením. `vercel.json` v kořeni
+říká vyhledávačům, ať kopii na Vercelu neindexují, a přidává lomítko na konec adres stejně jako GitHub Pages.
