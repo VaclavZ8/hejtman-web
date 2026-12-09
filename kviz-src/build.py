@@ -56,9 +56,8 @@ def head(title, desc, path, og_title, og_desc, og_img, ld, og_type="website", hd
 
 
 # Horní lišta je na všech stránkách stejná. "opt" se na úzkém telefonu schová (odkaz zůstává v patičce).
-NAV = [("/denni-hry/", "Denní hry", ""), ("/kviz/", "Kvízy", ""), ("/slepa-mapa/", "Slepé mapy", "opt"), ("/pro-ucitele/", "Pro učitele", "opt")]
-NAV_SECTION = {"/denni-mapa/": "/denni-hry/", "/kde-to-je/": "/denni-hry/", "/erb-dne/": "/denni-hry/", "/ze-vzduchu/": "/denni-hry/",
-               "/kviz-tydne/": "/denni-hry/", "/hra/": "/denni-hry/"}
+NAV = [("/kviz/", "Kvízy", ""), ("/slepa-mapa/", "Slepé mapy", ""), ("/kde-to-je/", "Kde to je?", "opt"), ("/pro-ucitele/", "Pro učitele", "opt")]
+NAV_SECTION = {"/kviz-tydne/": "/kviz/"}
 
 
 def top_nav(path=None, get=True):
@@ -112,7 +111,7 @@ def footer(legal=False):
     en = '\n  <p class="en">An English version of these documents is available on request at vaclav@dyzi.cz.</p>' if legal else ""
     return f'''<footer>
   <div class="foot">
-    <div><p>Hry v prohlížeči</p><a href="/denni-hry/">Denní hry</a><a href="/kviz-tydne/">Kvíz týdne</a><a href="/kviz/">Kvízy</a><a href="/slepa-mapa/">Slepé mapy</a></div>
+    <div><p>Hry v prohlížeči</p><a href="/kviz/">Kvízy</a><a href="/kviz-tydne/">Kvíz týdne</a><a href="/slepa-mapa/">Slepé mapy</a><a href="/kde-to-je/">Kde to je?</a></div>
     <div><p>Hejtman</p><a href="/">O hře</a><a href="/pro-ucitele/">Pro učitele</a><a href="/podpora/">Podpora</a>{bug}</div>
     <div><p>Pravidla a soukromí</p><a href="/podminky/">Podmínky služby</a><a href="/nakupy/">Nákupy a reklamace</a><a href="/soukromi/">Ochrana soukromí</a><a href="/smazani-uctu/">Smazání účtu</a></div>
   </div>
@@ -130,7 +129,7 @@ FOOT = f'''<div class="wrap">
 
 # Malby na kartách: cesta stránky -> soubor v assets/img/denni/ (bez přípony, karta má příponu -k).
 CARD_ART = {
-    "/slepa-mapa/": "slepe-mapy", "/denni-hry/": "denni-mapa", "/kviz-tydne/": "kviz-tydne", "/slepa-mapa/kraje-cr/": "slepe-mapy",
+    "/slepa-mapa/": "slepe-mapy", "/kde-to-je/": "kde-to-je", "/kviz-tydne/": "kviz-tydne", "/slepa-mapa/kraje-cr/": "slepe-mapy",
     "/slepa-mapa/evropa/": "slepa-mapa-evropy", "/slepa-mapa/reky-cr/": "reky-ceska",
     "/kviz/ceske-dejiny/": "ceske-dejiny", "/kviz/zemepis-cesko/": "zemepis-cesko",
     "/kviz/hlavni-mesta-evropy/": "hlavni-mesta-evropy", "/kviz/vanocni-kviz/": "vanocni-kviz",
@@ -215,9 +214,9 @@ def hub_page():
     nav, bc = crumbs([("Hejtman", "/"), ("Kvízy", None)])
     cards = [(f"/kviz/{k['slug']}/", k["title"], k["card"], f"{len(k['q'])} otázek") for k in KVIZY]
     cards.insert(1, ("/slepa-mapa/kraje-cr/", "Slepá mapa krajů ČR", "Najdi všech 14 krajů na mapě", "hra na mapě"))
-    cards.insert(0, ("/denni-hry/", "Denní hry o Česku", "Denní mapa, Kde to je?, Erb dne, Ze vzduchu", "každý den"))
-    cards.insert(2, ("/kviz-tydne/", "Kvíz týdne", "10 nových otázek pro hospodu i třídu", "každé pondělí"))
-    # První karta (denní hry) je přes celou šířku, šest kvízů pod ní po třech.
+    cards.insert(0, ("/kviz-tydne/", "Kvíz týdne", "10 nových otázek pro hospodu, třídu i rodinu. K promítnutí i k vytištění.", "každé pondělí"))
+    cards.append(("/kde-to-je/", "Kde to je?", "Poznáš místo v Česku z kousku fotky?", "každý den"))
+    # První karta (Kvíz týdne) je přes celou šířku, šest dalších pod ní po třech.
     lis = "".join(card(p, t, d, n, "wide" if i == 0 else "") for i, (p, t, d, n) in enumerate(cards))
     ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": SITE + p, "name": t} for i, (p, t, _, _) in enumerate(cards)]}
@@ -420,7 +419,7 @@ def sitemap():
     if os.path.isdir(os.path.join(ROOT, "nahlasit-chybu")):
         static.append("nahlasit-chybu/")
     gen = ["kviz/", "slepa-mapa/", "slepa-mapa/kraje-cr/", "pro-ucitele/"] + [f"kviz/{k['slug']}/" for k in KVIZY]
-    gen += ["denni-hry/", "denni-mapa/", "kde-to-je/", "erb-dne/", "ze-vzduchu/", "kviz-tydne/", "slepa-mapa/evropa/", "slepa-mapa/reky-cr/"]
+    gen += ["kde-to-je/", "kviz-tydne/", "slepa-mapa/evropa/", "slepa-mapa/reky-cr/"]
     urls = [(p, lastmod(p + "index.html") if p else lastmod("index.html")) for p in static]
     urls[0] = ("", today)
     urls += [(p, today) for p in gen]

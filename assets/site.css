@@ -73,11 +73,12 @@ header + .top{position:absolute; top:0; right:max(16px,calc(50% - 500px)); heigh
   header:not(.hero) h1, header .h1-site{font-size:24px;}
 }
 @media (max-width:400px){
-  .top a{padding:9px 5px;}
-  .top a.get{margin-left:4px; padding:8px 10px;}
-  header:not(.hero){padding:0 10px;}
+  .top{gap:1px;}
+  .top a{padding:9px 4px;}
+  .top a.get{margin-left:4px; padding:8px 9px;}
+  header:not(.hero){padding:0 10px; column-gap:6px;}
   header + .top{right:10px;}
-  header:not(.hero) h1, header .h1-site{font-size:22px;}
+  header:not(.hero) h1, header .h1-site{font-size:21px;}
 }
 @media (max-width:359px){ header:has(.top) .h1-site, header:has(+ .top) h1{display:none;} }
 /* Přepínač právních stránek pod lištou */

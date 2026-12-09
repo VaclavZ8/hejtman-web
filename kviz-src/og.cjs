@@ -7,8 +7,7 @@ const A_EXT = "data:font/woff2;base64," + fs.readFileSync("assets/fonts/alegreya
 const A_LAT = "data:font/woff2;base64," + fs.readFileSync("assets/fonts/alegreya-latin-400-normal.woff2").toString("base64");
 const ICON = "data:image/webp;base64," + fs.readFileSync("assets/img/ikona.webp").toString("base64");
 // Malby pod denními hrami (assets/img/denni/): obrázek vpravo pod zeleným závojem.
-const ART = { "denni-hry": "denni-mapa", "denni-mapa": "denni-mapa", "denni-foto": "kde-to-je", "denni-erb": "erb-dne",
-  "denni-vzduch": "ze-vzduchu", "kviz-tydne": "kviz-tydne", "slepa-mapa-evropa": "slepa-mapa-evropy", "slepa-mapa-reky": "reky-ceska",
+const ART = { "denni-foto": "kde-to-je", "kviz-tydne": "kviz-tydne", "slepa-mapa-evropa": "slepa-mapa-evropy", "slepa-mapa-reky": "reky-ceska",
   "slepa-mapa-kraje": "slepe-mapy", "slepe-mapy": "slepa-mapa-evropy", "kviz-ceske-dejiny": "ceske-dejiny", "kviz-zemepis-cesko": "zemepis-cesko",
   "kviz-hlavni-mesta-evropy": "hlavni-mesta-evropy", "kviz-vanocni-kviz": "vanocni-kviz" };
 const art = (file) => ART[file] ? "data:image/webp;base64," + fs.readFileSync(`assets/img/denni/${ART[file]}.webp`).toString("base64") : null;
@@ -21,11 +20,7 @@ const items = [
   ["slepa-mapa-kraje", "Slepá mapa krajů ČR", "Najdeš všech 14 krajů? Hra na čas"],
   ["slepe-mapy", "Slepé mapy online", "Kraje Česka · státy Evropy · řeky"],
   ["pro-ucitele", "Hejtman pro učitele", "Kvízy, slepá mapa a vlastní otázky"],
-  ["denni-hry", "Denní hry o Česku", "Mapa · fotky · znaky · letecké snímky"],
-  ["denni-mapa", "Denní mapa", "Najdeš dnešní místo na mapě Česka?"],
   ["denni-foto", "Kde to je?", "Poznáš místo v Česku z kousku fotky?"],
-  ["denni-erb", "Erb dne", "Poznáš české město podle znaku?"],
-  ["denni-vzduch", "Ze vzduchu", "Poznáš místo v Česku z letadla?"],
   ["kviz-tydne", "Kvíz týdne", "10 nových otázek každé pondělí"],
   ["slepa-mapa-evropa", "Slepá mapa Evropy", "Kolik států najdeš na čas?"],
   ["slepa-mapa-reky", "Řeky Česka", "Najdeš Vltavu, Odru i Svitavu?"],
@@ -53,11 +48,11 @@ const ONLY = process.argv.slice(2);
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: `assets/img/og/${file}.jpg`, type: "jpeg", quality: 82 });
   }
-  // Náhledy výzev: /<hra>/vyzva/<výsledek>/ má vlastní obrázek s pečetí a výsledkem odesílatele (4 hry × 7 výsledků).
+  // Náhledy výzev: /<hra>/vyzva/<výsledek>/ má vlastní obrázek s pečetí a výsledkem odesílatele (zapnuté denní hry × 7 výsledků).
   const pts = [];
   for (let i = 0; i < 96; i++) { const a = i / 96 * 2 * Math.PI, r = 29 + 2.2 * Math.cos(a * 12); pts.push((32 + r * Math.cos(a)).toFixed(1) + "," + (32 + r * Math.sin(a)).toFixed(1)); }
   let nv = 0;
-  for (const [slug, name] of ONLY.length ? [] : [["denni-mapa", "Denní mapa"], ["kde-to-je", "Kde to je?"], ["erb-dne", "Erb dne"], ["ze-vzduchu", "Ze vzduchu"]]) {
+  for (const [slug, name] of ONLY.length ? [] : [["kde-to-je", "Kde to je?"]]) {
     for (const r of ["1", "2", "3", "4", "5", "6", "x"]) {
       const lost = r === "x", n = lost ? 6 : +r;
       const head = lost ? "Šest pokusů nestačilo" : r === "1" ? "Trefa napoprvé" : `Trefa na ${r}. pokus`;

@@ -4,7 +4,8 @@
 Spuštění z kořene repa:  python3 -I tools-src/denni/build.py
 Vstupy:  tools-src/denni/seznam.json (co se hraje), data.json (souřadnice, obrázky a licence; vyrábí zjisti.py),
          kviz_tydne.py (Kvíz týdne), geo.json (řeky a Evropa, Natural Earth), kviz-src/kraje.json (kraje).
-Výstup:  denni-hry/, denni-mapa/, kde-to-je/, erb-dne/, ze-vzduchu/, kviz-tydne/, slepa-mapa/evropa/, slepa-mapa/reky-cr/.
+Výstup:  kde-to-je/, kviz-tydne/, slepa-mapa/evropa/, slepa-mapa/reky-cr/ (a denni-hry/, denni-mapa/, erb-dne/, ze-vzduchu/,
+         když jsou hry zapnuté v AKTIVNI).
 Sitemap a odkazy z ostatních stránek přidává kviz-src/build.py (spouštěj potom).
 """
 import json, math, os, random, re, sys
@@ -228,6 +229,11 @@ GAMES = {
                    lead="Letecký snímek zblízka, jako bys letěl nad Českem. Tipni na mapě, kde to je. Každý špatný tip záběr oddálí, až uvidíš celé okolí. Máš šest pokusů."),
 }
 ORDER = ["mapa", "foto", "erb", "vzduch"]
+# Které denní hry se opravdu vyrábějí. Václav 9. 12. 2026 nechal jen fotky (Kde to je?); ostatní tři hry
+# zůstávají v kódu vypnuté a dají se vrátit dopsáním do tohohle seznamu. ORDER se nemění, drží pořadí dní.
+# Rozcestník /denni-hry/ se čtyřbojem se vyrábí, jen když jsou zapnuté aspoň dvě hry.
+AKTIVNI = ["foto"]
+HUB = len(AKTIVNI) > 1
 
 
 def cz_svg(cls="dmapa", extra=""):
@@ -244,22 +250,23 @@ def cz_svg(cls="dmapa", extra=""):
 
 
 def others(current):
-    links = [(GAMES[m]["path"], GAMES[m]["name"]) for m in ORDER] + [("/kviz-tydne/", "Kvíz týdne"), ("/slepa-mapa/evropa/", "Slepá mapa Evropy"),
+    links = [(GAMES[m]["path"], GAMES[m]["name"]) for m in AKTIVNI] + [("/kviz-tydne/", "Kvíz týdne"), ("/slepa-mapa/evropa/", "Slepá mapa Evropy"),
                                                                      ("/slepa-mapa/reky-cr/", "Řeky Česka"), ("/slepa-mapa/kraje-cr/", "Slepá mapa krajů")]
     lis = "".join(f'<li><a href="{p}">{E(t)}</a></li>' for p, t in links if p != current)
-    return f'  <h2>Další hry na každý den</h2>\n  <ul class="more">{lis}</ul>\n  <p><a href="/denni-hry/">Všechny denní hry</a></p>\n'
+    more = '  <p><a href="/denni-hry/">Všechny denní hry</a></p>\n' if HUB else ""
+    return f'  <h2>{"Další hry na každý den" if HUB else "Další hry v prohlížeči"}</h2>\n  <ul class="more">{lis}</ul>\n{more}'
 
 
 def game_page(mode, its, order):
     g = GAMES[mode]
     path = g["path"]
-    nav, bc = crumbs([("Hejtman", "/"), ("Denní hry", "/denni-hry/"), (g["name"], None)])
+    nav, bc = crumbs([("Hejtman", "/")] + ([("Denní hry", "/denni-hry/")] if HUB else []) + [(g["name"], None)])
     ld = {"@context": "https://schema.org", "@type": "Game", "name": g["name"], "url": SITE + path, "description": g["desc"],
           "inLanguage": "cs", "isAccessibleForFree": True, "genre": "Vědomostní hra", "numberOfPlayers": {"@type": "QuantitativeValue", "value": 1},
           "publisher": {"@type": "Organization", "name": "DyZi s.r.o.", "url": SITE}}
     pd = {"mode": mode, "slug": path.strip("/"), "name": g["name"], "unit": g["unit"], "url": SITE + path, "start": START,
           "radius": 12, "ask": g["ask"], "order": order,
-          "hry": [[GAMES[m]["path"].strip("/"), GAMES[m]["name"]] for m in ORDER],
+          "hry": [[GAMES[m]["path"].strip("/"), GAMES[m]["name"]] for m in AKTIVNI],
           "items": [{k: v for k, v in it.items() if k != "t"} for it in its]}
     if mode == "vzduch":
         pd.update(wms=WMS, okna=OKNA)
@@ -316,7 +323,7 @@ def game_page(mode, its, order):
     <li>Po každém tipu vidíš vzdálenost a směr. Na mapě se objeví oblouk: hledané místo leží někde na něm. Zelená je trefa do 12 km, žlutá do 50 km, oranžová do 120 km, červená dál.</li>
     <li>{E(how)}</li>
     <li>Výsledek pošleš jako výzvu. Kamarád uvidí, co má překonat, a po dohrání se dozví, kdo z vás vyhrál. Odpověď odkaz neprozradí.</li>
-    <li>Čtyři denní hry dohromady tvoří <a href="/denni-hry/#ctyrboj">denní čtyřboj</a>. Statistiky a série se ukládají jen v tvém prohlížeči.</li>
+    <li>{'Čtyři denní hry dohromady tvoří <a href="/denni-hry/#ctyrboj">denní čtyřboj</a>. ' if HUB else ""}Statistiky a série se ukládají jen v tvém prohlížeči.</li>
   </ul>
 
 {stores("denni-" + mode, "V aplikaci <strong>Hejtman</strong> tipuješ na mapě taky, jen o kraje: správnými odpověďmi dobýváš země Koruny české proti kamarádům i živým soupeřům. Každý den nová Denní výzva s žebříčkem. Zdarma na iPhonu i Androidu.")}
@@ -508,7 +515,7 @@ def rivers_page():
 
 def weekly_page():
     path = "/kviz-tydne/"
-    nav, bc = crumbs([("Hejtman", "/"), ("Denní hry", "/denni-hry/"), ("Kvíz týdne", None)])
+    nav, bc = crumbs([("Hejtman", "/"), ("Kvízy", "/kviz/"), ("Kvíz týdne", None)])
     name, qs, roz = TYDNY[0]
     static = "".join(f'<li><p class="q">{E(q)}</p><details><summary>Odpověď</summary><p><strong>{E(a)}</strong>. {E(n)}</p></details></li>' for q, a, n in qs)
     pd = {"url": SITE + path, "start": START_WEEK, "weeks": [{"name": n, "q": [list(x) for x in q], "r": list(r)} for n, q, r in TYDNY]}
@@ -567,12 +574,19 @@ def main():
         orders[m] = schedule(len(its), 1000 + i)
         report.append(f"{m}: {len(its)} položek" + (f", vynecháno {len(sk)}: " + "; ".join(sk) if sk else ""))
     orders = avoid_clash(orders, lists)
-    for m in ORDER:
+    for m in AKTIVNI:
         game_page(m, lists[m], orders[m])
         vyzva_pages(m)
-    hub_page(); europe_page(); rivers_page(); weekly_page()
-    print("\n".join(report))
-    print("hotovo: 4 denní hry, 28 stránek výzev, rozcestník, Evropa, řeky, Kvíz týdne")
+    # Vypnuté hry a rozcestník nesmí na webu zůstat po starém buildu.
+    import shutil
+    off = [GAMES[m]["path"].strip("/") for m in ORDER if m not in AKTIVNI] + ([] if HUB else ["denni-hry"])
+    for d in off:
+        shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
+    if HUB:
+        hub_page()
+    europe_page(); rivers_page(); weekly_page()
+    print("\n".join(r for r, m in zip(report, ORDER) if m in AKTIVNI))
+    print(f"hotovo: denní hry {', '.join(AKTIVNI)} ({len(AKTIVNI) * len(VYZVA)} stránek výzev){', rozcestník' if HUB else ''}, Evropa, řeky, Kvíz týdne")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,12 @@
 # Denní hry na webu
 
-Stránky `/denni-hry/`, `/denni-mapa/`, `/kde-to-je/`, `/erb-dne/`, `/ze-vzduchu/`, `/kviz-tydne/`,
-`/slepa-mapa/evropa/` a `/slepa-mapa/reky-cr/` se generují. Ručně je neupravuj.
+Stránky `/kde-to-je/`, `/kviz-tydne/`, `/slepa-mapa/evropa/` a `/slepa-mapa/reky-cr/` se generují. Ručně je neupravuj.
+
+**Od 9. 12. 2026 je z denních her zapnutá jen fotohádanka Kde to je?** Denní mapa, Erb dne, Ze vzduchu a rozcestník
+`/denni-hry/` se čtyřbojem jsou vypnuté: kód i data zůstaly, stránky, malby a obrázky pro sdílení se smazaly.
+Zapínají se seznamem `AKTIVNI` v `build.py` (rozcestník se vyrábí od dvou her). Při návratu hry je potřeba vrátit i její
+malbu do `assets/img/denni/`, řádky v `kviz-src/og.cjs` a `assets/js/denni-hub.js` (z historie Gitu) a doplnit odkazy
+v `kviz-src/build.py` (`NAV`, `footer()`, sitemap). Popis výzvy, čtyřboje a čtyř her níž platí pro zapnuté hry.
 
 ## Postup
 
