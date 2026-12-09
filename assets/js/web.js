@@ -6,6 +6,22 @@
   // (Analytika aplikace → Kampaně → vygenerovat odkaz, číslo za pt=). Prázdné = bez označení.
   var APP_STORE_PROVIDER_TOKEN = "";
 
+  // Měření návštěvnosti bez cookies (Umami Cloud, umami.is): nic neukládá do prohlížeče, proto nepotřebuje lištu.
+  // ID webu je v Umami → Settings → Websites → Edit → Website ID. Prázdné = nic se nenačte.
+  // Měří jen ostrý web, ne náhledy na Vercelu ani localhost.
+  var UMAMI_WEBSITE_ID = "";
+  if (UMAMI_WEBSITE_ID && location.hostname === "hejtman.eu") {
+    var um = document.createElement("script");
+    um.defer = true;
+    um.src = "https://cloud.umami.is/script.js";
+    um.setAttribute("data-website-id", UMAMI_WEBSITE_ID);
+    um.setAttribute("data-domains", "hejtman.eu");
+    document.head.appendChild(um);
+  }
+  function track(name, data) {
+    if (window.umami && typeof window.umami.track === "function") window.umami.track(name, data);
+  }
+
   var ua = navigator.userAgent || "";
   var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var isAndroid = /Android/.test(ua);
@@ -40,6 +56,12 @@
     a.setAttribute("data-campaign", campaignOf(a) + "-lista");
     a.setAttribute("href", isIOS ? "https://apps.apple.com/app/id6791612459" : "https://play.google.com/store/apps/details?id=cz.hejtman.app");
     decorate(a);
+  });
+
+  // Kliknutí do obchodu: kolik lidí z webu odešlo stáhnout hru a odkud.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"]');
+    if (a) track("Do obchodu", { obchod: /apps\.apple\.com/.test(a.href) ? "App Store" : "Google Play", stranka: campaignOf(a) });
   });
 
   /* Sdílení: na telefonu systémový panel, jinde zkopírování do schránky. */
