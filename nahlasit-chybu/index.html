@@ -46,26 +46,13 @@
     </figcaption>
   </figure>
 
-  <p class="hl-lead">Něco ve hře nefunguje, nebo vám něco chybí? Napište nám to pár slovy. Každou zprávu čteme a děkujeme za ni.</p>
+  <p class="hl-lead">Něco ve hře nefunguje, nebo vám něco chybí? Každou zprávu čteme a děkujeme za ni.</p>
 
   <form id="hl-form" class="hl-form" novalidate>
-    <fieldset class="hl-kind">
-      <legend>Co nám chcete poslat?</legend>
-      <label class="hl-choice">
-        <input type="radio" name="kind" value="chyba" checked>
-        <span><strong>Chybu</strong><small>Něco nefunguje nebo vypadá špatně</small></span>
-      </label>
-      <label class="hl-choice">
-        <input type="radio" name="kind" value="prani">
-        <span><strong>Přání</strong><small>Nápad, co by se vám líbilo</small></span>
-      </label>
-    </fieldset>
-
     <div class="hl-field">
-      <label for="hl-desc" data-chyba="Co se děje?" data-prani="Co byste si přáli?">Co se děje?</label>
+      <label for="hl-desc">Co bychom měli opravit nebo zlepšit?</label>
       <textarea id="hl-desc" name="description" rows="6" maxlength="4000" required
-        data-chyba="Například: Po dobytí hradu se mi zasekla mapa." data-prani="Například: Chtěl bych hrát ve dvou na jednom telefonu."
-        placeholder="Například: Po dobytí hradu se mi zasekla mapa."></textarea>
+        placeholder="Například: Po dobytí hradu se mi zasekla mapa. Nebo: Chtěl bych hrát ve dvou na jednom telefonu."></textarea>
       <p class="hl-err" id="hl-desc-err" hidden>Napište prosím aspoň pár slov.</p>
     </div>
 

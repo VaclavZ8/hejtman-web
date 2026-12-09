@@ -1,8 +1,8 @@
 /* Hlášení chyb a přání (/nahlasit-chybu/).
    Odesílá přímo do Supabase přes RPC public.submit_bug_report (jen zápis, nic nečte).
    Klíč níže je veřejný publikovatelný klíč, stejný jako v aplikaci; přístup hlídá funkce v databázi.
-   Hráč vyplní jen druh, text a nepovinně e-mail. Systém a verzi hry nese odkaz z aplikace
-   (?platforma=android|ios|web&verze=1.1.1, případně &typ=prani) a odešlou se bez ptaní. */
+   Hráč vyplní jen text a nepovinně e-mail. Systém a verzi hry nese odkaz z aplikace
+   (?platforma=android|ios|web&verze=1.1.1) a odešlou se bez ptaní. */
 (function () {
   "use strict";
   var SUPABASE_URL = "https://msvxejoltlcbnahxeciq.supabase.co";
@@ -20,23 +20,10 @@
   function $(id) { return document.getElementById(id); }
   function val(name) { var el = form.elements[name]; return el ? String(el.value || "").trim() : ""; }
 
-  /* Chyba / přání: přepne popisky a schová pole jen pro chyby */
-  function applyKind() {
-    var kind = val("kind") || "chyba";
-    main.setAttribute("data-kind", kind);
-    form.querySelectorAll("[data-" + kind + "]").forEach(function (el) {
-      var text = el.getAttribute("data-" + kind);
-      if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") el.placeholder = text; else el.textContent = text;
-    });
-  }
-  form.querySelectorAll("input[name=kind]").forEach(function (r) { r.addEventListener("change", applyKind); });
-
   /* Z odkazu v aplikaci: systém a verze hry, hráč je nevyplňuje */
   var q = new URLSearchParams(location.search);
-  if (q.get("typ") === "prani") form.querySelector("input[value=prani]").checked = true;
   var platform = /^(android|ios|web)$/.test(q.get("platforma") || "") ? q.get("platforma") : null;
   var version = (q.get("verze") || "").replace(/[^0-9A-Za-z.\- ()]/g, "").slice(0, 40) || null;
-  applyKind();
 
   /* Kontrola polí: chyba se ukáže u pole, fokus na první špatné */
   function setErr(id, bad) {
@@ -67,10 +54,7 @@
     invalid_email: "Tahle e-mailová adresa nevypadá úplně správně."
   };
 
-  function showDone(kind, withMail) {
-    $("hl-done-text").textContent = kind === "prani"
-      ? "Děkujeme, že jste si našli chvilku. Přání máme zapsané."
-      : "Děkujeme, že jste si našli chvilku. Podíváme se na to.";
+  function showDone(withMail) {
     $("hl-done-mail").hidden = !withMail;
     form.hidden = true;
     main.querySelectorAll(".hl-lead").forEach(function (el) { el.hidden = true; });
@@ -83,13 +67,11 @@
     e.preventDefault();
     setStatus("");
     if (!validate()) return;
-    var kind = val("kind") || "chyba";
 
     // Past na roboty: vyplněné skryté pole nebo podezřele rychlé odeslání → tváříme se, že je hotovo
-    if (val("web") || Date.now() - started < MIN_MS) { showDone(kind, false); return; }
+    if (val("web") || Date.now() - started < MIN_MS) { showDone(false); return; }
 
     var body = {
-      p_kind: kind,
       p_description: val("description"),
       p_email: val("email") || null,
       p_platform: platform,
@@ -103,7 +85,7 @@
       headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY },
       body: JSON.stringify(body)
     }).then(function (res) {
-      if (res.ok) { showDone(kind, !!body.p_email); return; }
+      if (res.ok) { showDone(!!body.p_email); return; }
       return res.json().catch(function () { return {}; }).then(function (err) {
         var code = err && err.message;
         setStatus(MESSAGES[code] || "Zprávu se nepodařilo odeslat. Zkuste to prosím znovu, nebo napište na vaclav@dyzi.cz.", true);
