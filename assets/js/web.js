@@ -34,6 +34,14 @@
     if ((isIOS && store === "android") || (isAndroid && store === "ios")) a.hidden = true;
   });
 
+  // „Stáhnout hru“ v horní liště: na telefonu vede rovnou do obchodu, na počítači na úvodní stránku k oběma obchodům.
+  document.querySelectorAll("a[data-get]").forEach(function (a) {
+    if (!isIOS && !isAndroid) return;
+    a.setAttribute("data-campaign", campaignOf(a) + "-lista");
+    a.setAttribute("href", isIOS ? "https://apps.apple.com/app/id6791612459" : "https://play.google.com/store/apps/details?id=cz.hejtman.app");
+    decorate(a);
+  });
+
   /* Sdílení: na telefonu systémový panel, jinde zkopírování do schránky. */
   window.hejtmanShare = function (text, url, button) {
     var full = text + "\n" + url;

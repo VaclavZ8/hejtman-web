@@ -41,22 +41,53 @@ a{color:var(--forest);}
 a:focus-visible,.store:focus-visible{outline:3px solid var(--brass); outline-offset:3px;}
 .wrap{max-width:860px; margin:0 auto; padding:0 20px 56px;}
 
-/* Hlavička vnitřních stránek */
-header{background:var(--deep); text-align:center; padding:34px 20px 28px;}
-header .erb{width:76px; height:76px; display:block; margin:0 auto 12px; border-radius:22%;
-  box-shadow:0 10px 24px rgba(0,0,0,.45), 0 0 0 1px rgba(227,201,138,.35);}
-header h1{margin:0; color:var(--cream); font-family:var(--display); font-weight:700; font-size:46px; line-height:1.05;}
+/* Hlavička vnitřních stránek: jedna úzká lišta se značkou, odkazy a tlačítkem ke stažení.
+   Právní stránky a archiv mají starší značky (h1, .tag, .upd); lištu z nich dělá jen tenhle styl. */
+header .erb{display:block; border-radius:22%; box-shadow:0 10px 24px rgba(0,0,0,.45), 0 0 0 1px rgba(227,201,138,.35);}
+header h1{margin:0; color:var(--cream); font-family:var(--display); font-weight:700;}
 header h1 a{color:inherit; text-decoration:none;}
-header .tag{margin:4px 0 0; color:var(--brassLight); font-style:italic; font-size:18px;}
-header .upd{margin:12px 0 0; color:#A9B7AE; font-size:13px;}
+header:not(.hero){background:var(--deep); display:flex; flex-wrap:wrap; align-items:center; column-gap:9px; text-align:left;
+  min-height:54px; padding:0 max(16px,calc(50% - 500px));}
+header:not(.hero) > a, header:not(.hero) h1, header .h1-site{display:flex; align-items:center; height:54px;}
+header:not(.hero) .erb{width:34px; height:34px; margin:0; box-shadow:0 0 0 1px rgba(227,201,138,.35);}
+header:not(.hero) h1{font-size:27px; line-height:1;}
+header:not(.hero) .tag{display:none;}
+header .upd{flex-basis:100%; margin:-4px 0 11px; color:#A9B7AE; font-size:13px; line-height:1.45;}
 header .upd a{color:var(--brassLight);}
-nav{
-  display:flex; gap:8px; justify-content:center; flex-wrap:wrap;
-  background:var(--forest); padding:10px 12px; position:sticky; top:0; z-index:5;
+.top{display:flex; align-items:center; gap:2px; margin:0 0 0 auto; padding:0; max-width:none; flex-wrap:nowrap;}
+.top a{color:var(--cream); text-decoration:none; font-size:16px; line-height:1.2; padding:9px 11px; border:0; border-radius:9px; background:none; white-space:nowrap;}
+.top a:hover{background:rgba(255,252,245,.1);}
+.top a[aria-current]{color:var(--brassLight); background:none; font-weight:400; box-shadow:inset 0 -2px 0 var(--brass); border-radius:9px 9px 0 0;}
+.top a.get{margin-left:10px; padding:8px 15px; background:linear-gradient(180deg,#E7CF94,#C9A85E); color:var(--deep); font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);}
+.top a.get:hover{background:linear-gradient(180deg,#F0DBA6,#D2B26A);}
+/* Ručně psané stránky mají odkazy hned za hlavičkou; do lišty je posadí tohle. */
+header + .top{position:absolute; top:0; right:max(16px,calc(50% - 500px)); height:54px;}
+@media (max-width:719px){
+  .top .opt{display:none;}
+  .top a{font-size:15px; padding:9px 7px;}
+  .top a.get{margin-left:5px; padding:8px 12px;}
+  header:not(.hero){column-gap:7px; padding:0 12px;}
+  header + .top{right:12px;}
+  header:not(.hero) .erb{width:30px; height:30px;}
+  header:not(.hero) h1, header .h1-site{font-size:24px;}
 }
-nav a{color:var(--cream); text-decoration:none; font-size:15px; padding:6px 14px; border-radius:10px;}
-nav a:hover{background:rgba(255,252,245,.12);}
-nav a[aria-current="page"]{background:var(--cream); color:var(--forest); font-weight:700;}
+@media (max-width:400px){
+  .top{gap:1px;}
+  .top a{padding:9px 4px;}
+  .top a.get{margin-left:4px; padding:8px 9px;}
+  header:not(.hero){padding:0 10px; column-gap:6px;}
+  header + .top{right:10px;}
+  header:not(.hero) h1, header .h1-site{font-size:21px;}
+}
+@media (max-width:359px){ header:has(.top) .h1-site, header:has(+ .top) h1{display:none;} }
+/* Přepínač právních stránek pod lištou */
+nav{display:flex; gap:6px; justify-content:center; flex-wrap:wrap; max-width:860px; margin:18px auto 0; padding:0 20px;}
+nav a{color:var(--forest); text-decoration:none; font-size:15px; line-height:1.3; padding:6px 14px; border-radius:999px;
+  border:1px solid var(--line); background:var(--surface);}
+nav a:hover{border-color:var(--brass);}
+nav a[aria-current="page"]{background:var(--forest); border-color:var(--forest); color:var(--cream); font-weight:700;}
+nav:not([class]) + .wrap > main{margin-top:18px;}
 main{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:30px 34px 14px; margin-top:28px;}
 h2{font-family:var(--display); font-weight:700; color:var(--forest); font-size:30px; line-height:1.15; margin:36px 0 6px; padding-bottom:6px;
   border-bottom:1px solid var(--line);}
@@ -76,8 +107,18 @@ strong{color:var(--ink);}
   background:var(--forest); color:var(--surface); text-decoration:none; font-weight:bold;}
 .button:hover,.button:focus{background:var(--deep);}
 .muted{color:var(--inkSoft); font-size:14px;}
-footer{text-align:center; color:var(--inkSoft); font-size:13px; padding:26px 20px 0;}
+footer{text-align:center; color:var(--inkSoft); font-size:13px; padding:30px 20px 0;}
 footer a{color:var(--forest);}
+/* Patička: tři sloupce odkazů, stejné na všech stránkách */
+.foot{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 28px; max-width:700px; margin:0 auto 22px; padding-top:24px;
+  border-top:1px solid var(--line); text-align:left; font-size:15px; line-height:1.4;}
+.foot p{margin:0 0 6px; font-family:var(--sc); font-weight:700; font-size:15px; color:var(--ink);}
+.foot a{display:block; padding:4px 0; text-decoration:none;}
+.foot a:hover{text-decoration:underline;}
+@media (max-width:560px){
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 20px;}
+  .foot a{padding:7px 0;}
+}
 footer .links{display:flex; gap:6px 16px; justify-content:center; flex-wrap:wrap; margin:0 0 10px;}
 footer .en{margin-top:6px;}
 
@@ -120,7 +161,12 @@ footer .ident{max-width:640px; margin:6px auto 0; line-height:1.5;}
   background:
     linear-gradient(90deg, var(--deep) 0%, rgba(2,36,25,.94) 34%, rgba(2,36,25,.55) 62%, rgba(2,36,25,.2) 100%),
     linear-gradient(180deg, rgba(2,36,25,.15) 55%, var(--deep) 100%),
-    url(/assets/img/malba-souboj.jpg) 72% 22%/cover no-repeat var(--deep);}
+    url(/assets/img/malba-souboj.jpg) 72% 22%/cover no-repeat var(--deep);
+  /* WebP je o třetinu menší; starší prohlížeče tenhle řádek přeskočí a vezmou JPEG výš. */
+  background:
+    linear-gradient(90deg, var(--deep) 0%, rgba(2,36,25,.94) 34%, rgba(2,36,25,.55) 62%, rgba(2,36,25,.2) 100%),
+    linear-gradient(180deg, rgba(2,36,25,.15) 55%, var(--deep) 100%),
+    image-set(url(/assets/img/malba-souboj.webp) type("image/webp"), url(/assets/img/malba-souboj.jpg) type("image/jpeg")) 72% 22%/cover no-repeat var(--deep);}
 .hero-in{max-width:1120px; margin:0 auto; padding:84px 24px 76px;}
 .hero .erb{width:104px; height:104px; margin:0 0 26px;}
 .hero .kicker{color:var(--brassLight);}
@@ -171,7 +217,10 @@ main.land{padding:0; margin:0; border:0; border-radius:0; background:var(--canva
 .cta{position:relative; text-align:center; padding:92px 20px 64px;
   background:
     linear-gradient(180deg, rgba(2,36,25,.9) 0%, rgba(2,36,25,.82) 50%, var(--deep) 100%),
-    url(/assets/img/malba-bitva.jpg) 50% 30%/cover no-repeat var(--deep);}
+    url(/assets/img/malba-bitva.jpg) 50% 30%/cover no-repeat var(--deep);
+  background:
+    linear-gradient(180deg, rgba(2,36,25,.9) 0%, rgba(2,36,25,.82) 50%, var(--deep) 100%),
+    image-set(url(/assets/img/malba-bitva.webp) type("image/webp"), url(/assets/img/malba-bitva.jpg) type("image/jpeg")) 50% 30%/cover no-repeat var(--deep);}
 .cta h2{color:var(--cream);}
 .cta .cta-sub{margin:12px 0 0; color:#DDE3D8; font-size:19px;}
 .cta .stores{justify-content:center;}
@@ -194,6 +243,9 @@ main.land{padding:0; margin:0; border:0; border-radius:0; background:var(--canva
   .hero{background:
     linear-gradient(180deg, rgba(2,36,25,.5) 0%, rgba(2,36,25,.86) 42%, var(--deep) 82%),
     url(/assets/img/malba-bitva.jpg) 50% 0/100% auto no-repeat var(--deep);}
+  .hero{background:
+    linear-gradient(180deg, rgba(2,36,25,.5) 0%, rgba(2,36,25,.86) 42%, var(--deep) 82%),
+    image-set(url(/assets/img/malba-bitva.webp) type("image/webp"), url(/assets/img/malba-bitva.jpg) type("image/jpeg")) 50% 0/100% auto no-repeat var(--deep);}
   .hero-in{padding:150px 20px 48px;}
 }
 @media(max-width:600px){
@@ -312,7 +364,7 @@ main.land{padding:0; margin:0; border:0; border-radius:0; background:var(--canva
 .kviz-cta{text-align:center; background:var(--deep); color:var(--cream); border-radius:16px; padding:26px 20px; margin:30px 0 24px;}
 .kviz-cta p{margin:0 0 14px;}
 .kviz-cta a{color:var(--brassLight); font-weight:600;}
-header .h1-site{margin:0; font-family:var(--display); font-weight:700; font-size:46px; line-height:1.05;}
+header .h1-site{margin:0; font-family:var(--display); font-weight:700; font-size:27px; line-height:1;}
 header .h1-site a{color:var(--cream); text-decoration:none;}
 .page-h1{font-family:var(--display); font-weight:700; color:var(--forest); font-size:clamp(30px,4.6vw,40px); line-height:1.1; margin:4px 0 12px;}
 .kviz-cta .stores{justify-content:center; margin-top:0;}
@@ -321,6 +373,7 @@ header .h1-site a{color:var(--cream); text-decoration:none;}
 .crumbs{max-width:860px; margin:16px auto 0; padding:0 20px; font-size:14px; color:var(--inkSoft);}
 .crumbs a{color:var(--forest);}
 .wrap.wide{max-width:1040px;}
+body:has(.wrap.wide) .crumbs{max-width:1040px;}
 .cta-small{margin:14px 0 0 !important;}
 .btn{display:inline-block; font:inherit; font-weight:700; font-size:17px; padding:12px 22px; border-radius:12px; border:0; cursor:pointer;
   background:var(--forest); color:var(--cream); margin:6px 6px 0 0;}
@@ -412,7 +465,7 @@ header .h1-site a{color:var(--cream); text-decoration:none;}
 .store[hidden]{display:none;}
 @media print{ .kraj{transition:none;} }
 nav.crumbs{display:block; background:none; border:0; position:static; box-shadow:none; text-align:left; padding:0 20px; margin:16px auto 0;}
-nav.crumbs a{color:var(--forest); text-decoration:underline; font-size:14px; padding:0; border-radius:0;}
+nav.crumbs a{color:var(--forest); text-decoration:underline; font-size:14px; padding:0; border:0; border-radius:0; background:none;}
 nav.crumbs a:hover{background:none;}
 nav.crumbs span{color:var(--inkSoft);}
 
@@ -593,12 +646,6 @@ body.kt-on{overflow:hidden;}
 .dmapa:focus:not(:focus-visible),.km-svg:focus:not(:focus-visible){outline:none;}
 
 /* ---------- Denní hry: oblouk, výzva, výsledek s pečetí, čtyřboj ---------- */
-/* Na stránkách her je hlavička jen úzký pruh, ať je hra hned nahoře (telefon i počítač). */
-body:has(.denni,.kmapa,.ctyr) > header{padding:10px 16px; display:flex; align-items:center; justify-content:center; gap:10px;}
-body:has(.denni,.kmapa,.ctyr) > header .erb{width:36px; height:36px; margin:0;}
-body:has(.denni,.kmapa,.ctyr) > header .h1-site{font-size:28px;}
-body:has(.denni,.kmapa,.ctyr) > header .tag{display:none;}
-
 /* Oblouk: hledané místo leží ve vzdálenosti tipu a v oznámeném směru. Poslední oblouk je výrazný, starší ustoupí. */
 .dmapa .arc{fill:none; stroke-width:4; stroke-linecap:round; vector-effect:non-scaling-stroke; opacity:.22; pointer-events:none;}
 .dmapa .arc.g2{stroke:#B8901A;} .dmapa .arc.g3{stroke:#D27A2C;} .dmapa .arc.g4{stroke:var(--wax);}
@@ -612,7 +659,7 @@ body:has(.denni,.kmapa,.ctyr) > header .tag{display:none;}
 .dvyzva strong{font-family:var(--display); font-size:21px; color:var(--brassLight); line-height:1;}
 .dsq{display:inline-flex; gap:3px; margin-left:auto;}
 .dvyzva > span:last-child{flex:1 1 100%;}
-main > .dvyzva{margin:0 0 14px;}
+main > .dvyzva, .intro > .dvyzva{margin:0 0 14px;}
 .dsq i{width:15px; height:15px; border-radius:3px; background:#3E7D4F;}
 .dsq i.g2{background:#C9A227;} .dsq i.g3{background:#D27A2C;} .dsq i.g4{background:var(--wax);}
 
@@ -690,3 +737,65 @@ main > .dvyzva{margin:0 0 14px;}
 .dpic.erb{aspect-ratio:1/1;}
 .dnum{font-family:var(--display); font-size:19px; color:var(--forest);}
 @media (max-width:820px){ body.d-back:has(.denni) .page-h1 + p{display:none;} }
+
+/* Malby ilustrací (assets/img/denni/): body.art nese --art a malba stojí v kartě u nadpisu (.intro):
+   na telefonu jako pruh nad nadpisem, na počítači vpravo vedle něj. Rozpouští se do pergamenu, lišta zůstává čistá. */
+body.art .intro{position:relative; margin:-30px -34px 0; padding:0 34px; border-radius:15px 15px 0 0; overflow:hidden;}
+body.art .intro::before{content:""; display:block; height:136px; margin:0 -34px -34px; pointer-events:none;
+  background:linear-gradient(0deg,var(--surface) 0,rgba(255,252,245,.78) 20%,rgba(255,252,245,0) 60%),
+    var(--art) right var(--art-y,36%)/125% auto no-repeat;}
+body.art .intro > *{position:relative;}
+@media (max-width:600px){
+  body.art .intro{margin:-24px -18px 0; padding:0 18px;}
+  body.art .intro::before{height:100px; margin:0 -18px -34px; background-size:auto,140% auto;}
+  body.art:has(.intro) .crumbs{margin-top:12px;}
+  body.art:has(.intro) main{margin-top:12px;}
+}
+@media (min-width:760px){
+  /* Úvod (nadpis a odstavec) dostane malbu vpravo; vysoká je přesně jako úvod a rozpouští se doleva a dolů. */
+  body.art .intro{padding:30px 34px 4px;}
+  body.art .intro::before{position:absolute; top:0; right:0; bottom:0; width:min(480px,46%); height:auto; margin:0;
+    background:linear-gradient(90deg,var(--surface) 0,rgba(255,252,245,.82) 22%,rgba(255,252,245,.2) 62%,rgba(255,252,245,0) 100%),
+      linear-gradient(0deg,var(--surface) 0,rgba(255,252,245,0) 38%),
+      var(--art) center 45%/cover no-repeat;}
+  body.art .intro > *{max-width:max(58%,calc(100% - 330px));}
+}
+@media print{ body.art .intro{margin:0; padding:0; overflow:visible;} body.art .intro::before{display:none;} body.art .intro > *{max-width:none;} }
+/* Karty s malbou (.pic): malba nahoře, na telefonu vlevo jako řádek. .rows: řádek vždy. li.wide: přes celou šířku.
+   Počty sloupců: .duo 2, .trio 3, .quad 4 (na tabletu 2), ať žádná karta nezůstane sama na řádku. */
+.cards.pic .card-t{font-size:22px;}
+.cards.rows a:has(.card-img), .cards.pic li.wide a:has(.card-img){display:grid; grid-template-columns:118px minmax(0,1fr); grid-template-rows:auto auto 1fr; column-gap:14px; padding:0;}
+.cards.rows .card-img, .cards.pic li.wide .card-img{grid-row:1 / -1; width:100%; height:100%; min-height:104px; margin:0; aspect-ratio:auto; object-position:92% 50%;}
+.cards.rows .card-t, .cards.pic li.wide .card-t{padding:14px 14px 0 0;}
+.cards.rows .card-d, .cards.pic li.wide .card-d{padding-right:14px;}
+.cards.rows .card-n, .cards.pic li.wide .card-n{padding:6px 14px 12px 0; align-self:end;}
+@media (max-width:599px){
+  .cards.pic a:has(.card-img){display:grid; grid-template-columns:118px minmax(0,1fr); grid-template-rows:auto auto 1fr; column-gap:14px; padding:0;}
+  .cards.pic .card-img{grid-row:1 / -1; width:100%; height:100%; min-height:104px; margin:0; aspect-ratio:auto; object-position:92% 50%;}
+  .cards.pic .card-t{padding:14px 14px 0 0;}
+  .cards.pic .card-d{padding-right:14px;}
+  .cards.pic .card-n{padding:6px 14px 12px 0; align-self:end;}
+}
+@media (min-width:600px){
+  .cards.duo, .cards.quad{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .cards.trio{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .cards.pic li.wide{grid-column:1 / -1;}
+  .cards.pic li.wide a:has(.card-img){grid-template-columns:minmax(0,1fr) minmax(0,2fr); column-gap:20px;}
+  .cards.pic li.wide .card-img{min-height:132px; object-position:70% 50%;}
+  .cards.pic li.wide .card-t{font-size:26px; padding-top:22px;}
+}
+@media (min-width:960px){ .cards.quad{grid-template-columns:repeat(4,minmax(0,1fr));} }
+.cards a:has(.card-img){overflow:hidden; padding-top:0;}
+.card-img{display:block; width:calc(100% + 36px); max-width:none; height:auto; aspect-ratio:16/9; object-fit:cover; margin:0 -18px 10px; background:var(--deep);}
+
+/* ---------- Úvod: odkazy na hry v prohlížeči nad malbou a třetí tlačítko vedle obchodů ---------- */
+.hero .top{position:absolute; top:14px; right:max(12px,calc(50% - 548px));}
+.hero .top a{text-shadow:0 1px 8px rgba(0,0,0,.6);}
+.store.web{background:rgba(2,36,25,.55); color:var(--cream); border:1px solid rgba(227,201,138,.6); box-shadow:none; padding:8px 19px 9px;}
+.store.web small{color:var(--brassLight); opacity:1;}
+.store.web:hover{background:rgba(2,36,25,.8); border-color:var(--brassLight);}
+@media (max-width:719px){ .hero .top{top:10px; right:8px;} .hero .top .opt{display:block;} }
+@media (max-width:380px){ .hero .top a{font-size:14px; padding:9px 5px;} }
+
+/* Stránka 404 a další krátké stránky: karty pod textem */
+.lost{margin-top:22px;}

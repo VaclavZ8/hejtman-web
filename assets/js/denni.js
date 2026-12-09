@@ -373,7 +373,7 @@
       duel = '<p class="dduel ' + dc + '">' + dt + " Pošli výsledek zpátky.</p>";
     }
 
-    // Čtyřboj: čtyři denní hry dohromady. Trefa napoprvé je za 6 bodů, každý další pokus o bod míň.
+    // Čtyřboj: víc denních her dohromady (jen když je jich zapnuto víc než jedna). Trefa napoprvé je za 6 bodů, každý další pokus o bod míň.
     var cDone = 0, cPts = 0, chips = "";
     (D.hry || []).forEach(function (h) {
       var st = dayState(h[0], today);
@@ -399,7 +399,7 @@
       '<div class="dshare" data-share></div>' +
       (day === today
         ? '<div class="dstreak"><p class="dstreak-t">' + (stats.streak > 0 ? "Série: <strong>" + dny(stats.streak) + "</strong> v řadě" : "Dnes bez trefy, série začíná zítra znovu.") + "</p>" + weekRow() + "</div>" +
-          '<div class="dctyr">' + ctyr + (cDone < cAll ? '<p class="dmore-l">' + chips + "</p>" : "") + "</div>" +
+          (cAll > 1 ? '<div class="dctyr">' + ctyr + (cDone < cAll ? '<p class="dmore-l">' + chips + "</p>" : "") + "</div>" : "") +
           '<p class="dnext">Další ' + esc(D.unit) + ' za <strong data-el="cd"></strong>.</p>'
         : '<p class="dnext">Tohle je starší kolo. <a href="' + location.pathname + '">Zahraj si dnešní</a></p>') +
       '<div class="dapp" data-app hidden><p>' + (day === today ? "Další kolo je až zítra. " : "") + 'V aplikaci <strong>Hejtman</strong> hraješ hned: tipuješ na mapě a odpovídáš na otázky z dějin a zeměpisu, o kraje proti kamarádům i živým soupeřům. Zdarma.</p></div>' +

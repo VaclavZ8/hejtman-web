@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Hejtman · kvíz na 5 vteřin (zdroj videa)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="kviz.css">
+</head>
+<body>
+<div id="v"></div>
+<script type="module">
+import { createKviz } from "./kviz.js";
+window.K = createKviz(document.getElementById("v"));
+await document.fonts.ready;
+await window.K.ready;
+window.K.render(+(new URLSearchParams(location.search).get("t") ?? 0));
+window.KVIZ_READY = true;
+</script>
+</body>
+</html>

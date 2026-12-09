@@ -18,7 +18,9 @@ E = html.escape
 L = "ABCD"
 
 
-def head(title, desc, path, og_title, og_desc, og_img, ld, og_type="website"):
+def head(title, desc, path, og_title, og_desc, og_img, ld, og_type="website", hdr=None, hdr_y=None):
+    """hdr: malba stránky (assets/img/denni/), stojí v kartě u nadpisu (nadpis a úvod musí být v <div class="intro">). None = bez malby.
+    hdr_y: svislý výřez malby (např. "58%"), když námět neleží tam, kde ho bere výchozí výřez."""
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
     return f'''<!DOCTYPE html>
 <html lang="cs">
@@ -44,13 +46,33 @@ def head(title, desc, path, og_title, og_desc, og_img, ld, og_type="website"):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/site.css">
 {lds}</head>
-<body>
+<body{f' class="art" style="--art:url({hdr}){";--art-y:" + hdr_y if hdr_y else ""}"' if hdr else ""}>
 <header>
   <a href="/"><img class="erb" src="/assets/img/ikona.webp" alt="" width="96" height="96"></a>
   <p class="h1-site"><a href="/">Hejtman</a></p>
-  <p class="tag">Věděním dobývej panství</p>
+  {top_nav(path)}
 </header>
 '''
+
+
+# Horní lišta je na všech stránkách stejná. "opt" se na úzkém telefonu schová (odkaz zůstává v patičce).
+NAV = [("/kviz/", "Kvízy", ""), ("/slepa-mapa/", "Slepé mapy", ""), ("/kde-to-je/", "Kde to je?", "opt"), ("/pro-ucitele/", "Pro učitele", "opt")]
+NAV_SECTION = {"/kviz-tydne/": "/kviz/"}
+
+
+def top_nav(path=None, get=True):
+    """Odkazy v horní liště. path = cesta stránky (zvýrazní její oddíl), get = tlačítko ke stažení hry."""
+    cur = None
+    if path:
+        first = "/" + path.strip("/").split("/")[0] + "/"
+        cur = NAV_SECTION.get(first, first)
+    out = []
+    for href, text, cls in NAV:
+        here = f' aria-current="{"page" if href == path else "true"}"' if href == cur else ""
+        out.append(f'<a{f' class="{cls}"' if cls else ""} href="{href}"{here}>{text}</a>')
+    if get:
+        out.append('<a class="get" href="/#stahnout" data-get>Stáhnout<span class="opt"> hru</span></a>')
+    return '<nav class="top" aria-label="Hlavní nabídka">' + "".join(out) + "</nav>"
 
 
 def crumbs(items):
@@ -83,14 +105,44 @@ def more_links(current):
     return f'  <h2>Další kvízy</h2>\n  <ul class="more">{lis}</ul>\n'
 
 
-FOOT = '''<div class="wrap">
-<footer>
-  <p class="links"><a href="/">Hejtman</a> <a href="/denni-hry/">Denní hry</a> <a href="/kviz/">Kvízy</a> <a href="/slepa-mapa/kraje-cr/">Slepá mapa krajů</a> <a href="/pro-ucitele/">Pro učitele</a> <a href="/podminky/">Podmínky služby</a> <a href="/soukromi/">Ochrana soukromí</a> <a href="/podpora/">Podpora</a></p>
+def footer(legal=False):
+    """Patička všech stránek. legal = řádek o anglickém znění (právní stránky)."""
+    bug = '<a href="/nahlasit-chybu/">Nahlásit chybu</a>' if os.path.isdir(os.path.join(ROOT, "nahlasit-chybu")) else ""
+    en = '\n  <p class="en">An English version of these documents is available on request at vaclav@dyzi.cz.</p>' if legal else ""
+    return f'''<footer>
+  <div class="foot">
+    <div><p>Hry v prohlížeči</p><a href="/kviz/">Kvízy</a><a href="/kviz-tydne/">Kvíz týdne</a><a href="/slepa-mapa/">Slepé mapy</a><a href="/kde-to-je/">Kde to je?</a></div>
+    <div><p>Hejtman</p><a href="/">O hře</a><a href="/pro-ucitele/">Pro učitele</a><a href="/podpora/">Podpora</a>{bug}</div>
+    <div><p>Pravidla a soukromí</p><a href="/podminky/">Podmínky služby</a><a href="/nakupy/">Nákupy a reklamace</a><a href="/soukromi/">Ochrana soukromí</a><a href="/smazani-uctu/">Smazání účtu</a></div>
+  </div>
   <p>© 2026 Hejtman · DyZi s.r.o.</p>
-</footer>
+  <p class="ident">Provozovatel: DyZi s.r.o., IČO 21365792 · <a href="/podpora/">Údaje o provozovateli a kontakt</a></p>{en}
+</footer>'''
+
+
+FOOT = f'''<div class="wrap">
+{footer()}
 </div>
 <script src="/assets/js/web.js" defer></script>
 '''
+
+
+# Malby na kartách: cesta stránky -> soubor v assets/img/denni/ (bez přípony, karta má příponu -k).
+CARD_ART = {
+    "/slepa-mapa/": "slepe-mapy", "/kde-to-je/": "kde-to-je", "/kviz-tydne/": "kviz-tydne", "/slepa-mapa/kraje-cr/": "slepe-mapy",
+    "/slepa-mapa/evropa/": "slepa-mapa-evropy", "/slepa-mapa/reky-cr/": "reky-ceska",
+    "/kviz/ceske-dejiny/": "ceske-dejiny", "/kviz/zemepis-cesko/": "zemepis-cesko",
+    "/kviz/hlavni-mesta-evropy/": "hlavni-mesta-evropy", "/kviz/vanocni-kviz/": "vanocni-kviz",
+}
+# Svislý výřez malby ve vysoké hlavičce kvízu.
+QUIZ_ART_Y = {"ceske-dejiny": "40%", "zemepis-cesko": "40%", "hlavni-mesta-evropy": "45%", "vanocni-kviz": "45%"}
+
+
+def card(p, t, d, n, cls=""):
+    """Karta rozcestníku. Když má stránka malbu, dostane ji i karta."""
+    art = CARD_ART.get(p)
+    img = f'<img class="card-img" src="/assets/img/denni/{art}-k.webp" alt="" width="640" height="360" loading="lazy">' if art else ""
+    return f'<li{cls and f' class="{cls}"'}><a href="{p}">{img}<span class="card-t">{E(t)}</span><span class="card-d">{E(d)}</span><span class="card-n">{E(n)}</span></a></li>'
 
 
 def write(rel, content):
@@ -126,9 +178,10 @@ def quiz_page(k):
     body = f'''{nav}
 <div class="wrap">
 <main>
-
+  <div class="intro">
   <h1 class="page-h1">{E(k["h1"])}</h1>
   <p>{E(k["lead"])}</p>
+  </div>
 
   <section class="hra" id="hra" hidden aria-live="polite">
     <div class="hra-start">
@@ -152,7 +205,8 @@ def quiz_page(k):
 '''
     write(f"kviz/{k['slug']}/index.html",
           head(f"{k['seo_title']} · Hejtman", k["desc"], path, k["og"], k["card"] + ". Otázky s odpověďmi a vysvětlením.",
-               f"/assets/img/og/kviz-{k['slug']}.jpg", [bc, quiz_ld], "article") + body + FOOT + "</body>\n</html>\n")
+               f"/assets/img/og/kviz-{k['slug']}.jpg", [bc, quiz_ld], "article",
+               hdr=f"/assets/img/denni/{k['slug']}.webp", hdr_y=QUIZ_ART_Y.get(k["slug"])) + body + FOOT + "</body>\n</html>\n")
 
 
 def hub_page():
@@ -160,9 +214,10 @@ def hub_page():
     nav, bc = crumbs([("Hejtman", "/"), ("Kvízy", None)])
     cards = [(f"/kviz/{k['slug']}/", k["title"], k["card"], f"{len(k['q'])} otázek") for k in KVIZY]
     cards.insert(1, ("/slepa-mapa/kraje-cr/", "Slepá mapa krajů ČR", "Najdi všech 14 krajů na mapě", "hra na mapě"))
-    cards.insert(0, ("/denni-hry/", "Denní hry o Česku", "Denní mapa, Kde to je?, Erb dne, Ze vzduchu", "každý den"))
-    cards.insert(2, ("/kviz-tydne/", "Kvíz týdne", "10 nových otázek pro hospodu i třídu", "každé pondělí"))
-    lis = "".join(f'<li><a href="{p}"><span class="card-t">{E(t)}</span><span class="card-d">{E(d)}</span><span class="card-n">{E(n)}</span></a></li>' for p, t, d, n in cards)
+    cards.insert(0, ("/kviz-tydne/", "Kvíz týdne", "10 nových otázek pro hospodu, třídu i rodinu. K promítnutí i k vytištění.", "každé pondělí"))
+    cards.append(("/kde-to-je/", "Kde to je?", "Poznáš místo v Česku z kousku fotky?", "každý den"))
+    # První karta (Kvíz týdne) je přes celou šířku, šest dalších pod ní po třech.
+    lis = "".join(card(p, t, d, n, "wide" if i == 0 else "") for i, (p, t, d, n) in enumerate(cards))
     ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": SITE + p, "name": t} for i, (p, t, _, _) in enumerate(cards)]}
     body = f'''{nav}
@@ -170,7 +225,7 @@ def hub_page():
 <main>
   <h1 class="page-h1">Kvízy zdarma: dějepis, zeměpis a české zvyky</h1>
   <p>Kvízy s odpověďmi a vysvětlením, které můžeš hrát online nebo volně použít ve škole, v rodině a v hospodském kvízu. Každý kvíz jde zahrát přímo v prohlížeči a výsledek poslat kamarádům.</p>
-  <ul class="cards">{lis}</ul>
+  <ul class="cards pic trio">{lis}</ul>
 {stores("kviz-rozcestnik", "Tisíce dalších otázek a souboj o kraje Koruny české najdeš ve hře <strong>Hejtman</strong>. Zdarma na iPhonu i Androidu.")}
 </main>
 </div>
@@ -184,7 +239,7 @@ def hub_page():
 def map_page():
     path = "/slepa-mapa/kraje-cr/"
     geo = json.load(open(os.path.join(ROOT, "kviz-src", "kraje.json"), encoding="utf-8"))
-    nav, bc = crumbs([("Hejtman", "/"), ("Kvízy", "/kviz/"), ("Slepá mapa krajů ČR", None)])
+    nav, bc = crumbs([("Hejtman", "/"), ("Slepé mapy", "/slepa-mapa/"), ("Slepá mapa krajů ČR", None)])
     kraje = geo["kraje"]
     # Praha nakonec, aby ležela nad Středočeským krajem.
     draw = [k for k in kraje if k["slug"] != "praha"] + [k for k in kraje if k["slug"] == "praha"]
@@ -200,8 +255,10 @@ def map_page():
     body = f'''{nav}
 <div class="wrap wide">
 <main>
+  <div class="intro">
   <h1 class="page-h1">Slepá mapa krajů ČR: online hra i k vytištění</h1>
   <p class="no-print">Česko má 14 krajů: 13 krajů a hlavní město Prahu. Klikni na správný kraj, zkus to na čas a pošli výsledek kamarádům. Slepou mapu s čísly si můžeš také vytisknout jako pracovní list.</p>
+  </div>
 
   <section class="mapa-hra" id="mapa-hra" aria-live="polite">
     <div class="mh-bar no-print">
@@ -247,26 +304,28 @@ def map_page():
     write("slepa-mapa/kraje-cr/index.html", head("Slepá mapa krajů ČR: online hra i k vytištění · Hejtman",
           "Slepá mapa krajů České republiky zdarma: interaktivní procvičování krajů a krajských měst na čas a slepá mapa k vytištění jako pracovní list s klíčem.",
           path, "Slepá mapa krajů ČR: najdeš všech 14?", "Online hra na čas i pracovní list k vytištění.",
-          "/assets/img/og/slepa-mapa-kraje.jpg", [bc, game_ld]) + body + FOOT + "</body>\n</html>\n")
+          "/assets/img/og/slepa-mapa-kraje.jpg", [bc, game_ld], hdr="/assets/img/denni/slepe-mapy.webp") + body + FOOT + "</body>\n</html>\n")
 
 
 def teachers_page():
     path = "/pro-ucitele/"
     nav, bc = crumbs([("Hejtman", "/"), ("Pro učitele", None)])
+    tools = "".join(card(p, t, d, n) for p, t, d, n in [
+        ("/slepa-mapa/kraje-cr/", "Slepá mapa krajů ČR", "Hra na čas a pracovní list s klíčem", "k vytištění"),
+        ("/kviz-tydne/", "Kvíz týdne", "10 otázek k promítnutí, listy pro týmy", "každé pondělí"),
+        ("/kviz/ceske-dejiny/", "Kvíz z českých dějin", "Od Přemyslovců po rok 1993", "20 otázek"),
+        ("/kviz/zemepis-cesko/", "Kvíz ze zeměpisu Česka", "Hory, řeky, kraje a města", "20 otázek"),
+        ("/slepa-mapa/evropa/", "Slepá mapa Evropy", "Státy Evropy na čas", "hra na mapě"),
+        ("/slepa-mapa/reky-cr/", "Řeky Česka", "Vltava, Odra, Morava a další", "hra na mapě")])
     body = f'''{nav}
 <div class="wrap">
 <main>
   <h1 class="page-h1">Hejtman pro učitele dějepisu a zeměpisu</h1>
   <p>Hejtman je vědomostní hra o zemích Koruny české. Žáci odpovídají na otázky z historie, zeměpisu a o Česku a správnými odpověďmi dobývají kraje. Na hodinu i do družiny se hodí tyto tři věci, všechny zdarma.</p>
 
-  <h2>1. Kvízy a slepá mapa v prohlížeči</h2>
+  <h2>1. Kvízy a slepé mapy v prohlížeči</h2>
   <p>Bez instalace a bez registrace, na interaktivní tabuli, počítači i telefonu. Každý kvíz má i přehled otázek s odpověďmi a vysvětlením.</p>
-  <ul class="more">
-    <li><a href="/slepa-mapa/kraje-cr/">Slepá mapa krajů ČR</a>: hra na čas a pracovní list k vytištění s klíčem</li>
-    <li><a href="/kviz/ceske-dejiny/">Kvíz z českých dějin</a>: od Přemyslovců po rok 1993</li>
-    <li><a href="/kviz/zemepis-cesko/">Kvíz ze zeměpisu Česka</a>: hory, řeky, kraje a města</li>
-    <li><a href="/kviz/hlavni-mesta-evropy/">Hlavní města Evropy</a></li>
-  </ul>
+  <ul class="cards pic rows duo">{tools}</ul>
 
   <h2>2. Hra s přáteli s vlastními otázkami</h2>
   <p>V aplikaci založíte soukromou hru a ostatním dáte kód místnosti. Do hry můžete dát vlastní sadu otázek se čtyřmi možnostmi, třeba z právě probírané látky. Hra je pro tři rody, takže třídu rozdělte do menších skupin.</p>
@@ -292,14 +351,75 @@ def teachers_page():
           "/assets/img/og/pro-ucitele.jpg", [bc]) + body + FOOT + "</body>\n</html>\n")
 
 
+def maps_hub():
+    path = "/slepa-mapa/"
+    nav, bc = crumbs([("Hejtman", "/"), ("Slepé mapy", None)])
+    cards = [("/slepa-mapa/kraje-cr/", "Slepá mapa krajů ČR", "Najdi všech 14 krajů a krajská města. Jde i vytisknout.", "hra i pracovní list"),
+             ("/slepa-mapa/evropa/", "Slepá mapa Evropy", "Najdi státy Evropy na čas.", "hra na mapě"),
+             ("/slepa-mapa/reky-cr/", "Řeky Česka", "Vltava, Odra, Morava a další.", "hra na mapě")]
+    lis = "".join(card(p, t, d, n) for p, t, d, n in cards)
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "url": SITE + p, "name": t} for i, (p, t, _, _) in enumerate(cards)]}
+    body = f'''{nav}
+<div class="wrap wide">
+<main>
+  <h1 class="page-h1">Slepé mapy online: kraje Česka, Evropa a řeky</h1>
+  <p>Tři slepé mapy na procvičení zeměpisu. Hraješ přímo v prohlížeči, bez registrace, na telefonu, počítači i interaktivní tabuli. Výsledek můžeš poslat kamarádům nebo spolužákům.</p>
+  <ul class="cards pic trio">{lis}</ul>
+{stores("slepe-mapy", "Na mapě se tipuje i ve hře <strong>Hejtman</strong>: věděním dobýváš kraje Koruny české. Zdarma na iPhonu i Androidu.")}
+</main>
+</div>
+'''
+    write("slepa-mapa/index.html", head("Slepé mapy online zdarma: kraje ČR, Evropa, řeky Česka · Hejtman",
+          "Slepé mapy online zdarma: kraje a krajská města České republiky, státy Evropy a řeky Česka. Interaktivní hra na čas v prohlížeči, mapa krajů i k vytištění.",
+          path, "Slepé mapy online", "Kraje Česka, státy Evropy a řeky. Zdarma v prohlížeči.",
+          "/assets/img/og/slepe-mapy.jpg", [bc, ld]) + body + FOOT + "</body>\n</html>\n")
+
+
+# Ručně psané stránky: horní lišta a patička se do nich propisují odsud, ať je web jeden celek.
+# Hlavičku (<header>) právních stránek skript nemění, je v ní řádek o účinnosti. archiv/ zůstává, jak je.
+HAND = ["podminky/index.html", "nakupy/index.html", "soukromi/index.html", "smazani-uctu/index.html", "podpora/index.html",
+        "nahlasit-chybu/index.html", "404.html", "index.html"]
+
+
+def sync_chrome():
+    import re
+    done = []
+    for rel in HAND:
+        full = os.path.join(ROOT, rel)
+        if not os.path.exists(full):
+            continue
+        s = open(full, encoding="utf-8").read()
+        old = s
+        home = rel == "index.html"
+        legal = rel.split("/")[0] in ("podminky", "nakupy", "soukromi", "smazani-uctu", "podpora")
+        path = None if rel in ("index.html", "404.html") else "/" + rel.replace("index.html", "")
+        nav = top_nav(path, get=not home)
+        if '<nav class="top"' in s:
+            s = re.sub(r'<nav class="top".*?</nav>', lambda m: nav, s, count=1, flags=re.S)
+        elif not home:
+            # za hlavičku: před první <nav> (právní stránky), jinak před obsah
+            anchor = "<nav>" if "\n<nav>" in s else '<div class="wrap">'
+            s = s.replace("\n" + anchor, "\n" + nav + "\n" + anchor, 1)
+        s = re.sub(r"<footer>.*?</footer>", lambda m: footer(legal), s, count=1, flags=re.S)
+        if "/assets/js/web.js" not in s:
+            s = s.replace("</body>", '<script src="/assets/js/web.js" defer></script>\n</body>', 1)
+        if s != old:
+            open(full, "w", encoding="utf-8").write(s)
+            done.append(rel)
+    return done
+
+
 def sitemap():
     def lastmod(rel):
         out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", rel], cwd=ROOT, capture_output=True, text=True).stdout.strip()
         return out or datetime.date.today().isoformat()
     today = datetime.date.today().isoformat()
     static = ["", "podminky/", "nakupy/", "soukromi/", "smazani-uctu/", "podpora/"]
-    gen = ["kviz/", "slepa-mapa/kraje-cr/", "pro-ucitele/"] + [f"kviz/{k['slug']}/" for k in KVIZY]
-    gen += ["denni-hry/", "denni-mapa/", "kde-to-je/", "erb-dne/", "ze-vzduchu/", "kviz-tydne/", "slepa-mapa/evropa/", "slepa-mapa/reky-cr/"]
+    if os.path.isdir(os.path.join(ROOT, "nahlasit-chybu")):
+        static.append("nahlasit-chybu/")
+    gen = ["kviz/", "slepa-mapa/", "slepa-mapa/kraje-cr/", "pro-ucitele/"] + [f"kviz/{k['slug']}/" for k in KVIZY]
+    gen += ["kde-to-je/", "kviz-tydne/", "slepa-mapa/evropa/", "slepa-mapa/reky-cr/"]
     urls = [(p, lastmod(p + "index.html") if p else lastmod("index.html")) for p in static]
     urls[0] = ("", today)
     urls += [(p, today) for p in gen]
@@ -313,5 +433,7 @@ if __name__ == "__main__":
     hub_page()
     map_page()
     teachers_page()
+    maps_hub()
     sitemap()
+    print("lišta a patička:", ", ".join(sync_chrome()) or "beze změny")
     print("hotovo:", len(KVIZY), "kvízy, rozcestník, slepá mapa, pro učitele, sitemap")

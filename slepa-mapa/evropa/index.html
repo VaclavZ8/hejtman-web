@@ -21,20 +21,22 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hejtman", "item": "https://hejtman.eu/"}, {"@type": "ListItem", "position": 2, "name": "Denní hry", "item": "https://hejtman.eu/denni-hry/"}, {"@type": "ListItem", "position": 3, "name": "Slepá mapa Evropy"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hejtman", "item": "https://hejtman.eu/"}, {"@type": "ListItem", "position": 2, "name": "Slepé mapy", "item": "https://hejtman.eu/slepa-mapa/"}, {"@type": "ListItem", "position": 3, "name": "Slepá mapa Evropy"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Slepá mapa Evropy", "inLanguage": "cs", "learningResourceType": "Interaktivní cvičení", "educationalLevel": "základní a střední škola", "teaches": "Státy Evropy", "isAccessibleForFree": true, "url": "https://hejtman.eu/slepa-mapa/evropa/"}</script>
 </head>
-<body>
+<body class="art" style="--art:url(/assets/img/denni/slepa-mapa-evropy.webp);--art-y:52%">
 <header>
   <a href="/"><img class="erb" src="/assets/img/ikona.webp" alt="" width="96" height="96"></a>
   <p class="h1-site"><a href="/">Hejtman</a></p>
-  <p class="tag">Věděním dobývej panství</p>
+  <nav class="top" aria-label="Hlavní nabídka"><a href="/kviz/">Kvízy</a><a href="/slepa-mapa/" aria-current="true">Slepé mapy</a><a class="opt" href="/kde-to-je/">Kde to je?</a><a class="opt" href="/pro-ucitele/">Pro učitele</a><a class="get" href="/#stahnout" data-get>Stáhnout<span class="opt"> hru</span></a></nav>
 </header>
-<nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Hejtman</a> <span aria-hidden="true">›</span> <a href="/denni-hry/">Denní hry</a> <span aria-hidden="true">›</span> <span aria-current="page">Slepá mapa Evropy</span></nav>
+<nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Hejtman</a> <span aria-hidden="true">›</span> <a href="/slepa-mapa/">Slepé mapy</a> <span aria-hidden="true">›</span> <span aria-current="page">Slepá mapa Evropy</span></nav>
 <div class="wrap wide">
 <main>
+  <div class="intro">
   <h1 class="page-h1">Slepá mapa Evropy: najdi státy na čas</h1>
   <p>Klepni na stát, který je napsaný nad mapou. Druhý omyl ti stát ukáže. Zahraj si patnáct náhodných států, nebo všech 39 najednou, a pošli čas kamarádům.</p>
+  </div>
   <section class="kmapa" id="kmapa" data-kind="evropa">
     <div class="km-bar"><div class="km-modes" role="group" aria-label="Počet států"></div><div class="km-stat"><span data-el="ok">0</span> · <span data-el="time">0:00</span></div></div>
     <p class="km-prompt" data-el="prompt" aria-live="polite">Klepni na <strong>Spustit</strong>.</p>
@@ -55,9 +57,8 @@
     <p class="cta-small"><a href="/">Víc o hře Hejtman</a></p>
   </div>
 
-  <h2>Další hry na každý den</h2>
-  <ul class="more"><li><a href="/denni-mapa/">Denní mapa</a></li><li><a href="/kde-to-je/">Kde to je?</a></li><li><a href="/erb-dne/">Erb dne</a></li><li><a href="/ze-vzduchu/">Ze vzduchu</a></li><li><a href="/kviz-tydne/">Kvíz týdne</a></li><li><a href="/slepa-mapa/reky-cr/">Řeky Česka</a></li><li><a href="/slepa-mapa/kraje-cr/">Slepá mapa krajů</a></li></ul>
-  <p><a href="/denni-hry/">Všechny denní hry</a></p>
+  <h2>Další hry v prohlížeči</h2>
+  <ul class="more"><li><a href="/kde-to-je/">Kde to je?</a></li><li><a href="/kviz-tydne/">Kvíz týdne</a></li><li><a href="/slepa-mapa/reky-cr/">Řeky Česka</a></li><li><a href="/slepa-mapa/kraje-cr/">Slepá mapa krajů</a></li></ul>
 
 </main>
 </div>
@@ -65,8 +66,13 @@
 <script src="/assets/js/klik-mapa.js" defer></script>
 <div class="wrap">
 <footer>
-  <p class="links"><a href="/">Hejtman</a> <a href="/denni-hry/">Denní hry</a> <a href="/kviz/">Kvízy</a> <a href="/slepa-mapa/kraje-cr/">Slepá mapa krajů</a> <a href="/pro-ucitele/">Pro učitele</a> <a href="/podminky/">Podmínky služby</a> <a href="/soukromi/">Ochrana soukromí</a> <a href="/podpora/">Podpora</a></p>
+  <div class="foot">
+    <div><p>Hry v prohlížeči</p><a href="/kviz/">Kvízy</a><a href="/kviz-tydne/">Kvíz týdne</a><a href="/slepa-mapa/">Slepé mapy</a><a href="/kde-to-je/">Kde to je?</a></div>
+    <div><p>Hejtman</p><a href="/">O hře</a><a href="/pro-ucitele/">Pro učitele</a><a href="/podpora/">Podpora</a></div>
+    <div><p>Pravidla a soukromí</p><a href="/podminky/">Podmínky služby</a><a href="/nakupy/">Nákupy a reklamace</a><a href="/soukromi/">Ochrana soukromí</a><a href="/smazani-uctu/">Smazání účtu</a></div>
+  </div>
   <p>© 2026 Hejtman · DyZi s.r.o.</p>
+  <p class="ident">Provozovatel: DyZi s.r.o., IČO 21365792 · <a href="/podpora/">Údaje o provozovateli a kontakt</a></p>
 </footer>
 </div>
 <script src="/assets/js/web.js" defer></script>

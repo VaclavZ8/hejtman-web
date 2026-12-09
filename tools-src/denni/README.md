@@ -1,7 +1,12 @@
 # Denní hry na webu
 
-Stránky `/denni-hry/`, `/denni-mapa/`, `/kde-to-je/`, `/erb-dne/`, `/ze-vzduchu/`, `/kviz-tydne/`,
-`/slepa-mapa/evropa/` a `/slepa-mapa/reky-cr/` se generují. Ručně je neupravuj.
+Stránky `/kde-to-je/`, `/kviz-tydne/`, `/slepa-mapa/evropa/` a `/slepa-mapa/reky-cr/` se generují. Ručně je neupravuj.
+
+**Od 9. 12. 2026 je z denních her zapnutá jen fotohádanka Kde to je?** Denní mapa, Erb dne, Ze vzduchu a rozcestník
+`/denni-hry/` se čtyřbojem jsou vypnuté: kód i data zůstaly, stránky, malby a obrázky pro sdílení se smazaly.
+Zapínají se seznamem `AKTIVNI` v `build.py` (rozcestník se vyrábí od dvou her). Při návratu hry je potřeba vrátit i její
+malbu do `assets/img/denni/`, řádky v `kviz-src/og.cjs` a `assets/js/denni-hub.js` (z historie Gitu) a doplnit odkazy
+v `kviz-src/build.py` (`NAV`, `footer()`, sitemap). Popis výzvy, čtyřboje a čtyř her níž platí pro zapnuté hry.
 
 ## Postup
 
@@ -44,3 +49,19 @@ Stránky `/denni-hry/`, `/denni-mapa/`, `/kde-to-je/`, `/erb-dne/`, `/ze-vzduchu
   Stav a sdílení jsou na `/denni-hry/` (`assets/js/denni-hub.js`), konec každé hry nabídne zbývající hry.
 - **Konec hry:** pečeť s číslem pokusu, výzva jako hlavní tlačítko, série s řádkem týdne, čtyřboj, odpočet,
   aplikace, statistiky rozbalovací. Kdo už hrál (`body.d-back`), nemá na telefonu úvodní odstavec.
+
+## Malby
+
+Malby her a kvízů jsou v `assets/img/denni/` (`<hra>.webp` 1600 × 900, `<hra>-k.webp` 640 × 360 na kartu čtyřboje).
+Pocházejí ze sady ilustrací v repu hejtman (`assets/illustrations-2026-12-08`). Parametr `hdr` ve funkci `head()`
+dá `<body class="art">` s proměnnou `--art`: malba stojí v kartě u nadpisu (`<div class="intro">`), na telefonu
+jako pruh nad nadpisem a od 760 px vpravo vedle něj, a rozpouští se do pergamenu. Platí to pro hry, slepé mapy,
+kvízy i Kvíz týdne. Horní lišta je všude stejná a čistá (popis v `kviz-src/README.md`). Při tisku se malba netiskne.
+Svislý výřez malby jde u stránky upravit parametrem `hdr_y` (např. `"58%"`), když námět neleží uprostřed.
+Obrázky pro sdílení je berou podle mapy `ART` v `kviz-src/og.cjs`.
+
+Karty rozcestníků dělá `card()` v `kviz-src/build.py`: stránka, která je v mapě `CARD_ART`, má na kartě malbu
+(`<hra>-k.webp`). Seznam `cards pic` má malbu nahoře a na telefonu vlevo jako řádek, `rows` je řádek vždy,
+`li.wide` je karta přes celou šířku. Počet sloupců určují `duo`, `trio` a `quad`. Úvodní stránka (`index.html`)
+se negeneruje, karty „Vyzkoušej si to“ jsou v ní zapsané ručně. Nová stránka s malbou: obrázek 1600 × 900
+a 640 × 360 do `assets/img/denni/`, záznam do `CARD_ART`, `hdr=` u stránky a záznam do `ART` v `og.cjs`.

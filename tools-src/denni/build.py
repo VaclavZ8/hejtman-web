@@ -4,7 +4,8 @@
 Spuštění z kořene repa:  python3 -I tools-src/denni/build.py
 Vstupy:  tools-src/denni/seznam.json (co se hraje), data.json (souřadnice, obrázky a licence; vyrábí zjisti.py),
          kviz_tydne.py (Kvíz týdne), geo.json (řeky a Evropa, Natural Earth), kviz-src/kraje.json (kraje).
-Výstup:  denni-hry/, denni-mapa/, kde-to-je/, erb-dne/, ze-vzduchu/, kviz-tydne/, slepa-mapa/evropa/, slepa-mapa/reky-cr/.
+Výstup:  kde-to-je/, kviz-tydne/, slepa-mapa/evropa/, slepa-mapa/reky-cr/ (a denni-hry/, denni-mapa/, erb-dne/, ze-vzduchu/,
+         když jsou hry zapnuté v AKTIVNI).
 Sitemap a odkazy z ostatních stránek přidává kviz-src/build.py (spouštěj potom).
 """
 import json, math, os, random, re, sys
@@ -15,7 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "kviz-src"))
 import importlib.util  # noqa: E402
 _spec = importlib.util.spec_from_file_location("kvizbuild", os.path.join(ROOT, "kviz-src", "build.py"))
 _kb = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_kb)
-head, crumbs, stores, FOOT, write, E, SITE = _kb.head, _kb.crumbs, _kb.stores, _kb.FOOT, _kb.write, _kb.E, _kb.SITE
+head, crumbs, stores, FOOT, write, E, SITE, card = _kb.head, _kb.crumbs, _kb.stores, _kb.FOOT, _kb.write, _kb.E, _kb.SITE, _kb.card
 sys.path.insert(0, HERE)
 from kviz_tydne import TYDNY  # noqa: E402
 
@@ -228,6 +229,11 @@ GAMES = {
                    lead="Letecký snímek zblízka, jako bys letěl nad Českem. Tipni na mapě, kde to je. Každý špatný tip záběr oddálí, až uvidíš celé okolí. Máš šest pokusů."),
 }
 ORDER = ["mapa", "foto", "erb", "vzduch"]
+# Které denní hry se opravdu vyrábějí. Václav 9. 12. 2026 nechal jen fotky (Kde to je?); ostatní tři hry
+# zůstávají v kódu vypnuté a dají se vrátit dopsáním do tohohle seznamu. ORDER se nemění, drží pořadí dní.
+# Rozcestník /denni-hry/ se čtyřbojem se vyrábí, jen když jsou zapnuté aspoň dvě hry.
+AKTIVNI = ["foto"]
+HUB = len(AKTIVNI) > 1
 
 
 def cz_svg(cls="dmapa", extra=""):
@@ -244,22 +250,23 @@ def cz_svg(cls="dmapa", extra=""):
 
 
 def others(current):
-    links = [(GAMES[m]["path"], GAMES[m]["name"]) for m in ORDER] + [("/kviz-tydne/", "Kvíz týdne"), ("/slepa-mapa/evropa/", "Slepá mapa Evropy"),
+    links = [(GAMES[m]["path"], GAMES[m]["name"]) for m in AKTIVNI] + [("/kviz-tydne/", "Kvíz týdne"), ("/slepa-mapa/evropa/", "Slepá mapa Evropy"),
                                                                      ("/slepa-mapa/reky-cr/", "Řeky Česka"), ("/slepa-mapa/kraje-cr/", "Slepá mapa krajů")]
     lis = "".join(f'<li><a href="{p}">{E(t)}</a></li>' for p, t in links if p != current)
-    return f'  <h2>Další hry na každý den</h2>\n  <ul class="more">{lis}</ul>\n  <p><a href="/denni-hry/">Všechny denní hry</a></p>\n'
+    more = '  <p><a href="/denni-hry/">Všechny denní hry</a></p>\n' if HUB else ""
+    return f'  <h2>{"Další hry na každý den" if HUB else "Další hry v prohlížeči"}</h2>\n  <ul class="more">{lis}</ul>\n{more}'
 
 
 def game_page(mode, its, order):
     g = GAMES[mode]
     path = g["path"]
-    nav, bc = crumbs([("Hejtman", "/"), ("Denní hry", "/denni-hry/"), (g["name"], None)])
+    nav, bc = crumbs([("Hejtman", "/")] + ([("Denní hry", "/denni-hry/")] if HUB else []) + [(g["name"], None)])
     ld = {"@context": "https://schema.org", "@type": "Game", "name": g["name"], "url": SITE + path, "description": g["desc"],
           "inLanguage": "cs", "isAccessibleForFree": True, "genre": "Vědomostní hra", "numberOfPlayers": {"@type": "QuantitativeValue", "value": 1},
           "publisher": {"@type": "Organization", "name": "DyZi s.r.o.", "url": SITE}}
     pd = {"mode": mode, "slug": path.strip("/"), "name": g["name"], "unit": g["unit"], "url": SITE + path, "start": START,
           "radius": 12, "ask": g["ask"], "order": order,
-          "hry": [[GAMES[m]["path"].strip("/"), GAMES[m]["name"]] for m in ORDER],
+          "hry": [[GAMES[m]["path"].strip("/"), GAMES[m]["name"]] for m in AKTIVNI],
           "items": [{k: v for k, v in it.items() if k != "t"} for it in its]}
     if mode == "vzduch":
         pd.update(wms=WMS, okna=OKNA)
@@ -279,8 +286,10 @@ def game_page(mode, its, order):
     body = f'''{nav}
 <div class="wrap wide">
 <main>
+  <div class="intro">
   <h1 class="page-h1">{E(g["h1"])}</h1>
   <p>{E(g["lead"])}</p>
+  </div>
 
   <section class="denni" id="denni" hidden aria-label="{E(g['name'])}">
     <p class="dtop"><span class="dnum"></span>: šest pokusů, trefa do 12 km</p>
@@ -314,7 +323,7 @@ def game_page(mode, its, order):
     <li>Po každém tipu vidíš vzdálenost a směr. Na mapě se objeví oblouk: hledané místo leží někde na něm. Zelená je trefa do 12 km, žlutá do 50 km, oranžová do 120 km, červená dál.</li>
     <li>{E(how)}</li>
     <li>Výsledek pošleš jako výzvu. Kamarád uvidí, co má překonat, a po dohrání se dozví, kdo z vás vyhrál. Odpověď odkaz neprozradí.</li>
-    <li>Čtyři denní hry dohromady tvoří <a href="/denni-hry/#ctyrboj">denní čtyřboj</a>. Statistiky a série se ukládají jen v tvém prohlížeči.</li>
+    <li>{'Čtyři denní hry dohromady tvoří <a href="/denni-hry/#ctyrboj">denní čtyřboj</a>. ' if HUB else ""}Statistiky a série se ukládají jen v tvém prohlížeči.</li>
   </ul>
 
 {stores("denni-" + mode, "V aplikaci <strong>Hejtman</strong> tipuješ na mapě taky, jen o kraje: správnými odpověďmi dobýváš země Koruny české proti kamarádům i živým soupeřům. Každý den nová Denní výzva s žebříčkem. Zdarma na iPhonu i Androidu.")}
@@ -325,7 +334,8 @@ def game_page(mode, its, order):
 <script src="/assets/js/denni.js" defer></script>
 '''
     write(path.strip("/") + "/index.html", head(g["title"], g["desc"], path, g["og"][0] + " · Hejtman", g["og"][1],
-                                                 f"/assets/img/og/denni-{mode}.jpg", [bc, ld]) + body + FOOT + "</body>\n</html>\n")
+                                                 f"/assets/img/og/denni-{mode}.jpg", [bc, ld],
+                                                 hdr=f"/assets/img/denni/{path.strip('/')}.webp") + body + FOOT + "</body>\n</html>\n")
 
 
 VYZVA = ["1", "2", "3", "4", "5", "6", "x"]
@@ -384,8 +394,8 @@ def hub_page():
              ("/slepa-mapa/evropa/", "Slepá mapa Evropy", "Najdi státy Evropy na čas", "hra na mapě"),
              ("/slepa-mapa/reky-cr/", "Řeky Česka", "Vltava, Odra, Morava a další", "hra na mapě"),
              ("/slepa-mapa/kraje-cr/", "Slepá mapa krajů ČR", "Všech 14 krajů na čas", "hra na mapě")]
-    dl = "".join(f'<li><a href="{p}" data-slug="{p.strip("/")}"><span class="card-t">{E(t)}</span><span class="card-d">{E(d)}</span><span class="card-n" data-el="stav">Hrát dnešní kolo</span></a></li>' for p, t, d in daily)
-    ol = "".join(f'<li><a href="{p}"><span class="card-t">{E(t)}</span><span class="card-d">{E(d)}</span><span class="card-n">{E(n)}</span></a></li>' for p, t, d, n in other)
+    dl = "".join(f'<li><a href="{p}" data-slug="{p.strip("/")}"><img class="card-img" src="/assets/img/denni/{p.strip("/")}-k.webp" alt="" width="640" height="360" loading="lazy"><span class="card-t">{E(t)}</span><span class="card-d">{E(d)}</span><span class="card-n" data-el="stav">Hrát dnešní kolo</span></a></li>' for p, t, d in daily)
+    ol = "".join(card(p, t, d, n) for p, t, d, n in other)
     cards = [(p, t) for p, t, _ in daily] + [(p, t) for p, t, _, _ in other]
     il = {"@context": "https://schema.org", "@type": "ItemList", "name": "Denní hry o Česku", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": SITE + p, "name": t} for i, (p, t) in enumerate(cards)]}
@@ -407,7 +417,7 @@ def hub_page():
   </section>
 
   <h2>Další hry</h2>
-  <ul class="cards">{ol}</ul>
+  <ul class="cards pic rows duo">{ol}</ul>
 {stores("denni-hry", "Chceš víc než jedno kolo denně? V aplikaci <strong>Hejtman</strong> dobýváš kraje věděním proti přátelům, počítači i živým soupeřům.")}
 </main>
 </div>
@@ -422,7 +432,7 @@ def hub_page():
 def europe_page():
     path = "/slepa-mapa/evropa/"
     eu = geo["europe"]
-    nav, bc = crumbs([("Hejtman", "/"), ("Denní hry", "/denni-hry/"), ("Slepá mapa Evropy", None)])
+    nav, bc = crumbs([("Hejtman", "/"), ("Slepé mapy", "/slepa-mapa/"), ("Slepá mapa Evropy", None)])
     paths = "".join(f'<path class="c{"" if c["target"] else " nt"}" data-id="{c["code"]}" d="{c["d"]}"><title>{E(c["name"]) if not c["target"] else ""}</title></path>' for c in eu["countries"])
     tg = sorted([c for c in eu["countries"] if c["target"]], key=lambda c: c["name"])
     rows = "".join(f"<li>{E(c['name'])}</li>" for c in tg)
@@ -435,8 +445,10 @@ def europe_page():
     body = f'''{nav}
 <div class="wrap wide">
 <main>
+  <div class="intro">
   <h1 class="page-h1">Slepá mapa Evropy: najdi státy na čas</h1>
   <p>Klepni na stát, který je napsaný nad mapou. Druhý omyl ti stát ukáže. Zahraj si patnáct náhodných států, nebo všech {len(tg)} najednou, a pošli čas kamarádům.</p>
+  </div>
   <section class="kmapa" id="kmapa" data-kind="evropa">
     <div class="km-bar"><div class="km-modes" role="group" aria-label="Počet států"></div><div class="km-stat"><span data-el="ok">0</span> · <span data-el="time">0:00</span></div></div>
     <p class="km-prompt" data-el="prompt" aria-live="polite">Klepni na <strong>Spustit</strong>.</p>
@@ -457,12 +469,12 @@ def europe_page():
 '''
     write("slepa-mapa/evropa/index.html", head("Slepá mapa Evropy online: státy Evropy na čas · Hejtman",
           "Slepá mapa Evropy zdarma: procvič si státy Evropy, hraj na čas 15 náhodných nebo všechny státy a pošli výsledek kamarádům.",
-          path, "Slepá mapa Evropy", "Kolik států Evropy najdeš na čas?", "/assets/img/og/slepa-mapa-evropa.jpg", [bc, ld]) + body + FOOT + "</body>\n</html>\n")
+          path, "Slepá mapa Evropy", "Kolik států Evropy najdeš na čas?", "/assets/img/og/slepa-mapa-evropa.jpg", [bc, ld], hdr="/assets/img/denni/slepa-mapa-evropy.webp", hdr_y="52%") + body + FOOT + "</body>\n</html>\n")
 
 
 def rivers_page():
     path = "/slepa-mapa/reky-cr/"
-    nav, bc = crumbs([("Hejtman", "/"), ("Denní hry", "/denni-hry/"), ("Řeky Česka", None)])
+    nav, bc = crumbs([("Hejtman", "/"), ("Slepé mapy", "/slepa-mapa/"), ("Řeky Česka", None)])
     h = kraje["h"]
     kr = "".join(f'<path class="kraj" d="{k["d"]}"/>' for k in kraje["kraje"])
     clip = "".join(f'<path d="{k["d"]}"/>' for k in kraje["kraje"])
@@ -476,8 +488,10 @@ def rivers_page():
     body = f'''{nav}
 <div class="wrap wide">
 <main>
+  <div class="intro">
   <h1 class="page-h1">Slepá mapa řek Česka</h1>
   <p>Klepni na řeku, která je napsaná nad mapou. Na mapě je {len(names)} hlavních řek: {", ".join(names)}. Druhý omyl ti řeku ukáže.</p>
+  </div>
   <section class="kmapa" id="kmapa" data-kind="reky">
     <div class="km-bar"><div class="km-modes" role="group" aria-label="Režim"></div><div class="km-stat"><span data-el="ok">0</span> · <span data-el="time">0:00</span></div></div>
     <p class="km-prompt" data-el="prompt" aria-live="polite">Klepni na <strong>Spustit</strong>.</p>
@@ -496,12 +510,12 @@ def rivers_page():
 '''
     write("slepa-mapa/reky-cr/index.html", head("Slepá mapa řek Česka online · Hejtman",
           "Slepá mapa řek České republiky zdarma: najdi Vltavu, Labe, Odru, Moravu a další řeky na čas. Procvičování zeměpisu online.",
-          path, "Řeky Česka na slepé mapě", "Najdeš Vltavu, Odru i Svitavu?", "/assets/img/og/slepa-mapa-reky.jpg", [bc, ld]) + body + FOOT + "</body>\n</html>\n")
+          path, "Řeky Česka na slepé mapě", "Najdeš Vltavu, Odru i Svitavu?", "/assets/img/og/slepa-mapa-reky.jpg", [bc, ld], hdr="/assets/img/denni/reky-ceska.webp", hdr_y="58%") + body + FOOT + "</body>\n</html>\n")
 
 
 def weekly_page():
     path = "/kviz-tydne/"
-    nav, bc = crumbs([("Hejtman", "/"), ("Denní hry", "/denni-hry/"), ("Kvíz týdne", None)])
+    nav, bc = crumbs([("Hejtman", "/"), ("Kvízy", "/kviz/"), ("Kvíz týdne", None)])
     name, qs, roz = TYDNY[0]
     static = "".join(f'<li><p class="q">{E(q)}</p><details><summary>Odpověď</summary><p><strong>{E(a)}</strong>. {E(n)}</p></details></li>' for q, a, n in qs)
     pd = {"url": SITE + path, "start": START_WEEK, "weeks": [{"name": n, "q": [list(x) for x in q], "r": list(r)} for n, q, r in TYDNY]}
@@ -510,9 +524,11 @@ def weekly_page():
     body = f'''{nav}
 <div class="wrap">
 <main>
-  <p class="hra-kicker no-print">Každé pondělí nová sada</p>
-  <h1 class="page-h1 no-print">Kvíz týdne: 10 otázek pro hospodu, třídu i rodinu</h1>
-  <p class="no-print">Deset nových otázek každý týden a rozstřel na konec. Promítni je na plátno nebo televizi, vytiskni týmům listy na odpovědi a moderátorovi klíč. Hodí se do hospodského kvízu, do hodiny dějepisu i na rodinnou oslavu.</p>
+  <div class="intro no-print">
+  <p class="hra-kicker">Každé pondělí nová sada</p>
+  <h1 class="page-h1">Kvíz týdne: 10 otázek pro hospodu, třídu i rodinu</h1>
+  <p>Deset nových otázek každý týden a rozstřel na konec. Promítni je na plátno nebo televizi, vytiskni týmům listy na odpovědi a moderátorovi klíč. Hodí se do hospodského kvízu, do hodiny dějepisu i na rodinnou oslavu.</p>
+  </div>
   <section class="kt" id="kt" aria-live="polite">
     <div class="kt-head no-print"><p class="kt-week" data-el="week">Týden 1 · {E(name)}</p>
       <div class="kt-actions">
@@ -547,7 +563,7 @@ def weekly_page():
 '''
     write("kviz-tydne/index.html", head("Kvíz týdne: 10 otázek pro hospodský kvíz zdarma · Hejtman",
           "Kvíz týdne zdarma: každé pondělí 10 nových otázek o Česku s rozstřelem. Promítání pro moderátora, listy k vytištění a klíč s odpověďmi.",
-          path, "Kvíz týdne", "10 nových otázek každé pondělí. Promítni, vytiskni, hraj.", "/assets/img/og/kviz-tydne.jpg", [bc, ld]) + body + FOOT + "</body>\n</html>\n")
+          path, "Kvíz týdne", "10 nových otázek každé pondělí. Promítni, vytiskni, hraj.", "/assets/img/og/kviz-tydne.jpg", [bc, ld], hdr="/assets/img/denni/kviz-tydne.webp", hdr_y="26%") + body + FOOT + "</body>\n</html>\n")
 
 
 def main():
@@ -558,12 +574,19 @@ def main():
         orders[m] = schedule(len(its), 1000 + i)
         report.append(f"{m}: {len(its)} položek" + (f", vynecháno {len(sk)}: " + "; ".join(sk) if sk else ""))
     orders = avoid_clash(orders, lists)
-    for m in ORDER:
+    for m in AKTIVNI:
         game_page(m, lists[m], orders[m])
         vyzva_pages(m)
-    hub_page(); europe_page(); rivers_page(); weekly_page()
-    print("\n".join(report))
-    print("hotovo: 4 denní hry, 28 stránek výzev, rozcestník, Evropa, řeky, Kvíz týdne")
+    # Vypnuté hry a rozcestník nesmí na webu zůstat po starém buildu.
+    import shutil
+    off = [GAMES[m]["path"].strip("/") for m in ORDER if m not in AKTIVNI] + ([] if HUB else ["denni-hry"])
+    for d in off:
+        shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
+    if HUB:
+        hub_page()
+    europe_page(); rivers_page(); weekly_page()
+    print("\n".join(r for r, m in zip(report, ORDER) if m in AKTIVNI))
+    print(f"hotovo: denní hry {', '.join(AKTIVNI)} ({len(AKTIVNI) * len(VYZVA)} stránek výzev){', rozcestník' if HUB else ''}, Evropa, řeky, Kvíz týdne")
 
 
 if __name__ == "__main__":
