@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nahlásit chybu nebo přání · Hejtman</title>
+<meta name="description" content="Narazili jste ve hře Hejtman na chybu, nebo vám něco chybí? Napište nám to pár slovy.">
+<link rel="canonical" href="https://hejtman.eu/nahlasit-chybu/">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#022419">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Hejtman">
+<meta property="og:title" content="Nahlásit chybu nebo přání · Hejtman">
+<meta property="og:description" content="Narazili jste na chybu, nebo vám něco chybí? Napište nám to.">
+<meta property="og:url" content="https://hejtman.eu/nahlasit-chybu/">
+<meta property="og:image" content="https://hejtman.eu/assets/img/og.jpg">
+<link rel="preload" as="image" href="/assets/img/hlaseni/pisarna-720.webp" imagesrcset="/assets/img/hlaseni/pisarna-720.webp 720w, /assets/img/hlaseni/pisarna.webp 1200w" imagesizes="(max-width:860px) 100vw, 820px">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/hlaseni.css">
+</head>
+<body>
+<header class="hl-head">
+  <a href="/"><img class="erb" src="/assets/img/ikona.webp" alt="" width="96" height="96"></a>
+  <h1><a href="/">Hejtman</a></h1>
+  <p class="tag">Věděním dobývej panství</p>
+</header>
+
+<nav>
+  <a href="/podminky/">Podmínky služby</a>
+  <a href="/nakupy/">Nákupy a reklamace</a>
+  <a href="/soukromi/">Ochrana soukromí</a>
+  <a href="/smazani-uctu/">Smazání účtu</a>
+  <a href="/podpora/">Podpora</a>
+</nav>
+
+<div class="wrap">
+<main class="hl">
+
+  <figure class="hl-malba">
+    <img src="/assets/img/hlaseni/pisarna-720.webp" srcset="/assets/img/hlaseni/pisarna-720.webp 720w, /assets/img/hlaseni/pisarna.webp 1200w" sizes="(max-width:860px) 100vw, 820px" alt="Písárna na hradě: otevřená kniha, brk v kalamáři a zapečetěný list" width="1200" height="900">
+    <figcaption>
+      <p class="kicker">Písárna hejtmanství</p>
+      <h2>Nahlásit chybu nebo přání</h2>
+    </figcaption>
+  </figure>
+
+  <p class="hl-lead">Něco ve hře nefunguje, nebo vám něco chybí? Každou zprávu čteme a děkujeme za ni.</p>
+
+  <form id="hl-form" class="hl-form" novalidate>
+    <div class="hl-field">
+      <label for="hl-desc">Co bychom měli opravit nebo zlepšit?</label>
+      <textarea id="hl-desc" name="description" rows="6" maxlength="4000" required
+        placeholder="Například: Po dobytí hradu se mi zasekla mapa. Nebo: Chtěl bych hrát ve dvou na jednom telefonu."></textarea>
+      <p class="hl-err" id="hl-desc-err" hidden>Napište prosím aspoň pár slov.</p>
+    </div>
+
+    <div class="hl-field">
+      <label for="hl-email">E-mail <span class="hl-opt">nepovinné</span></label>
+      <input id="hl-email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" aria-describedby="hl-email-hint">
+      <p class="hl-hint hl-hint-after" id="hl-email-hint">Jen když chcete odpověď. Nic jiného vám posílat nebudeme.</p>
+      <p class="hl-err" id="hl-email-err" hidden>Tahle adresa nevypadá úplně správně.</p>
+    </div>
+
+    <!-- Past na roboty: člověk pole nevidí ani na něj nedojde tabulátorem -->
+    <div class="hl-trap" aria-hidden="true">
+      <label for="hl-web">Web</label>
+      <input id="hl-web" name="web" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="hl-actions">
+      <button type="submit" class="hl-send" id="hl-send">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-6-8-2Z"/><path d="m12 14 8-10"/></svg>
+        <span>Odeslat</span>
+      </button>
+      <p class="hl-status" id="hl-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <p class="hl-privacy muted">Zprávu uchováváme do vyřízení, nejdéle 2 roky. Jak s ní nakládáme, popisují <a href="/soukromi/#udaje">Zásady ochrany osobních údajů</a>. Chybnou otázku nahlásíte nejrychleji přímo ve hře, nákupy a reklamace řeší <a href="/podpora/">Podpora</a>.</p>
+  </form>
+
+  <section class="hl-done" id="hl-done" hidden tabindex="-1" aria-labelledby="hl-done-title">
+    <img src="/assets/img/hlaseni/holubnik.webp" alt="" width="200" height="200">
+    <h2 id="hl-done-title">Zpráva odletěla</h2>
+    <p id="hl-done-text">Děkujeme, že jste si našli chvilku. Podíváme se na to.</p>
+    <p class="muted" id="hl-done-mail" hidden>Až bude co říct, ozveme se na váš e-mail.</p>
+    <p class="hl-done-actions">
+      <button type="button" class="hl-again" id="hl-again">Poslat další</button>
+      <a class="hl-back" href="/">Zpět na úvod</a>
+    </p>
+  </section>
+
+  <noscript><p class="box">Formulář potřebuje zapnutý JavaScript. Hlášení můžete poslat i e-mailem na <a href="mailto:vaclav@dyzi.cz?subject=Hl%C3%A1%C5%A1en%C3%AD%20chyby">vaclav@dyzi.cz</a>.</p></noscript>
+
+</main>
+
+<footer>
+  <p class="links"><a href="/">Hejtman</a> <a href="/podminky/">Podmínky služby</a> <a href="/nakupy/">Nákupy a reklamace</a> <a href="/soukromi/">Ochrana soukromí</a> <a href="/smazani-uctu/">Smazání účtu</a> <a href="/podpora/">Podpora</a></p>
+  <p>© 2026 Hejtman · DyZi s.r.o.</p>
+  <p class="ident">Provozovatel: DyZi s.r.o., IČO 21365792 · <a href="/podpora/">Údaje o provozovateli a kontakt</a></p>
+</footer>
+</div>
+<script src="/assets/js/hlaseni.js" defer></script>
+</body>
+</html>
