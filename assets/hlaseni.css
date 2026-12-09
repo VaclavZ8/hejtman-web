@@ -16,15 +16,11 @@ main.hl > :not(.hl-malba){margin-left:34px; margin-right:34px;}
 .hl-malba h2{margin:0; padding:0; border:0; color:var(--cream); font-size:clamp(30px,5vw,44px); text-shadow:0 3px 16px rgba(0,0,0,.45);}
 
 .hl-lead{font-size:19px; margin-top:22px;}
-.hl-tip{margin-top:4px;}
 
 /* Formulář */
 .hl-form{margin-top:22px;}
 .hl-form fieldset{border:0; margin:0; padding:0; min-width:0;}
 .hl-form legend{padding:0; font-weight:700; font-size:17px; color:var(--ink); margin-bottom:8px;}
-.hl-group{margin-top:26px !important; padding-top:20px !important; border-top:1px solid var(--line) !important;}
-.hl-group > legend{float:left; width:100%; margin-bottom:12px;}
-.hl-group > legend + *{clear:both;}
 .hl-field{margin:0 0 16px;}
 .hl-field label{display:block; font-weight:700; margin-bottom:4px;}
 .hl-opt{font-weight:400; font-size:14px; color:var(--inkSoft); margin-left:4px;}
@@ -33,7 +29,7 @@ main.hl > :not(.hl-malba){margin-left:34px; margin-right:34px;}
   display:block; width:100%; font:inherit; font-size:17px; color:var(--ink);
   background:var(--canvas); border:1px solid #C9C3B3; border-radius:12px; padding:11px 13px; min-height:48px;
   transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;}
-.hl-field textarea{resize:vertical; line-height:1.5; min-height:120px;}
+.hl-field textarea{resize:vertical; line-height:1.5; min-height:150px;}
 .hl-field select{appearance:none; -webkit-appearance:none; padding-right:40px;
   background:var(--canvas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23183D35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 15px center/14px 9px no-repeat;}
 .hl-field input::placeholder,.hl-field textarea::placeholder{color:#8C948C;}
@@ -41,9 +37,6 @@ main.hl > :not(.hl-malba){margin-left:34px; margin-right:34px;}
   border-color:var(--forest); box-shadow:0 0 0 3px rgba(194,161,90,.45);}
 .hl-field [aria-invalid=true]{border-color:var(--wax);}
 .hl-err{margin:6px 0 0; color:var(--wax); font-size:15px; font-weight:700;}
-.hl-count{margin:4px 0 0; text-align:right; font-size:13px;}
-.hl-row{display:grid; grid-template-columns:1fr 1fr; gap:0 14px;}
-.hl-row .hl-field{margin-bottom:8px;}
 
 /* Chyba / přání jako dvě karty */
 .hl-kind{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:22px !important;}
@@ -61,9 +54,10 @@ main.hl > :not(.hl-malba){margin-left:34px; margin-right:34px;}
 .hl-choice input:focus-visible + span{outline:3px solid var(--brass); outline-offset:2px;}
 
 .hl-trap{position:absolute !important; left:-9999px; width:1px; height:1px; overflow:hidden;}
-.hl-privacy{margin-top:22px; line-height:1.5;}
+.hl-hint-after{margin:6px 0 0;}
+.hl-privacy{margin-top:20px; line-height:1.5;}
 
-.hl-actions{display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin-top:8px;}
+.hl-actions{display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin-top:22px;}
 .hl-send{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:12px 26px;
   font:inherit; font-weight:700; font-size:18px; color:var(--surface); background:var(--forest);
   border:0; border-radius:14px; cursor:pointer; box-shadow:0 6px 16px rgba(2,36,25,.22);
@@ -88,8 +82,6 @@ main.hl > :not(.hl-malba){margin-left:34px; margin-right:34px;}
 .hl-again{background:var(--forest); color:var(--surface); border:0;}
 .hl-back{background:transparent; color:var(--forest); border:1px solid var(--line);}
 
-[data-kind=prani] [data-only=chyba]{display:none;}
-
 @media(max-width:600px){
   .hl-head{padding:18px 16px 14px;}
   .hl-head .erb{width:44px; height:44px;}
@@ -109,5 +101,4 @@ main.hl > :not(.hl-malba){margin-left:34px; margin-right:34px;}
   .hl-actions{flex-direction:column; align-items:stretch;}
   .hl-status{text-align:center;}
 }
-@media(max-width:360px){ .hl-row{grid-template-columns:1fr;} }
 @media(prefers-reduced-motion:reduce){ .hl-field input,.hl-field select,.hl-field textarea,.hl-choice span,.hl-send{transition:none;} }
