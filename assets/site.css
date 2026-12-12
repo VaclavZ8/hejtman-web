@@ -115,17 +115,16 @@ footer .ident{max-width:640px; margin:6px auto 0; line-height:1.5;}
 .ico{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; flex:none;}
 .kicker{margin:0 0 8px; color:var(--wax); font-family:var(--sc); font-weight:700; font-size:17px; letter-spacing:.02em;}
 
-/* Úvod: malba ze hry pod zeleným závojem, text vlevo */
+/* Úvodní ilustrace a ztmavení pod textem */
 .hero{position:relative; text-align:left; padding:0; border:0;
+  --malba:url(/assets/img/malba-rytir.jpg);
   background:
-    linear-gradient(90deg, var(--deep) 0%, rgba(2,36,25,.94) 34%, rgba(2,36,25,.55) 62%, rgba(2,36,25,.2) 100%),
-    linear-gradient(180deg, rgba(2,36,25,.15) 55%, var(--deep) 100%),
-    url(/assets/img/malba-souboj.jpg) 72% 22%/cover no-repeat var(--deep);
-  /* WebP je o třetinu menší; starší prohlížeče tenhle řádek přeskočí a vezmou JPEG výš. */
-  background:
-    linear-gradient(90deg, var(--deep) 0%, rgba(2,36,25,.94) 34%, rgba(2,36,25,.55) 62%, rgba(2,36,25,.2) 100%),
-    linear-gradient(180deg, rgba(2,36,25,.15) 55%, var(--deep) 100%),
-    image-set(url(/assets/img/malba-souboj.webp) type("image/webp"), url(/assets/img/malba-souboj.jpg) type("image/jpeg")) 72% 22%/cover no-repeat var(--deep);}
+    linear-gradient(90deg, rgba(2,27,21,.91), rgba(2,27,21,.72) 28%, rgba(2,27,21,.32) 46%, transparent 65%),
+    linear-gradient(180deg, transparent 56%, var(--deep) 100%),
+    var(--malba) 74% 25%/cover no-repeat var(--deep);}
+@supports (background-image:image-set(url("") type("image/webp"))){
+  .hero{--malba:image-set(url(/assets/img/malba-rytir.webp) type("image/webp"), url(/assets/img/malba-rytir.jpg) type("image/jpeg"));}
+}
 .hero-in{max-width:1120px; margin:0 auto; padding:84px 24px 76px;}
 .hero .erb{width:104px; height:104px; margin:0 0 26px;}
 .hero .kicker{color:var(--brassLight);}
@@ -134,14 +133,15 @@ footer .ident{max-width:640px; margin:6px auto 0; line-height:1.5;}
   font-size:clamp(26px,3.4vw,36px); line-height:1.1; margin:18px 0 0;}
 .hero .lead{max-width:470px; margin:14px 0 0; color:#DDE3D8; font-size:19px; line-height:1.5;}
 .stores{display:flex; gap:12px; flex-wrap:wrap; margin:30px 0 0;}
-.store{display:inline-flex; flex-direction:column; align-items:flex-start; min-width:186px;
-  padding:9px 20px 10px; border-radius:12px; text-decoration:none; text-align:left;
-  background:linear-gradient(180deg,#E7CF94,#C9A85E); color:var(--deep);
-  box-shadow:0 8px 20px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.45);
-  transition:transform .15s ease, box-shadow .15s ease;}
-.store:hover{transform:translateY(-2px); box-shadow:0 12px 26px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.45);}
-.store small{font-size:13px; line-height:1.2; color:#3D3A22;}
-.store span{font-size:21px; font-weight:700; line-height:1.25;}
+.store{display:inline-flex; align-items:center; justify-content:center; gap:10px; min-width:175px;
+  min-height:60px; padding:10px 16px; border:1px solid #CCAF79; border-radius:10px;
+  background:#070A09; color:white; text-decoration:none; text-align:left;
+  font:500 22px/1.08 Arial,sans-serif; letter-spacing:-.045em; white-space:nowrap;
+  box-shadow:0 3px 10px rgba(0,0,0,.2); transition:transform .15s ease, border-color .15s ease;}
+.store:hover{transform:translateY(-2px); border-color:white;}
+.store small{display:block; font-size:12px; line-height:1.25; letter-spacing:.01em;}
+.store svg{width:30px; height:32px; flex:none;}
+.store:first-child svg{width:35px; height:35px;}
 .facts{list-style:none; display:flex; flex-wrap:wrap; gap:4px 22px; margin:22px 0 0; padding:0; color:#B9C6BC; font-size:16px;}
 .facts li{display:flex; align-items:center; gap:9px; margin:0;}
 .facts li::before{content:""; width:6px; height:6px; transform:rotate(45deg); background:var(--brass);}
@@ -199,19 +199,20 @@ main.land{padding:0; margin:0; border:0; border-radius:0; background:var(--canva
   .shots{margin:0 -18px; padding:6px 18px 30px; scroll-padding:0 18px;}
   .shot img{border-radius:13px;}
   .sec-head{margin-bottom:36px;}
-  .hero{background:
-    linear-gradient(180deg, rgba(2,36,25,.5) 0%, rgba(2,36,25,.86) 42%, var(--deep) 82%),
-    url(/assets/img/malba-bitva.jpg) 50% 0/100% auto no-repeat var(--deep);}
-  .hero{background:
-    linear-gradient(180deg, rgba(2,36,25,.5) 0%, rgba(2,36,25,.86) 42%, var(--deep) 82%),
-    image-set(url(/assets/img/malba-bitva.webp) type("image/webp"), url(/assets/img/malba-bitva.jpg) type("image/jpeg")) 50% 0/100% auto no-repeat var(--deep);}
+  .hero{--vyska-malby:clamp(265px,58vw,370px);
+    background:
+      linear-gradient(180deg, transparent 29%, var(--deep) 100%) 50% 0/100% var(--vyska-malby) no-repeat,
+      var(--malba) 83% 0/auto var(--vyska-malby) no-repeat var(--deep);}
   .hero-in{padding:150px 20px 48px;}
 }
 @media(max-width:600px){
   .hero-in{padding:120px 18px 40px;}
   .hero .erb{width:84px; height:84px; margin-bottom:20px;}
   .hero .lead{font-size:17px;}
-  .store{min-width:0; flex:1 1 150px;}
+  .stores{gap:10px;}
+  .store{min-width:0; flex:1 1 136px; gap:6px; min-height:54px; padding:9px 5px; font-size:clamp(16px,5vw,19px);}
+  .store svg{width:25px; height:28px;}
+  .store:first-child svg{width:29px; height:29px;}
   .goal{flex-direction:column; gap:8px; margin-top:52px;}
   .modes{grid-template-columns:repeat(2,1fr); gap:10px;}
   .modes li{padding:18px 10px 16px;}
