@@ -3,7 +3,7 @@
    Měří jen ostrý web, ne náhledy ani localhost. Kliknutí do App Storu a Google Play se počítá jako událost „Do obchodu“. */
 (function () {
   "use strict";
-  var UMAMI_WEBSITE_ID = "";
+  var UMAMI_WEBSITE_ID = "392ddf92-5a32-407b-bf29-406c8ba4395f";
   if (!UMAMI_WEBSITE_ID || location.hostname !== "hejtman.eu") return;
   var um = document.createElement("script");
   um.defer = true;
