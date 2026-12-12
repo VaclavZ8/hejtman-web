@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pozvánka do Hejtmana</title>
+<meta name="description" content="Přítel tě zve do Hejtmana, vědomostní hry ze středověkého Českého království. Otevři pozvánku ve hře a budete rovnou přátelé.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#022419">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Hejtman">
+<meta property="og:title" content="Pozvánka do Hejtmana">
+<meta property="og:description" content="Otevři pozvánku a budeme ve hře rovnou přátelé.">
+<meta property="og:url" content="https://hejtman.eu/p/">
+<meta property="og:image" content="https://hejtman.eu/assets/img/og.jpg">
+<link rel="preload" href="/assets/fonts/grenze-gotisch-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+/* Pozvánka přítele (hejtman.eu/p/?k=KOD). Kód vysvětluje docs/friend-invites.md v repu hejtman. */
+.invite{min-height:100vh; display:flex; align-items:center;}
+.invite .hero-in{width:100%; padding:48px 22px 56px; max-width:560px;}
+.invite .erb{width:88px; height:88px; margin:0 0 18px;}
+.invite h1{font-size:clamp(54px,14vw,84px);}
+.invite .lead{max-width:none;}
+.step{margin:26px 0 0; padding:18px 18px 16px; border:1px solid rgba(227,201,138,.35); border-radius:14px; background:rgba(2,27,21,.72);}
+.step h2{margin:0 0 6px; padding:0; border:0; font-family:var(--sc); font-weight:700; font-size:18px; color:var(--brassLight);}
+.step p{margin:6px 0 0; color:#DDE3D8; font-size:16px; line-height:1.5;}
+.step .stores{margin:14px 0 0;}
+.open{display:flex; align-items:center; justify-content:center; min-height:56px; margin:12px 0 0; border-radius:12px;
+  background:var(--cream); color:var(--deep); font-weight:700; font-size:18px; text-decoration:none;}
+.open:hover,.open:focus{background:white;}
+.code{display:inline-block; margin:2px 0; padding:4px 12px; border-radius:8px; background:var(--cream); color:var(--deep);
+  font:700 24px/1.3 ui-monospace,Menlo,Consolas,monospace; letter-spacing:.08em; user-select:all;}
+.step strong{color:var(--cream);}
+.note{color:#A9B7AE !important; font-size:14px !important;}
+[hidden]{display:none !important;}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-apple" viewBox="0 0 24 24" fill="currentColor"><path d="M17.1 12.7c.02-2.22 1.82-3.47 1.9-3.53-1.09-1.63-2.82-1.91-3.42-1.94-1.44-.16-2.83.86-3.56.86-.75 0-1.88-.85-3.09-.82-1.6.03-3.09.96-3.91 2.4-1.69 2.92-.43 7.24 1.18 9.59.8 1.14 1.73 2.42 2.95 2.37 1.18-.05 1.62-.76 3.06-.76 1.41 0 1.83.76 3.06.73 1.27-.02 2.08-1.14 2.85-2.29.94-1.32 1.32-2.61 1.33-2.67-.03-.01-2.32-.89-2.35-3.94ZM14.73 5.68c.66-.82 1.11-1.94.98-3.07-.97.04-2.18.67-2.88 1.48-.62.71-1.17 1.87-1.02 2.94 1.09.09 2.21-.56 2.92-1.35Z" transform="translate(-1.3,-1.4) scale(1.11)"/></symbol>
+  <symbol id="i-google" viewBox="0 0 26 28"><path fill="#48bafb" d="M1 1.4v25.2L14 14z"/><path fill="#43cd81" d="M1.6.7 14.7 13.4l3.8-3.9L3.8.9Q2.7.2 1.6.7"/><path fill="#ffca42" d="M15.3 14l4-4L24 12.6q2 1.4 0 2.8L19.3 18Z"/><path fill="#f45357" d="M1.6 27.3 14.7 14.6l3.8 3.9L3.8 27.1q-1.1.7-2.2.2"/></symbol>
+</svg>
+
+<header class="hero invite">
+<div class="hero-in">
+  <a href="/"><img class="erb" src="/assets/img/ikona.webp" alt="Hejtman" width="88" height="88"></a>
+  <p class="kicker">Pozvánka od přítele</p>
+  <h1>Hejtman</h1>
+  <p class="lead">Vědomostní hra ze středověkých Čech. Otevři pozvánku ve hře a budete rovnou přátelé.</p>
+
+  <section class="step" id="has-app">
+    <h2>Hru už máš</h2>
+    <a class="open" id="open" href="/">Otevřít pozvánku ve hře</a>
+  </section>
+
+  <section class="step" id="no-app">
+    <h2>Hru ještě nemáš</h2>
+    <p id="android-text" hidden>Stáhni si ji zdarma. Pozvánka se po prvním spuštění doplní sama.</p>
+    <p id="other-text">Stáhni si ji zdarma. Po založení rodu otevři <strong>Přátelé</strong> → <strong>Mám kód od přítele</strong> a zadej:</p>
+    <p id="code-line"><span class="code" id="code">…</span></p>
+    <div class="stores">
+      <a class="store" id="ios" href="https://apps.apple.com/cz/app/hejtman/id6791612459"><svg aria-hidden="true" focusable="false"><use href="#i-apple"/></svg><span><small>Stáhnout v</small>App Store</span></a>
+      <a class="store" id="android" href="https://play.google.com/store/apps/details?id=cz.hejtman.app"><svg aria-hidden="true" focusable="false"><use href="#i-google"/></svg><span><small>Získat na</small>Google Play</span></a>
+    </div>
+    <p class="note" id="copied" hidden>Kód je zkopírovaný.</p>
+  </section>
+
+  <p class="note" id="bad" hidden>Tahle pozvánka je neúplná. Požádej přítele, ať ti ji pošle znovu.</p>
+</div>
+</header>
+
+<script>
+(function () {
+  // installFill: true až vyjde build hry, který po instalaci sám přečte kód (Android z Google Play, iOS ze schránky).
+  // Do té doby stránka ukazuje kód k ručnímu zadání na všech telefonech.
+  var CONFIG = { installFill: false };
+  var PLAY = "https://play.google.com/store/apps/details?id=cz.hejtman.app";
+  var params = new URLSearchParams(location.search);
+  var raw = (params.get("k") || location.hash.replace(/^#k?=?/, "") || "").toUpperCase().replace(/[\s-]/g, "");
+  var code = /^[A-HJ-NP-Z2-9]{8}$/.test(raw) ? raw : null;
+  var $ = function (id) { return document.getElementById(id); };
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+
+  if (!code) {
+    $("has-app").hidden = true; $("code-line").hidden = true; $("other-text").hidden = true; $("bad").hidden = false;
+    return;
+  }
+  var pretty = code.slice(0, 4) + "-" + code.slice(4);
+  $("code").textContent = pretty;
+
+  // Google Play hands this referrer to the game after installation; the game reads the code from it.
+  var play = PLAY + "&referrer=" + encodeURIComponent("invite=" + code);
+  $("android").href = play;
+  if (android) {
+    // One button for both cases: opens the game, or Google Play when it is not installed.
+    $("open").href = "intent://p/" + code + "#Intent;scheme=hejtman;package=cz.hejtman.app;S.browser_fallback_url="
+      + encodeURIComponent(play) + ";end";
+    $("ios").hidden = true;
+    if (CONFIG.installFill) { $("android-text").hidden = false; $("other-text").hidden = true; $("code-line").hidden = true; }
+  } else {
+    $("open").href = "hejtman://p/" + code;
+    if (ios) $("android").hidden = true;
+  }
+
+  // The App Store keeps nothing for the game, so the code also goes to the clipboard on the way there.
+  $("ios").addEventListener("click", function () {
+    try {
+      if (navigator.clipboard) navigator.clipboard.writeText("Hejtman pozvánka " + pretty).then(function () { $("copied").hidden = false; });
+    } catch (e) { /* the code stays on the page */ }
+  });
+})();
+</script>
+<script src="/assets/js/mereni.js" defer></script>
+</body>
+</html>
