@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["X47D2W9YN6.cz.hejtman.app"],
+        "components": [{ "/": "/p/*", "comment": "Pozvánka od přítele otevře hru" }],
+        "appID": "X47D2W9YN6.cz.hejtman.app",
+        "paths": ["/p/*"]
+      }
+    ]
+  }
+}
