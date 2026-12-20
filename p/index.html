@@ -71,9 +71,10 @@
 
 <script>
 (function () {
-  // installFill: true až vyjde build hry, který po instalaci sám přečte kód (Android z Google Play, iOS ze schránky).
-  // Do té doby stránka radí po instalaci otevřít odkaz znovu (kód se nikde neopisuje).
-  var CONFIG = { installFill: false };
+  // installFill: hra z Google Play (od verze 1.1.2) po instalaci sama přečte kód z odkazu do obchodu.
+  // iosClipboard: true až hra na iPhonu začne číst schránku (v aplikaci IOS_CLIPBOARD_INVITE, zatím vypnuto).
+  // Bez nich stránka radí po instalaci otevřít odkaz znovu (kód se nikde neopisuje).
+  var CONFIG = { installFill: true, iosClipboard: false };
   var PLAY = "https://play.google.com/store/apps/details?id=cz.hejtman.app";
   var params = new URLSearchParams(location.search);
   var raw = (params.get("k") || location.hash.replace(/^#k?=?/, "") || "").toUpperCase().replace(/[\s-]/g, "");
@@ -103,10 +104,10 @@
     if (ios) $("android").hidden = true;
   }
 
-  // The App Store keeps nothing for the game, so with installFill the code goes to the clipboard on the way there
+  // The App Store keeps nothing for the game, so with iosClipboard the code goes to the clipboard on the way there
   // (the game built for it reads it once after installation).
   $("ios").addEventListener("click", function () {
-    if (!CONFIG.installFill) return;
+    if (!CONFIG.iosClipboard) return;
     try { if (navigator.clipboard) navigator.clipboard.writeText("Hejtman pozvánka " + pretty); } catch (e) { /* nothing to keep */ }
   });
 })();

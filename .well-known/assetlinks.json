@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "cz.hejtman.app",
+      "sha256_cert_fingerprints": [
+        "D9:4D:53:FA:40:83:04:8E:45:11:C9:04:CD:61:96:37:67:3D:47:99:70:3A:EC:FF:88:6D:19:E3:1E:49:B8:CC",
+        "7D:54:B8:74:19:69:06:97:7A:69:72:1E:0B:C8:A5:11:08:9A:01:05:98:04:FA:47:7A:FC:68:36:69:DE:85:65"
+      ]
+    }
+  }
+]
