@@ -10,6 +10,13 @@
   um.src = "https://cloud.umami.is/script.js";
   um.setAttribute("data-website-id", UMAMI_WEBSITE_ID);
   um.setAttribute("data-domains", "hejtman.eu");
+  // Adresa pozvánky (/p/?k=KOD) nese osobní kód hráče: do měření jde jen /p/ bez parametrů.
+  // Kód přímo v cestě (/p/KOD končí na stránce 404) se neměří vůbec.
+  if (/^\/p(\/|$)/.test(location.pathname)) {
+    if (!/^\/p\/?(index\.html)?$/.test(location.pathname)) return;
+    um.setAttribute("data-exclude-search", "true");
+    um.setAttribute("data-exclude-hash", "true");
+  }
   document.head.appendChild(um);
 
   // Kliknutí do obchodu: kolik lidí z webu odešlo stáhnout hru a z které stránky.
