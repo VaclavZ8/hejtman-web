@@ -23,7 +23,7 @@ main.hl > :not(.hl-malba){margin-left:34px; margin-right:34px;}
 .hl-field label{display:block; font-weight:700; margin-bottom:4px;}
 .hl-opt{font-weight:400; font-size:14px; color:var(--inkSoft); margin-left:4px;}
 .hl-hint{margin:-2px 0 6px; font-size:14px; color:var(--inkSoft); line-height:1.45;}
-.hl-field input[type=text],.hl-field input[type=email],.hl-field textarea{
+.hl-field input[type=text],.hl-field input[type=email],.hl-field select,.hl-field textarea{
   display:block; width:100%; font:inherit; font-size:17px; color:var(--ink);
   background:var(--canvas); border:1px solid #C9C3B3; border-radius:12px; padding:11px 13px; min-height:48px;
   transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;}
@@ -78,3 +78,10 @@ main.hl > :not(.hl-malba){margin-left:34px; margin-right:34px;}
   .hl-status{text-align:center;}
 }
 @media(prefers-reduced-motion:reduce){ .hl-field input,.hl-field textarea,.hl-send{transition:none;} }
+
+/* Odstoupení od smlouvy (/odstoupeni/) */
+main.od{padding-top:26px;}
+.od [hidden]{display:none;}
+.od-check:focus{outline:none;}
+.od-receipt{white-space:pre-wrap; overflow-wrap:anywhere; font:inherit;}
+.od-check .hl-back{justify-content:center; font-family:inherit;}

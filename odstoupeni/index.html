@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odstoupit od smlouvy · Hejtman</title>
+<meta name="description" content="Odstoupení od nákupu ve hře Hejtman do 14 dnů, bez udání důvodu.">
+<link rel="canonical" href="https://hejtman.eu/odstoupeni/">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#022419">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Hejtman">
+<meta property="og:title" content="Odstoupit od smlouvy · Hejtman">
+<meta property="og:description" content="Odstoupení od nákupu do 14 dnů, bez udání důvodu.">
+<meta property="og:url" content="https://hejtman.eu/odstoupeni/">
+<meta property="og:image" content="https://hejtman.eu/assets/img/og.jpg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/hlaseni.css">
+</head>
+<body>
+<header class="hl-head">
+  <a href="/"><img class="erb" src="/assets/img/ikona.webp" alt="" width="96" height="96"></a>
+  <h1><a href="/">Hejtman</a></h1>
+  <p class="tag">Věděním dobývej panství</p>
+</header>
+
+<div class="wrap">
+<main class="hl od">
+
+  <h2>Odstoupit od smlouvy</h2>
+  <p class="hl-lead">Od nákupu ve hře můžete odstoupit do 14 dnů bez udání důvodu. Co vám vrátíme, popisuje <a href="/nakupy/#odstoupeni">článek 7</a>.</p>
+
+  <form id="od-form" class="hl-form" novalidate>
+    <div class="hl-field">
+      <label for="od-name">Jméno a příjmení</label>
+      <input id="od-name" name="name" type="text" maxlength="200" autocomplete="name" required>
+      <p class="hl-err" id="od-name-err" hidden>Napište prosím své jméno a příjmení.</p>
+    </div>
+    <div class="hl-field">
+      <label for="od-product">Co jste koupili</label>
+      <select id="od-product" name="product" required>
+        <option value="">Vyberte nákup</option>
+        <option value="zlataky">Balíček zlaťáků</option>
+        <option value="premium_mesic">Prémium – měsíční</option>
+        <option value="premium_rok">Prémium – roční</option>
+        <option value="premium_jednorazove">Jednorázové prémium</option>
+      </select>
+      <p class="hl-err" id="od-product-err" hidden>Vyberte prosím nákup.</p>
+    </div>
+    <div class="hl-field">
+      <label for="od-ref">Číslo objednávky</label>
+      <input id="od-ref" name="ref" type="text" maxlength="200" autocomplete="off" required aria-describedby="od-ref-hint">
+      <p class="hl-hint hl-hint-after" id="od-ref-hint">Najdete ho na dokladu od Applu nebo Googlu. Když ho nemáte, napište datum nákupu a název rodu.</p>
+      <p class="hl-err" id="od-ref-err" hidden>Napište prosím číslo objednávky, nebo datum nákupu a název rodu.</p>
+    </div>
+    <div class="hl-field">
+      <label for="od-email">E-mail pro potvrzení</label>
+      <input id="od-email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
+      <p class="hl-err" id="od-email-err" hidden>Tahle adresa nevypadá úplně správně.</p>
+    </div>
+    <div class="hl-actions">
+      <button type="submit" class="hl-send">Pokračovat</button>
+    </div>
+  </form>
+
+  <section id="od-check" class="od-check" hidden tabindex="-1" aria-labelledby="od-check-title">
+    <h3 id="od-check-title">Zkontrolujte a potvrďte</h3>
+    <p class="box" id="od-summary"></p>
+    <p>Prémium tím skončí a neutracené zlaťáky z tohoto nákupu odebereme. Obnovování předplatného zrušte ještě v App Store nebo Google Play.</p>
+    <div class="hl-actions">
+      <button type="button" class="hl-send" id="od-confirm">Potvrdit odstoupení od smlouvy</button>
+      <button type="button" class="hl-back" id="od-edit">Upravit údaje</button>
+    </div>
+    <p class="hl-status" id="od-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="od-done" class="od-check" hidden tabindex="-1" aria-labelledby="od-done-title">
+    <h3 id="od-done-title">Odstoupení jsme přijali</h3>
+    <pre class="box od-receipt" id="od-receipt"></pre>
+    <p>Potvrzení si uložte. Pošleme vám ho i e-mailem a napíšeme, jak peníze vrátíme.</p>
+    <div class="hl-actions"><button type="button" class="hl-send" id="od-save">Uložit potvrzení</button></div>
+  </section>
+
+  <noscript><p class="box">Formulář potřebuje zapnutý JavaScript. Odstoupit můžete i e-mailem na <a href="mailto:vaclav@dyzi.cz">vaclav@dyzi.cz</a>.</p></noscript>
+  <p class="hl-privacy muted">Údaje použijeme jen k vyřízení odstoupení, viz <a href="/soukromi/#nakupy">Ochrana soukromí</a>. Odstoupit můžete také e-mailem na <a href="mailto:vaclav@dyzi.cz">vaclav@dyzi.cz</a>.</p>
+
+</main>
+
+<footer>
+  <p>© 2026 Hejtman · DyZi s.r.o.</p>
+  <p class="ident">Provozovatel: DyZi s.r.o., IČO 21365792 · <a href="/podpora/">Údaje o provozovateli a kontakt</a></p>
+</footer>
+</div>
+<script src="/assets/js/odstoupeni.js" defer></script>
+</body>
+</html>
