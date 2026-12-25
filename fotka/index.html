@@ -29,6 +29,7 @@ body{background:var(--deep);}
 .photo button:focus-visible{outline:3px solid var(--brass); outline-offset:3px;}
 .photo .err{color:#FFC9BF; font-weight:700;}
 .photo .note{color:#A9B7AE; font-size:14px;}
+.photo .note a{color:var(--brassLight);}
 [hidden]{display:none !important;}
 </style>
 </head>
@@ -43,7 +44,7 @@ body{background:var(--deep);}
   <button type="button" id="send" hidden>Přidat k otázce</button>
   <button type="button" id="pick" hidden>Vybrat fotku</button>
   <button type="button" id="again" hidden>Zkusit znovu</button>
-  <p class="note" id="note" hidden>Fotku zmenšíme a smažeme z ní místo a čas pořízení. Uvidí ji jen hráči v místnosti, kde se sada hraje. Přidávej jen fotky, které smíš ukázat.</p>
+  <p class="note" id="note" hidden>Fotku zmenšíme a smažeme z ní místo a čas pořízení. Uvidí ji jen hráči v místnosti, kde se sada hraje. Přidávej jen fotky, které smíš ukázat. <a href="/soukromi/#obsah" target="_blank" rel="noopener noreferrer">Ochrana soukromí</a></p>
   <noscript><p class="err">Výběr fotky potřebuje zapnutý JavaScript.</p></noscript>
 </main>
 <script src="/assets/js/fotka.js" defer></script>
