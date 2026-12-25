@@ -14,7 +14,7 @@
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:site_name" content="Hejtman">
 <meta property="og:title" content="Zvládneš dnešní denní výzvu líp?">
-<meta property="og:description" content="Hejtman, vědomostní hra ze středověkých Čech. Osm otázek denně, pro všechny stejné.">
+<meta property="og:description" content="Hejtman, vědomostní hra ze středověkých Čech. Každý den nové otázky, pro všechny stejné.">
 <meta property="og:url" content="https://hejtman.eu/hrat/">
 <meta property="og:image" content="https://hejtman.eu/assets/img/og.jpg">
 <link rel="stylesheet" href="/assets/site.css">
@@ -25,14 +25,14 @@
  * Dokud něco z toho není hotové, vede na úvodní stránku.
  *
  * Zapnutí: storesLive = true, až je hra veřejně v App Storu i Google Play.
- *          webGameUrl = adresa webové hry (Vercel), až má být pro počítače.
+ *          webGameUrl = adresa hry v prohlížeči pro počítače.
  */
 (function () {
   var CONFIG = {
     storesLive: true,
     appStoreUrl: "https://apps.apple.com/cz/app/hejtman/id6791612459",
     googlePlayUrl: "https://play.google.com/store/apps/details?id=cz.hejtman.app",
-    webGameUrl: ""
+    webGameUrl: "https://hra.hejtman.eu/"
   };
 
   var ua = navigator.userAgent || "";
