@@ -142,6 +142,14 @@ footer .ident{max-width:640px; margin:6px auto 0; line-height:1.5;}
 .store small{display:block; font-size:12px; line-height:1.25; letter-spacing:.01em;}
 .store svg{width:30px; height:32px; flex:none;}
 .store:first-child svg{width:35px; height:35px;}
+/* Hra v prohlížeči: na počítači výrazné tlačítko, na telefonu jen odkaz pod obchody. */
+.web-play{margin:14px 0 0;}
+.web-play a{display:inline-flex; align-items:center; min-height:44px; color:var(--cream); font-weight:700; font-size:18px; text-underline-offset:4px;}
+@media (min-width:900px) and (pointer:fine){
+  .web-play a{justify-content:center; min-width:362px; min-height:58px; padding:0 26px; border-radius:12px;
+    background:var(--cream); color:var(--deep); font-size:20px; text-decoration:none;}
+  .web-play a:hover{background:white;}
+}
 .facts{list-style:none; display:flex; flex-wrap:wrap; gap:4px 22px; margin:22px 0 0; padding:0; color:#B9C6BC; font-size:16px;}
 .facts li{display:flex; align-items:center; gap:9px; margin:0;}
 .facts li::before{content:""; width:6px; height:6px; transform:rotate(45deg); background:var(--brass);}

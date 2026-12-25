@@ -19,6 +19,13 @@
   }
   document.head.appendChild(um);
 
+  // Kliknutí na hru v prohlížeči.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="https://hra.hejtman.eu"]');
+    if (!a || !window.umami || typeof window.umami.track !== "function") return;
+    window.umami.track("Hrát v prohlížeči", { stranka: location.pathname.split("/").filter(Boolean)[0] || "uvod" });
+  });
+
   // Kliknutí do obchodu: kolik lidí z webu odešlo stáhnout hru a z které stránky.
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href*="play.google.com"], a[href*="apps.apple.com"]');
