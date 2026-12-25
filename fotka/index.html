@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotka k otázce · Hejtman</title>
+<meta name="description" content="Vyber fotku ke své otázce ve hře Hejtman.">
+<meta name="robots" content="noindex">
+<!-- Adresa nese tajemství odkazu (za #). Stránka proto nemá měření ani nic cizího. -->
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#022419">
+<link rel="preload" href="/assets/fonts/grenze-gotisch-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+/* Výběr fotky k vlastní otázce. Otevírá ho hra (docs/custom-question-banks.md v repu hejtman). */
+body{background:var(--deep);}
+.photo{max-width:520px; margin:0 auto; padding:28px 20px 40px; color:#DDE3D8; font-size:16px; line-height:1.5;}
+.photo .kicker{margin:0 0 6px; color:var(--brassLight); font-family:var(--sc); font-weight:700; font-size:17px;}
+.photo h1{margin:0; color:var(--cream); font-family:var(--display); font-weight:700; font-size:clamp(30px,8.5vw,42px); line-height:1.12; overflow-wrap:anywhere;}
+.photo h1:focus{outline:none;}
+.photo p{margin:14px 0 0;}
+.photo .frame{margin:20px 0 0; display:block; width:100%; max-height:52vh; object-fit:contain; border-radius:14px; border:1px solid rgba(227,201,138,.35); background:rgba(2,27,21,.72);}
+.photo button{display:flex; align-items:center; justify-content:center; width:100%; min-height:56px; margin:16px 0 0; padding:10px 16px;
+  border:0; border-radius:12px; background:var(--cream); color:var(--deep); font:inherit; font-weight:700; font-size:18px; cursor:pointer;}
+.photo button.second{background:transparent; color:var(--cream); border:1px solid rgba(227,201,138,.5);}
+.photo button[disabled]{opacity:.65; cursor:progress;}
+.photo button:focus-visible{outline:3px solid var(--brass); outline-offset:3px;}
+.photo .err{color:#FFC9BF; font-weight:700;}
+.photo .note{color:#A9B7AE; font-size:14px;}
+.photo .note a{color:var(--brassLight);}
+[hidden]{display:none !important;}
+</style>
+</head>
+<body>
+<main class="photo" style="background:none; border:0; border-radius:0;">
+  <p class="kicker" id="kicker">Fotka k otázce</p>
+  <h1 id="title" tabindex="-1">Načítám otázku…</h1>
+  <p id="text" hidden></p>
+  <img class="frame" id="preview" alt="Vybraná fotka" hidden>
+  <p class="err" id="error" role="alert" hidden></p>
+  <input id="file" type="file" accept="image/*" hidden>
+  <button type="button" id="send" hidden>Přidat k otázce</button>
+  <button type="button" id="pick" hidden>Vybrat fotku</button>
+  <button type="button" id="again" hidden>Zkusit znovu</button>
+  <p class="note" id="note" hidden>Fotku zmenšíme a smažeme z ní místo a čas pořízení. Uvidí ji jen hráči v místnosti, kde se sada hraje. Přidávej jen fotky, které smíš ukázat. <a href="/soukromi/#obsah" target="_blank" rel="noopener noreferrer">Ochrana soukromí</a></p>
+  <noscript><p class="err">Výběr fotky potřebuje zapnutý JavaScript.</p></noscript>
+</main>
+<script src="/assets/js/fotka.js" defer></script>
+</body>
+</html>
