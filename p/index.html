@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pozvánka do Hejtmana</title>
-<meta name="description" content="Přítel tě zve do Hejtmana, vědomostní hry ze středověkého Českého království. Otevři pozvánku ve hře a budete rovnou přátelé.">
+<meta name="description" content="Přítel tě zve do Hejtmana, vědomostní hry ze středověkého Českého království.">
 <meta name="robots" content="noindex, follow">
 <!-- Další stránky ani měření nesmí z adresy této stránky dostat kód pozvánky. -->
 <meta name="referrer" content="strict-origin">
@@ -15,13 +15,13 @@
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:site_name" content="Hejtman">
 <meta property="og:title" content="Pozvánka do Hejtmana">
-<meta property="og:description" content="Otevři pozvánku a budeme ve hře rovnou přátelé.">
+<meta property="og:description" content="Vědomostní hra ze středověkých Čech. Otevři pozvánku a pojď hrát se mnou.">
 <meta property="og:url" content="https://hejtman.eu/p/">
 <meta property="og:image" content="https://hejtman.eu/assets/img/og.jpg">
 <link rel="preload" href="/assets/fonts/grenze-gotisch-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-/* Pozvánka přítele (hejtman.eu/p/?k=KOD). Kód vysvětluje docs/friend-invites.md v repu hejtman. */
+/* Pozvánka přítele (hejtman.eu/p/?k=KOD) a do místnosti (?r=KOD). Kódy vysvětlují docs/friend-invites.md a docs/room-invites.md v repu hejtman. */
 .invite{min-height:100vh; display:flex; align-items:center;}
 .invite .hero-in{width:100%; padding:48px 22px 56px; max-width:560px;}
 .invite .erb{width:88px; height:88px; margin:0 0 18px;}
@@ -50,7 +50,13 @@
   <a href="/"><img class="erb" src="/assets/img/ikona.webp" alt="Hejtman" width="88" height="88"></a>
   <p class="kicker">Pozvánka od přítele</p>
   <h1>Hejtman</h1>
-  <p class="lead">Vědomostní hra ze středověkých Čech. Otevři pozvánku ve hře a budete rovnou přátelé.</p>
+  <p class="lead" id="lead">Vědomostní hra ze středověkých Čech. Otevři pozvánku ve hře a budete rovnou přátelé.</p>
+
+  <section class="step" id="room" hidden>
+    <h2>Místnost <span id="room-code"></span></h2>
+    <a class="open" id="room-web" href="https://hra.hejtman.eu/">Hrát hned v prohlížeči</a>
+    <p>Bez instalace a bez registrace. Přítel už na tebe čeká.</p>
+  </section>
 
   <section class="step" id="has-app">
     <h2>Hru už máš</h2>
@@ -86,8 +92,25 @@
   var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
   var android = /Android/i.test(ua);
 
-  if (!code) {
+  // ?r= is the code of a room. It waits only for minutes, so the way without installing comes first
+  // and the stores are left out.
+  var isRoom = params.has("r");
+  var room = (params.get("r") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (isRoom ? !/^[A-Z0-9]{6}$/.test(room) : !code) {
     $("has-app").hidden = true; $("no-app").hidden = true; $("bad").hidden = false;
+    return;
+  }
+  if (isRoom) {
+    var web = "https://hra.hejtman.eu/p?r=" + room;
+    document.title = "Pojď do místnosti – Hejtman";
+    $("lead").textContent = "Vědomostní hra ze středověkých Čech. Přítel tě zve do své místnosti.";
+    $("room").hidden = false; $("no-app").hidden = true;
+    $("room-code").textContent = room;
+    $("room-web").href = web;
+    $("open").textContent = "Otevřít místnost ve hře";
+    $("open").href = android
+      ? "intent://p?r=" + room + "#Intent;scheme=hejtman;package=cz.hejtman.app;S.browser_fallback_url=" + encodeURIComponent(web) + ";end"
+      : "hejtman://p?r=" + room;
     return;
   }
   var pretty = code.slice(0, 4) + "-" + code.slice(4);
