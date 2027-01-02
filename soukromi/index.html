@@ -23,7 +23,7 @@
   <a href="/"><img class="erb" src="/assets/img/ikona.webp" alt="" width="96" height="96"></a>
   <h1><a href="/">Hejtman</a></h1>
   <p class="tag">Věděním dobývej panství</p>
-  <p class="upd">Účinné od 1. ledna 2027 · Poslední aktualizace: 1. ledna 2027 · <a href="/archiv/">Předchozí znění</a></p>
+  <p class="upd">Účinné od 2. ledna 2027 · Poslední aktualizace: 2. ledna 2027 · <a href="/archiv/">Předchozí znění</a></p>
   <p class="upd">Ustanovení o fotkách u vlastních otázek (části 2 a 6) platí už od 25. prosince 2026, kdy je hra umožnila.</p>
 </header>
 
@@ -84,6 +84,7 @@
     <tr><td><strong>Propojení účtu</strong>: e-mail a jeho ověření, identifikátor Apple nebo Google, případně jméno, které poskytovatel předá</td><td>Přihlášení, obnovení účtu na jiném zařízení, přístup k soutěži</td><td>Plnění smlouvy (propojení je dobrovolné)</td></tr>
     <tr><td><strong>Herní profil a postup</strong>: název rodu, erb, výsledky a historie zápasů, zodpovězené otázky, statistiky, hodnost, zůstatek zlaťáků, předměty, čerpání denních limitů</td><td>Poskytování hry</td><td>Plnění smlouvy</td></tr>
     <tr><td><strong>Hra s ostatními</strong>: údaje potřebné k propojení hráčů a průběhu zápasu. Ostatní hráči vidí název vašeho rodu, erb a výsledky.</td><td>Přátelské a soutěžní zápasy</td><td>Plnění smlouvy</td></tr>
+    <tr id="upozorneni"><td><strong>Upozornění na nalezené soupeře</strong> (jen mobilní aplikace): identifikátor zařízení pro upozornění (push token) spojený s pseudonymním identifikátorem. Ukládáme ho, jen když upozornění v telefonu povolíte.</td><td>Zpráva „Soupeři nalezeni!“, když při hledání soutěžního zápasu odejdete z aplikace</td><td>Plnění smlouvy (upozornění jsou dobrovolná)</td></tr>
     <tr><td><strong>Kraj v denní výzvě</strong>: kraj, za který hrajete, a datum jeho volby. Volba je dobrovolná a nezjišťujeme při ní polohu ani bydliště. Ostatní hráči vidí jen souhrnné pořadí krajů a počet jejich hráčů, ne to, který kraj jste si vybrali.</td><td>Pořadí krajů v denní výzvě</td><td>Plnění smlouvy (volba kraje je dobrovolná)</td></tr>
     <tr><td><strong>Vlastní otázky a sady</strong>: texty otázek, odpovědi, vysvětlení, fotky přidané k otázkám, názvy sad, autor, s kým jsou sdíleny a ve kterých místnostech byly použity</td><td>Uložení, sdílení a hraní vlastního obsahu</td><td>Plnění smlouvy</td></tr>
     <tr><td><strong>Soukromé zprávy</strong>: obsah zprávy, odesílatel, adresát, čas, blokace hráčů</td><td>Doručení zpráv, blokování</td><td>Plnění smlouvy</td></tr>
@@ -100,6 +101,7 @@
     <tr><td><strong>Návštěva webu hejtman.eu</strong>: IP adresa a technické údaje v záznamech hostingu</td><td>Doručení stránek, bezpečnost</td><td>Oprávněný zájem na doručení a zabezpečení webu</td></tr>
     <tr id="web"><td><strong>Měření návštěvnosti webu hejtman.eu</strong>: navštívená stránka, odkud návštěvník přišel (odkazující stránka, označení kampaně), druh prohlížeče, systému a zařízení, jazyk, země odvozená z IP adresy, kliknutí na odkazy do App Storu a Google Play. Bez cookies a bez ukládání čehokoli v prohlížeči. IP adresu neukládáme, návštěvníka neidentifikujeme ani nesledujeme napříč weby.</td><td>Souhrnné statistiky návštěvnosti a účinnosti propagace hry</td><td>Oprávněný zájem na měření návštěvnosti a propagace</td></tr>
   </table></div>
+  <p>Připomínku denní výzvy si plánuje sám telefon a žádné údaje se kvůli ní neodesílají. Všechna upozornění můžete kdykoli vypnout v nastavení telefonu.</p>
   <p>Bez pseudonymního identifikátoru nelze používat online ukládání postupu a další serverové funkce. Propojení s e-mailem, Apple nebo Google je dobrovolné, ale soutěž bez něj hrát nelze. Souhlas s analytikou a reklamami není podmínkou hraní. Pokud zpracování zakládáme na oprávněném zájmu, vážili jsme ho proti vašim zájmům a můžete proti němu kdykoli vznést námitku (<a href="#prava">část 12</a>).</p>
 
   <h3 id="zarizeni">3. Úložiště v zařízení a souhlasy</h3>
@@ -153,20 +155,24 @@
   <div class="tablewrap"><table>
     <tr><th>Příjemce</th><th>Role a údaje</th><th>Předání mimo EHP</th></tr>
     <tr><td><strong>Supabase, Inc.</strong> (USA)</td><td>Náš zpracovatel: databáze, autentizace, online komunikace, ukládání herních údajů, zpráv, vlastních otázek, analytiky a hlášení chyb z webu</td><td>Standardní smluvní doložky Evropské komise ve smlouvě o zpracování (čl. 46 GDPR)</td></tr>
+    <tr><td><strong>Railway Corporation</strong> (USA)</td><td>Náš zpracovatel: server, který řídí soutěžní zápasy. Běží v Nizozemsku a zpracovává pseudonymní identifikátor, název rodu, erb, rating a průběh zápasu.</td><td>Standardní smluvní doložky Evropské komise ve smlouvě o zpracování (čl. 46 GDPR)</td></tr>
+    <tr><td><strong>Cloudflare, Inc.</strong> (USA)</td><td>Náš zpracovatel: hosting hry v prohlížeči (hra.hejtman.eu). Zpracovává IP adresu a technické údaje návštěvníků.</td><td>Rozhodnutí o odpovídající ochraně (EU–US Data Privacy Framework, čl. 45 GDPR), případně standardní smluvní doložky</td></tr>
+    <tr><td><strong>650 Industries, Inc.</strong> (Expo, USA)</td><td>Náš zpracovatel: doručení <a href="#upozorneni">upozornění na nalezené soupeře</a> (push token a text upozornění, dál je předává Applu nebo Googlu) a aktualizace mobilní aplikace (IP adresa, systém, verze aplikace a náhodný identifikátor instalace)</td><td>Rozhodnutí o odpovídající ochraně (EU–US Data Privacy Framework, čl. 45 GDPR), případně standardní smluvní doložky</td></tr>
     <tr><td><strong>RevenueCat, Inc.</strong> (USA)</td><td>Náš zpracovatel: ověření a evidence nákupů. Dostává pseudonymní identifikátor a údaje o nákupech.</td><td>Standardní smluvní doložky Evropské komise ve smlouvě o zpracování (čl. 46 GDPR)</td></tr>
     <tr><td><strong>GitHub, Inc.</strong> (USA)</td><td>Hosting informačního webu hejtman.eu. Zpracovává IP adresu a technické údaje návštěvníků.</td><td>Rozhodnutí o odpovídající ochraně (EU–US Data Privacy Framework, čl. 45 GDPR), případně standardní smluvní doložky</td></tr>
     <tr><td><strong>Umami Software, Inc.</strong> (USA)</td><td>Náš zpracovatel: měření návštěvnosti informačního webu hejtman.eu bez cookies (údaje uvedené v <a href="#web">části 2</a>)</td><td>Standardní smluvní doložky Evropské komise ve smlouvě o zpracování (čl. 46 GDPR)</td></tr>
-    <tr><td><strong>Apple Distribution International Ltd.</strong> (Irsko)</td><td>Samostatný správce: přihlášení přes Apple, App Store a platby</td><td>Podle zásad Apple</td></tr>
-    <tr><td><strong>Google Ireland Limited</strong> (Irsko), <strong>Google Commerce Limited</strong> (Irsko)</td><td>Samostatní správci: přihlášení přes Google, reklamy AdMob, Google Play a platby</td><td>Podle zásad Google</td></tr>
+    <tr><td><strong>Apple Distribution International Ltd.</strong> (Irsko)</td><td>Samostatný správce: přihlášení přes Apple, App Store, platby a doručení upozornění do iPhonu a iPadu</td><td>Podle zásad Apple</td></tr>
+    <tr><td><strong>Google Ireland Limited</strong> (Irsko), <strong>Google Commerce Limited</strong> (Irsko)</td><td>Samostatní správci: přihlášení přes Google, reklamy AdMob, Google Play, platby a doručení upozornění do telefonu s Androidem</td><td>Podle zásad Google</td></tr>
     <tr><td><strong>Ostatní hráči</strong></td><td>Vidí název rodu, erb, výsledky, sdílený obsah a zprávy, které jim pošlete</td><td>–</td></tr>
     <tr><td><strong>Orgány veřejné moci</strong></td><td>Jen pokud nám to ukládá zákon</td><td>–</td></tr>
   </table></div>
-  <p>Jiným subjektům údaje pro reklamu ani marketing nepředáváme a nikomu je neprodáváme. Kopii použitých záruk pro předání mimo EHP vám na požádání poskytneme. Další informace najdete v zásadách jednotlivých společností: <a href="https://supabase.com/privacy">Supabase</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>, <a href="https://policies.google.com/privacy">Google</a>.</p>
+  <p>Jiným subjektům údaje pro reklamu ani marketing nepředáváme a nikomu je neprodáváme. Kopii použitých záruk pro předání mimo EHP vám na požádání poskytneme. Další informace najdete v zásadách jednotlivých společností: <a href="https://supabase.com/privacy">Supabase</a>, <a href="https://railway.com/legal/privacy">Railway</a>, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>, <a href="https://expo.dev/privacy">Expo</a>, <a href="https://www.revenuecat.com/privacy">RevenueCat</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://www.apple.com/legal/privacy/">Apple</a>, <a href="https://policies.google.com/privacy">Google</a>.</p>
 
   <h3 id="uchovani">9. Doba uchování</h3>
   <div class="tablewrap"><table>
     <tr><th>Údaje</th><th>Jak dlouho</th></tr>
     <tr><td>Účet, propojení, herní profil a postup, odměny za video</td><td>Do smazání účtu</td></tr>
+    <tr><td>Push token pro upozornění na soupeře</td><td>Do smazání účtu. Když upozornění v telefonu vypnete, smažeme ho při dalším hledání soutěžního zápasu v aplikaci.</td></tr>
     <tr><td>Vlastní otázky a sady</td><td>Dokud je nesmažete vy nebo dokud nesmažete účet. Kopie v již odehraných hrách mohou zůstat bez vazby na váš účet.</td></tr>
     <tr><td>Soukromé zprávy</td><td>90 dní od odeslání, při smazání účtu dříve</td></tr>
     <tr><td>Hlášení zpráv</td><td>180 dní od nahlášení. Déle jen tehdy, když je to nutné v konkrétním sporu nebo na žádost orgánu.</td></tr>
